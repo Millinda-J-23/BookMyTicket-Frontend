@@ -1,0 +1,1694 @@
+/* =================================================
+   BOOKMYTICKET - PROFESSIONAL WHITE THEME
+================================================= */
+
+:host {
+  display: block;
+
+  font-family: "Inter", "Poppins", Arial, sans-serif;
+
+  --page-bg: #f7f5fc;
+  --white: #ffffff;
+  --surface: #ffffff;
+  --surface-light: #f8f6fd;
+
+  --primary: #713bd1;
+  --primary-hover: #5d2bb9;
+  --lavender: #b794ff;
+  --lavender-light: #eee8ff;
+
+  --text-dark: #251b3d;
+  --text-muted: #746b88;
+
+  --border: #ebe6f3;
+
+  --shadow: 0 10px 30px rgba(62, 35, 105, 0.08);
+  --shadow-hover: 0 18px 40px rgba(62, 35, 105, 0.15);
+}
+
+
+/* =================================================
+   MAIN CONTENT
+================================================= */
+
+ion-content.dashboard-content {
+  --background: #f7f5fc;
+
+  --padding-top: 0;
+  --padding-bottom: 0;
+  --padding-start: 0;
+  --padding-end: 0;
+}
+
+.dashboard-container {
+  min-height: 100%;
+  width: 100%;
+
+  padding: 24px 6% 30px;
+
+  color: var(--text-dark);
+
+  background:
+    radial-gradient(
+      circle at 90% 5%,
+      rgba(183, 148, 255, 0.15),
+      transparent 30%
+    ),
+    #f7f5fc;
+}
+
+.dashboard-container * {
+  box-sizing: border-box;
+}
+
+button,
+input,
+select {
+  font-family: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+
+/* =================================================
+   HEADER
+================================================= */
+
+.dashboard-header {
+  max-width: 1350px;
+  min-height: 76px;
+
+  margin: 0 auto 26px;
+  padding: 13px 22px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 24px;
+
+  background: #ffffff;
+
+  border: 1px solid #eee9f5;
+  border-radius: 18px;
+
+  box-shadow: var(--shadow);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  color: var(--text-dark);
+  text-decoration: none;
+
+  flex-shrink: 0;
+}
+
+.brand-icon {
+  width: 46px;
+  height: 46px;
+
+  display: grid;
+  place-items: center;
+
+  border-radius: 14px;
+
+  background: linear-gradient(
+    145deg,
+    #a16dff,
+    #713bd1
+  );
+
+  box-shadow:
+    0 8px 18px rgba(113, 59, 209, 0.25);
+}
+
+.brand-icon ion-icon {
+  color: #ffffff;
+  font-size: 24px;
+}
+
+.brand-text h2 {
+  margin: 0;
+
+  color: #251b3d;
+
+  font-size: 23px;
+  font-weight: 800;
+
+  line-height: 1.2;
+  letter-spacing: -0.7px;
+}
+
+.brand-text h2 span {
+  color: #713bd1;
+}
+
+.brand-text p {
+  margin: 5px 0 0;
+
+  color: #817795;
+
+  font-size: 10px;
+  letter-spacing: 0.3px;
+}
+
+
+/* =================================================
+   NAVIGATION
+================================================= */
+
+.navigation {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.navigation a {
+  min-height: 44px;
+  padding: 10px 15px;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 8px;
+
+  border-radius: 11px;
+
+  color: #655b78;
+
+  font-size: 13px;
+  font-weight: 600;
+
+  text-decoration: none;
+  white-space: nowrap;
+
+  transition:
+    background 0.25s ease,
+    color 0.25s ease,
+    transform 0.25s ease;
+}
+
+.navigation a ion-icon {
+  font-size: 19px;
+}
+
+.navigation a:hover {
+  background: #f2edff;
+  color: #713bd1;
+
+  transform: translateY(-2px);
+}
+
+.navigation a.active {
+  background: #eee8ff;
+  color: #6733cb;
+}
+
+
+/* =================================================
+   HERO SECTION
+================================================= */
+
+.hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+
+  max-width: 1350px;
+  min-height: 400px;
+
+  margin: 0 auto 28px;
+  padding: 46px 50px;
+
+  display: grid;
+
+  grid-template-columns:
+    1fr 0.95fr;
+
+  align-items: center;
+  gap: 45px;
+
+  border: 1px solid #e9defa;
+  border-radius: 26px;
+
+  background:
+    radial-gradient(
+      circle at 90% 30%,
+      rgba(183, 148, 255, 0.25),
+      transparent 42%
+    ),
+    linear-gradient(
+      115deg,
+      #ffffff 0%,
+      #f4eeff 55%,
+      #e9dcff 100%
+    );
+
+  box-shadow: var(--shadow);
+}
+
+.hero::before {
+  content: "";
+
+  position: absolute;
+  z-index: -1;
+
+  width: 420px;
+  height: 420px;
+
+  top: -190px;
+  right: -75px;
+
+  border: 1px solid rgba(113, 59, 209, 0.12);
+  border-radius: 50%;
+
+  box-shadow:
+    0 0 0 35px rgba(113, 59, 209, 0.035),
+    0 0 0 75px rgba(113, 59, 209, 0.025);
+}
+
+.hero-content {
+  min-width: 0;
+}
+
+.hero-badge {
+  width: fit-content;
+
+  padding: 8px 14px;
+
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+
+  border: 1px solid #e4d7fa;
+  border-radius: 30px;
+
+  background: #ffffff;
+
+  color: #713bd1;
+
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.hero-badge ion-icon {
+  font-size: 16px;
+}
+
+.hero-content h1 {
+  margin: 20px 0 17px;
+
+  color: #251b3d;
+
+  font-size: clamp(38px, 4.5vw, 62px);
+  font-weight: 800;
+
+  line-height: 1.12;
+  letter-spacing: -2px;
+}
+
+.hero-content h1 span {
+  color: #713bd1;
+}
+
+.hero-description {
+  max-width: 470px;
+  margin: 0;
+
+  color: #6d6381;
+
+  font-size: 16px;
+  line-height: 1.75;
+}
+
+
+/* =================================================
+   HERO STATISTICS
+================================================= */
+
+.hero-stats {
+  display: flex;
+  flex-wrap: wrap;
+
+  gap: 30px;
+  margin-top: 30px;
+}
+
+.hero-stat {
+  min-width: 85px;
+}
+
+.hero-stat h3 {
+  margin: 0 0 5px;
+
+  color: #713bd1;
+
+  font-size: 25px;
+  font-weight: 800;
+}
+
+.hero-stat p {
+  margin: 0;
+
+  color: #766b89;
+
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+
+/* =================================================
+   HERO IMAGE
+================================================= */
+
+.hero-image {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+
+  width: 100%;
+  height: 310px;
+
+  min-width: 0;
+
+  border: 5px solid #ffffff;
+  border-radius: 23px;
+
+  background: #eee8ff;
+
+  box-shadow:
+    0 18px 40px rgba(62, 35, 105, 0.18);
+}
+
+.hero-image img {
+  display: block;
+
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+  object-position: center;
+
+  transition: transform 0.5s ease;
+}
+
+.hero-image:hover img {
+  transform: scale(1.06);
+}
+
+.image-overlay {
+  position: absolute;
+  inset: 0;
+
+  background: linear-gradient(
+    to top,
+    rgba(30, 15, 57, 0.55),
+    transparent 55%
+  );
+
+  pointer-events: none;
+}
+
+.image-caption {
+  position: absolute;
+
+  left: 15px;
+  bottom: 15px;
+
+  display: flex;
+  align-items: center;
+
+  gap: 8px;
+  padding: 11px 15px;
+
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  border-radius: 12px;
+
+  background: rgba(255, 255, 255, 0.92);
+
+  backdrop-filter: blur(12px);
+
+  color: #382653;
+
+  font-size: 12px;
+  font-weight: 700;
+
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+.image-caption ion-icon {
+  color: #713bd1;
+  font-size: 19px;
+}
+
+
+/* =================================================
+   BOOKING CARD
+================================================= */
+
+.booking-card {
+  max-width: 1350px;
+
+  margin: 0 auto 42px;
+  padding: 32px;
+
+  border: 1px solid #eee9f5;
+  border-radius: 24px;
+
+  background: #ffffff;
+
+  color: #251b3d;
+
+  box-shadow: var(--shadow);
+}
+
+.booking-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 16px;
+  margin-bottom: 25px;
+}
+
+.section-label {
+  display: inline-block;
+
+  color: #8954e9;
+
+  font-size: 11px;
+  font-weight: 800;
+
+  letter-spacing: 1.2px;
+}
+
+.booking-heading h2 {
+  margin: 8px 0;
+
+  color: #251b3d;
+
+  font-size: 28px;
+  font-weight: 800;
+
+  letter-spacing: -0.6px;
+}
+
+.booking-heading p {
+  margin: 0;
+
+  color: #746b88;
+
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.booking-icon {
+  width: 57px;
+  height: 57px;
+
+  flex-shrink: 0;
+
+  display: grid;
+  place-items: center;
+
+  border-radius: 16px;
+
+  background: #eee8ff;
+  color: #713bd1;
+}
+
+.booking-icon ion-icon {
+  font-size: 28px;
+}
+
+
+/* =================================================
+   TRAVEL TABS
+================================================= */
+
+.travel-tabs {
+  display: flex;
+  align-items: center;
+
+  gap: 8px;
+
+  width: fit-content;
+  max-width: 100%;
+
+  margin-bottom: 23px;
+  padding: 6px;
+
+  border: 1px solid #eee8f5;
+  border-radius: 15px;
+
+  background: #f8f6fc;
+}
+
+.travel-tabs button {
+  min-width: 130px;
+  min-height: 48px;
+
+  padding: 10px 20px;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 9px;
+
+  border: 0;
+  border-radius: 11px;
+
+  background: transparent;
+
+  color: #756987;
+
+  font-size: 14px;
+  font-weight: 700;
+
+  transition:
+    background 0.25s ease,
+    color 0.25s ease,
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.travel-tabs button ion-icon {
+  font-size: 22px;
+}
+
+.travel-tabs button:hover {
+  background: #eee7fb;
+  color: #713bd1;
+}
+
+.travel-tabs button.active {
+  background: linear-gradient(
+    135deg,
+    #8954ee,
+    #6733cb
+  );
+
+  color: #ffffff;
+
+  transform: translateY(-1px);
+
+  box-shadow:
+    0 6px 16px rgba(113, 59, 209, 0.25);
+}
+
+
+/* =================================================
+   TRIP OPTIONS
+================================================= */
+
+.trip-options {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+
+  gap: 22px;
+  margin-bottom: 23px;
+}
+
+.trip-option {
+  display: inline-flex;
+  align-items: center;
+
+  gap: 8px;
+
+  color: #514465;
+
+  font-size: 14px;
+  font-weight: 600;
+
+  cursor: pointer;
+}
+
+.trip-option input {
+  width: 18px;
+  height: 18px;
+
+  margin: 0;
+
+  accent-color: #713bd1;
+
+  cursor: pointer;
+}
+
+
+/* =================================================
+   SEARCH FORM
+================================================= */
+
+.search-form {
+  display: grid;
+
+  grid-template-columns:
+    repeat(4, minmax(0, 1fr));
+
+  align-items: end;
+  gap: 18px;
+}
+
+.input-group {
+  display: flex;
+  flex-direction: column;
+
+  gap: 9px;
+
+  min-width: 0;
+}
+
+.input-group > label {
+  color: #3e3152;
+
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.input-box {
+  min-width: 0;
+  min-height: 57px;
+
+  padding: 0 14px;
+
+  display: flex;
+  align-items: center;
+
+  gap: 10px;
+
+  border: 1px solid #e8e2f0;
+  border-radius: 13px;
+
+  background: #f8f7fb;
+
+  transition:
+    border-color 0.25s ease,
+    background 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.input-box > ion-icon {
+  flex-shrink: 0;
+
+  color: #8553e7;
+
+  font-size: 21px;
+}
+
+.input-box:hover {
+  border-color: #cbb5f4;
+  background: #ffffff;
+}
+
+.input-box:focus-within {
+  border-color: #8954ee;
+  background: #ffffff;
+
+  box-shadow:
+    0 0 0 4px rgba(137, 84, 238, 0.10);
+}
+
+.input-box input,
+.input-box select {
+  display: block;
+
+  flex: 1;
+
+  width: 100%;
+  min-width: 0;
+  min-height: 53px;
+
+  margin: 0;
+  padding: 0;
+
+  border: 0;
+  outline: 0;
+
+  background: transparent;
+
+  color: #302442;
+
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.input-box select {
+  cursor: pointer;
+}
+
+.input-box input[type="date"] {
+  color-scheme: light;
+  cursor: pointer;
+}
+
+.input-box option {
+  color: #302442;
+  background: #ffffff;
+}
+
+
+/* =================================================
+   SEARCH BUTTON
+================================================= */
+
+.search-button {
+  min-width: 240px;
+  min-height: 57px;
+
+  margin-top: 26px;
+  padding: 14px 25px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 12px;
+
+  border: 0;
+  border-radius: 14px;
+
+  background: linear-gradient(
+    135deg,
+    #8954ee,
+    #6733cb
+  );
+
+  color: #ffffff;
+
+  font-size: 15px;
+  font-weight: 700;
+
+  box-shadow:
+    0 8px 20px rgba(113, 59, 209, 0.25);
+
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease,
+    filter 0.25s ease;
+}
+
+.search-button ion-icon {
+  font-size: 21px;
+}
+
+.search-button ion-icon:last-child {
+  margin-left: 5px;
+}
+
+.search-button:hover {
+  transform: translateY(-3px);
+
+  filter: brightness(1.08);
+
+  box-shadow:
+    0 13px 26px rgba(113, 59, 209, 0.35);
+}
+
+.search-button:active {
+  transform: translateY(0);
+}
+
+
+/* =================================================
+   SECTION HEADINGS
+================================================= */
+
+.section-heading {
+  margin-bottom: 25px;
+}
+
+.section-heading h2 {
+  margin: 8px 0;
+
+  color: #251b3d;
+
+  font-size: 30px;
+  font-weight: 800;
+
+  letter-spacing: -0.6px;
+}
+
+.section-heading p {
+  margin: 0;
+
+  color: #746b88;
+
+  font-size: 15px;
+  line-height: 1.65;
+}
+
+.section-heading.centered {
+  text-align: center;
+}
+
+
+/* =================================================
+   TRAVEL SERVICES
+================================================= */
+
+.services {
+  max-width: 1350px;
+
+  margin: 0 auto 42px;
+}
+
+.service-grid {
+  display: grid;
+
+  grid-template-columns:
+    repeat(3, minmax(0, 1fr));
+
+  gap: 23px;
+}
+
+.service-card {
+  min-width: 0;
+  overflow: hidden;
+
+  border: 1px solid #eee8f5;
+  border-radius: 21px;
+
+  background: #ffffff;
+
+  box-shadow: var(--shadow);
+
+  transition:
+    transform 0.35s ease,
+    border-color 0.35s ease,
+    box-shadow 0.35s ease;
+}
+
+.service-card:hover {
+  transform: translateY(-7px);
+
+  border-color: #c5a7ff;
+
+  box-shadow: var(--shadow-hover);
+}
+
+.service-image {
+  position: relative;
+  overflow: hidden;
+
+  width: 100%;
+  height: 215px;
+
+  background: #eee8ff;
+}
+
+.service-image img {
+  display: block;
+
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+  object-position: center;
+
+  transition: transform 0.5s ease;
+}
+
+.service-card:hover .service-image img {
+  transform: scale(1.08);
+}
+
+.service-tag {
+  position: absolute;
+
+  top: 14px;
+  left: 14px;
+
+  display: inline-flex;
+  align-items: center;
+
+  gap: 7px;
+  padding: 8px 12px;
+
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  border-radius: 10px;
+
+  background: rgba(255, 255, 255, 0.94);
+
+  backdrop-filter: blur(10px);
+
+  color: #6733cb;
+
+  font-size: 11px;
+  font-weight: 800;
+
+  letter-spacing: 0.6px;
+
+  box-shadow:
+    0 4px 12px rgba(40, 20, 75, 0.10);
+}
+
+.service-tag ion-icon {
+  color: #713bd1;
+  font-size: 18px;
+}
+
+
+/* SERVICE DETAILS */
+
+.service-details {
+  padding: 23px;
+}
+
+.service-details h3 {
+  margin: 0 0 10px;
+
+  color: #251b3d;
+
+  font-size: 20px;
+  font-weight: 800;
+
+  letter-spacing: -0.3px;
+}
+
+.service-details p {
+  min-height: 44px;
+
+  margin: 0;
+
+  color: #756987;
+
+  font-size: 14px;
+  line-height: 1.65;
+}
+
+.service-details button {
+  min-height: 44px;
+
+  margin-top: 20px;
+  padding: 10px 16px;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 9px;
+
+  border: 0;
+  border-radius: 11px;
+
+  background: #eee8ff;
+  color: #6733cb;
+
+  font-size: 14px;
+  font-weight: 700;
+
+  transition:
+    background 0.25s ease,
+    color 0.25s ease,
+    transform 0.25s ease;
+}
+
+.service-details button ion-icon {
+  font-size: 19px;
+}
+
+.service-details button:hover {
+  background: #713bd1;
+  color: #ffffff;
+
+  transform: translateY(-2px);
+}
+
+
+/* =================================================
+   FEATURES SECTION
+================================================= */
+
+.features {
+  max-width: 1350px;
+
+  margin: 0 auto 38px;
+  padding: 36px;
+
+  border: 1px solid #eee8f5;
+  border-radius: 24px;
+
+  background: #ffffff;
+
+  box-shadow: var(--shadow);
+}
+
+.feature-grid {
+  display: grid;
+
+  grid-template-columns:
+    repeat(4, minmax(0, 1fr));
+
+  gap: 20px;
+}
+
+.feature-card {
+  min-width: 0;
+  padding: 23px;
+
+  border: 1px solid #eee8f5;
+  border-radius: 18px;
+
+  background: #faf9fd;
+
+  transition:
+    transform 0.3s ease,
+    background 0.3s ease,
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.feature-card:hover {
+  transform: translateY(-5px);
+
+  background: #f5efff;
+
+  border-color: #c5a7ff;
+
+  box-shadow:
+    0 10px 22px rgba(113, 59, 209, 0.10);
+}
+
+.feature-icon {
+  width: 51px;
+  height: 51px;
+
+  margin-bottom: 18px;
+
+  display: grid;
+  place-items: center;
+
+  border-radius: 14px;
+
+  background: #eee8ff;
+  color: #713bd1;
+}
+
+.feature-icon ion-icon {
+  font-size: 27px;
+}
+
+.feature-card h3 {
+  margin: 0 0 10px;
+
+  color: #251b3d;
+
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.feature-card p {
+  margin: 0;
+
+  color: #746b88;
+
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+
+/* =================================================
+   FOOTER
+================================================= */
+
+.dashboard-footer {
+  max-width: 1350px;
+
+  margin: 0 auto;
+  padding: 26px 22px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+
+  gap: 20px;
+
+  border: 1px solid #eee8f5;
+  border-radius: 18px;
+
+  background: #ffffff;
+
+  color: #817795;
+
+  font-size: 12px;
+
+  box-shadow: var(--shadow);
+}
+
+.footer-brand {
+  display: flex;
+  align-items: center;
+
+  gap: 12px;
+}
+
+.footer-brand .brand-icon {
+  width: 42px;
+  height: 42px;
+
+  border-radius: 12px;
+}
+
+.footer-brand .brand-icon ion-icon {
+  font-size: 22px;
+}
+
+.footer-brand h3 {
+  margin: 0 0 4px;
+
+  color: #251b3d;
+
+  font-size: 17px;
+  font-weight: 800;
+}
+
+.footer-brand h3 span {
+  color: #713bd1;
+}
+
+.footer-brand p {
+  margin: 0;
+
+  color: #817795;
+
+  font-size: 11px;
+}
+
+.copyright {
+  margin: 0;
+}
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+
+  gap: 20px;
+}
+
+.footer-links a {
+  color: #74618f;
+
+  font-weight: 600;
+  text-decoration: none;
+
+  transition: color 0.25s ease;
+}
+
+.footer-links a:hover {
+  color: #713bd1;
+}
+
+
+/* =================================================
+   ACCESSIBILITY
+================================================= */
+
+button,
+a,
+input,
+select {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button:focus-visible,
+a:focus-visible {
+  outline: 2px solid #713bd1;
+  outline-offset: 3px;
+}
+
+
+/* =================================================
+   LARGE DESKTOP
+================================================= */
+
+@media (min-width: 1500px) {
+
+  .dashboard-container {
+    padding-left: 7%;
+    padding-right: 7%;
+  }
+
+  .hero {
+    min-height: 440px;
+  }
+
+  .hero-image {
+    height: 345px;
+  }
+}
+
+
+/* =================================================
+   SMALL LAPTOP
+================================================= */
+
+@media (max-width: 1100px) {
+
+  .dashboard-container {
+    padding: 20px 4% 30px;
+  }
+
+  .hero {
+    padding: 35px;
+    gap: 28px;
+  }
+
+  .search-form {
+    grid-template-columns:
+      repeat(3, minmax(0, 1fr));
+  }
+
+  .feature-grid {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+  }
+}
+
+
+/* =================================================
+   TABLET
+================================================= */
+
+@media (max-width: 900px) {
+
+  .dashboard-header {
+    padding: 14px 17px;
+    gap: 12px;
+  }
+
+  .navigation {
+    gap: 3px;
+  }
+
+  .navigation a {
+    padding: 9px 10px;
+    font-size: 12px;
+  }
+
+  .hero {
+    padding: 30px;
+    gap: 22px;
+  }
+
+  .hero-content h1 {
+    font-size: 40px;
+    letter-spacing: -1px;
+  }
+
+  .hero-description {
+    font-size: 14px;
+  }
+
+  .hero-image {
+    height: 255px;
+  }
+
+  .hero-stats {
+    gap: 18px;
+  }
+
+  .service-grid {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+  }
+}
+
+
+/* =================================================
+   MOBILE
+================================================= */
+
+@media (max-width: 700px) {
+
+  .dashboard-container {
+    padding: 15px 15px 25px;
+  }
+
+  .dashboard-header {
+    min-height: auto;
+
+    margin-bottom: 18px;
+    padding: 13px;
+
+    flex-wrap: wrap;
+
+    border-radius: 16px;
+  }
+
+  .brand {
+    gap: 9px;
+  }
+
+  .brand-icon {
+    width: 41px;
+    height: 41px;
+
+    border-radius: 12px;
+  }
+
+  .brand-icon ion-icon {
+    font-size: 22px;
+  }
+
+  .brand-text h2 {
+    font-size: 19px;
+  }
+
+  .brand-text p {
+    font-size: 9px;
+  }
+
+  .navigation {
+    width: 100%;
+
+    justify-content: space-between;
+
+    gap: 3px;
+
+    overflow-x: auto;
+
+    padding-top: 9px;
+
+    border-top: 1px solid #eee8f5;
+
+    scrollbar-width: none;
+  }
+
+  .navigation::-webkit-scrollbar {
+    display: none;
+  }
+
+  .navigation a {
+    flex-shrink: 0;
+
+    min-height: 40px;
+    padding: 8px 9px;
+
+    font-size: 11px;
+  }
+
+  .navigation a ion-icon {
+    font-size: 17px;
+  }
+
+
+  /* HERO */
+
+  .hero {
+    min-height: auto;
+
+    margin-bottom: 22px;
+    padding: 25px 21px;
+
+    grid-template-columns: 1fr;
+
+    gap: 25px;
+
+    border-radius: 21px;
+  }
+
+  .hero-content h1 {
+    margin: 15px 0;
+
+    font-size: 36px;
+    line-height: 1.15;
+
+    letter-spacing: -1px;
+  }
+
+  .hero-description {
+    font-size: 14px;
+    line-height: 1.7;
+  }
+
+  .hero-stats {
+    gap: 16px;
+    margin-top: 22px;
+  }
+
+  .hero-stat {
+    min-width: 65px;
+  }
+
+  .hero-stat h3 {
+    font-size: 22px;
+  }
+
+  .hero-stat p {
+    font-size: 11px;
+  }
+
+  .hero-image {
+    width: 100%;
+    height: 220px;
+
+    border-width: 4px;
+    border-radius: 17px;
+  }
+
+
+  /* BOOKING */
+
+  .booking-card {
+    margin-bottom: 32px;
+    padding: 23px 17px;
+
+    border-radius: 21px;
+  }
+
+  .booking-heading {
+    margin-bottom: 21px;
+  }
+
+  .booking-heading h2 {
+    font-size: 24px;
+  }
+
+  .booking-icon {
+    width: 48px;
+    height: 48px;
+
+    border-radius: 13px;
+  }
+
+  .booking-icon ion-icon {
+    font-size: 24px;
+  }
+
+  .travel-tabs {
+    display: grid;
+
+    grid-template-columns:
+      repeat(3, minmax(0, 1fr));
+
+    width: 100%;
+
+    gap: 5px;
+    padding: 5px;
+  }
+
+  .travel-tabs button {
+    min-width: 0;
+    min-height: 46px;
+
+    padding: 8px 5px;
+
+    gap: 5px;
+
+    font-size: 12px;
+  }
+
+  .travel-tabs button ion-icon {
+    font-size: 19px;
+  }
+
+  .trip-options {
+    gap: 16px;
+    margin-bottom: 21px;
+  }
+
+  .search-form {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+
+    gap: 16px 11px;
+  }
+
+  .input-box {
+    min-height: 53px;
+
+    padding: 0 10px;
+    gap: 7px;
+  }
+
+  .input-box > ion-icon {
+    font-size: 18px;
+  }
+
+  .input-box input,
+  .input-box select {
+    min-height: 49px;
+    font-size: 12px;
+  }
+
+  .search-button {
+    width: 100%;
+    min-width: 0;
+    min-height: 55px;
+
+    margin-top: 22px;
+  }
+
+
+  /* SERVICES */
+
+  .services {
+    margin-bottom: 32px;
+  }
+
+  .section-heading {
+    margin-bottom: 21px;
+  }
+
+  .section-heading h2 {
+    font-size: 24px;
+  }
+
+  .section-heading p {
+    font-size: 14px;
+  }
+
+  .service-grid {
+    grid-template-columns: 1fr;
+    gap: 19px;
+  }
+
+  .service-image {
+    height: 205px;
+  }
+
+  .service-details {
+    padding: 20px;
+  }
+
+  .service-details p {
+    min-height: auto;
+  }
+
+
+  /* FEATURES */
+
+  .features {
+    padding: 25px 17px;
+
+    margin-bottom: 30px;
+
+    border-radius: 21px;
+  }
+
+  .feature-grid {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+
+    gap: 13px;
+  }
+
+  .feature-card {
+    padding: 17px;
+  }
+
+  .feature-card h3 {
+    font-size: 15px;
+  }
+
+  .feature-card p {
+    font-size: 12px;
+  }
+
+  .feature-icon {
+    width: 46px;
+    height: 46px;
+
+    margin-bottom: 15px;
+  }
+
+  .feature-icon ion-icon {
+    font-size: 24px;
+  }
+
+
+  /* FOOTER */
+
+  .dashboard-footer {
+    flex-direction: column;
+    align-items: flex-start;
+
+    gap: 18px;
+    padding: 21px 17px;
+  }
+
+  .footer-links {
+    gap: 18px;
+  }
+}
+
+
+/* =================================================
+   SMALL MOBILE
+================================================= */
+
+@media (max-width: 380px) {
+
+  .dashboard-container {
+    padding: 12px;
+  }
+
+  .hero-content h1 {
+    font-size: 31px;
+  }
+
+  .hero-stats {
+    gap: 12px;
+  }
+
+  .hero-stat {
+    min-width: 60px;
+  }
+
+  .search-form {
+    grid-template-columns: 1fr;
+  }
+
+  .feature-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .travel-tabs button {
+    font-size: 11px;
+  }
+}
+
+
+/* =================================================
+   REDUCED MOTION
+================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .dashboard-container *,
+  .dashboard-container *::before,
+  .dashboard-container *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

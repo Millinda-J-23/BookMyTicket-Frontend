@@ -1,0 +1,152 @@
+
+<ion-content [fullscreen]="true" class="checkout-content">
+
+  <div class="checkout-container">
+
+    <header class="checkout-header">
+
+      <a routerLink="/dashboard" class="brand">
+        <h2>BookMy<span>Ticket</span></h2>
+        <p>Your journey, our priority</p>
+      </a>
+
+      <a routerLink="/cart" class="back-link">
+        <ion-icon name="arrow-back-outline"></ion-icon>
+        Back to Cart
+      </a>
+
+    </header>
+
+    <section class="page-heading">
+      <span>SECURE CHECKOUT</span>
+      <h1>Complete Your Booking</h1>
+      <p>Review your journey before confirming.</p>
+    </section>
+
+    @if (isLoading) {
+
+      <div class="state-card">
+        Loading your booking details...
+      </div>
+
+    }
+
+    @else if (errorMessage) {
+
+      <div class="state-card">
+        <h3>Checkout unavailable</h3>
+        <p>{{ errorMessage }}</p>
+
+        <a routerLink="/cart">Return to Cart</a>
+      </div>
+
+    }
+
+    @else {
+
+      <div class="checkout-grid">
+
+        <section class="booking-panel">
+
+          <h2>Your Journey</h2>
+
+          @for (booking of bookings; track booking.id) {
+
+            <article class="booking-item">
+
+              <div class="booking-top">
+                <h3>{{ booking.transport_name }}</h3>
+                <span>#{{ booking.id }}</span>
+              </div>
+
+              <div class="route">
+                <div>
+                  <strong>{{ booking.from_city }}</strong>
+                  <span>Departure</span>
+                </div>
+
+                <ion-icon name="ticket-outline"></ion-icon>
+
+                <div>
+                  <strong>{{ booking.to_city }}</strong>
+                  <span>Arrival</span>
+                </div>
+              </div>
+
+              <p>
+                Journey date:
+                {{ booking.journey_date | date:'dd MMM yyyy' }}
+              </p>
+
+              <p>
+                Passenger: {{ booking.passenger_name }}
+              </p>
+
+              <p>
+                Seats:
+                {{ booking.selected_seats.join(', ') || 'Not assigned' }}
+              </p>
+
+            </article>
+
+          }
+
+        </section>
+
+        <aside class="payment-panel">
+
+          <h2>Payment Summary</h2>
+
+          <div class="fare-row">
+            <span>Ticket Amount</span>
+            <strong>{{ ticketAmount | currency:'INR':'symbol' }}</strong>
+          </div>
+
+          <div class="fare-row">
+            <span>Convenience Fee</span>
+            <strong>{{ convenienceFee | currency:'INR':'symbol' }}</strong>
+          </div>
+
+          <div class="fare-total">
+            <span>Total Amount</span>
+            <strong>{{ grandTotal | currency:'INR':'symbol' }}</strong>
+          </div>
+
+          <h3>Payment Method</h3>
+
+          <select [(ngModel)]="paymentMethod">
+            <option value="UPI">UPI</option>
+            <option value="Card">Debit / Credit Card</option>
+            <option value="Net Banking">Net Banking</option>
+          </select>
+
+          <div class="secure-note">
+            <ion-icon name="shield-checkmark-outline"></ion-icon>
+            <span>Demo payment. No real money is charged.</span>
+          </div>
+
+          <button
+            type="button"
+            class="pay-button"
+            (click)="processPayment()"
+            [disabled]="isProcessing || bookings.length === 0">
+
+            <ion-icon name="lock-closed-outline"></ion-icon>
+
+            {{ isProcessing ? 'Confirming...' : 'Confirm Demo Payment' }}
+
+          </button>
+
+          <p class="demo-note">
+            This is a college-project payment simulation.
+          </p>
+
+        </aside>
+
+      </div>
+
+    }
+
+  </div>
+
+</ion-content>

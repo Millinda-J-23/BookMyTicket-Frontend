@@ -1,0 +1,475 @@
+<ion-content [fullscreen]="true" class="profile-content">
+
+  <div class="profile-container">
+
+    <!-- HEADER -->
+
+    <header class="profile-header">
+
+      <a class="brand" routerLink="/dashboard">
+
+        <div class="brand-icon">
+          <img
+            src="assets/images/logo.png"
+            alt="BookMyTicket Logo"
+            class="brand-logo"
+          />
+        </div>
+        <div class="brand-text">
+          <h2>BookMy<span>Ticket</span></h2>
+          <p>Your journey, our priority</p>
+        </div>
+
+      </a>
+
+      <a routerLink="/dashboard" class="back-link">
+
+        <ion-icon name="arrow-back-outline"></ion-icon>
+
+        <span>Back to Dashboard</span>
+
+      </a>
+
+    </header>
+
+
+    <!-- PAGE HEADING -->
+
+    <section class="page-heading">
+
+      <div class="heading-content">
+
+        <div class="welcome-text">
+          YOUR PERSONAL SPACE
+        </div>
+
+        <h1>My <span>Profile</span></h1>
+
+        <p class="page-description">
+          Manage your account, view your personal
+          information and get ready for your next journey.
+        </p>
+
+        <div class="heading-tags">
+
+          <div class="heading-tag">
+            <ion-icon name="shield-checkmark-outline"></ion-icon>
+            Personal Account
+          </div>
+
+          <div class="heading-tag">
+            Account Management
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- LOADING STATE -->
+
+    @if (isLoading) {
+
+      <div class="loading-card">
+
+        <div class="spinner"></div>
+
+        <h3>Loading your profile...</h3>
+
+        <p>Please wait a moment.</p>
+
+      </div>
+
+    }
+
+
+    <!-- ERROR STATE -->
+
+    @if (!isLoading && errorMessage) {
+
+      <div class="error-card">
+
+        <div class="error-icon">
+          <ion-icon name="shield-checkmark-outline"></ion-icon>
+        </div>
+
+        <h3>Something went wrong</h3>
+
+        <p>{{ errorMessage }}</p>
+
+        <button
+          class="retry-button"
+          type="button"
+          (click)="loadProfile()">
+
+          <ion-icon name="refresh-outline"></ion-icon>
+
+          Try Again
+
+        </button>
+
+      </div>
+
+    }
+
+
+    <!-- PROFILE CONTENT -->
+
+    @if (!isLoading && !errorMessage) {
+
+      <div class="profile-grid">
+
+
+        <!-- LEFT COLUMN -->
+
+        <div class="profile-left">
+
+
+          <!-- PROFILE CARD -->
+
+          <div class="profile-card">
+
+            <div class="profile-banner">
+
+              <span class="banner-label">
+                BOOKMYTICKET
+              </span>
+
+            </div>
+
+
+            <div class="profile-main">
+
+              <div class="avatar">
+                {{ getInitials() }}
+              </div>
+
+              <h2>{{ user.name }}</h2>
+
+              <p>{{ user.email }}</p>
+
+              <div class="account-badge">
+
+                <ion-icon name="checkmark-circle-outline"></ion-icon>
+
+                Registered Account
+
+              </div>
+
+            </div>
+
+
+            <div class="profile-card-footer">
+
+              <div>
+
+                <p>Welcome to your travel account</p>
+
+                <span>Let's explore the world.</span>
+
+              </div>
+
+            </div>
+
+          </div>
+
+
+          <!-- QUICK ACTIONS -->
+
+          <div class="quick-card">
+
+            <div class="card-heading">
+
+              <div class="card-heading-icon">
+                <ion-icon name="ticket-outline"></ion-icon>
+              </div>
+
+              <div>
+                <h2>Quick Actions</h2>
+                <p>Everything you need in one place.</p>
+              </div>
+
+            </div>
+
+
+            <a routerLink="/my-bookings" class="quick-action">
+
+              <div class="action-icon ticket-icon">
+                <ion-icon name="ticket-outline"></ion-icon>
+              </div>
+
+              <div class="action-text">
+                <h4>My Bookings</h4>
+                <p>View your confirmed tickets</p>
+              </div>
+
+              <ion-icon
+                name="arrow-forward-outline"
+                class="action-arrow">
+              </ion-icon>
+
+            </a>
+
+
+            <a routerLink="/dashboard" class="quick-action">
+
+              <div class="action-icon travel-icon">
+                <ion-icon name="airplane-outline"></ion-icon>
+              </div>
+
+              <div class="action-text">
+                <h4>Explore Trips</h4>
+                <p>Plan your next journey</p>
+              </div>
+
+              <ion-icon
+                name="arrow-forward-outline"
+                class="action-arrow">
+              </ion-icon>
+
+            </a>
+
+          </div>
+
+        </div>
+
+
+        <!-- RIGHT COLUMN -->
+
+        <div class="profile-right">
+
+
+          <!-- PERSONAL INFORMATION -->
+
+          <div class="details-card">
+
+            <div class="card-heading">
+
+              <div class="card-heading-icon">
+                <ion-icon name="person-outline"></ion-icon>
+              </div>
+
+              <div>
+                <h2>Personal Information</h2>
+                <p>Your registered account details</p>
+              </div>
+
+            </div>
+
+
+            <!-- NAME -->
+
+            <div class="detail-item">
+
+              <div class="detail-icon">
+                <ion-icon name="person-outline"></ion-icon>
+              </div>
+
+              <div class="detail-text">
+                <span>Full Name</span>
+                <strong>{{ user.name || 'Not available' }}</strong>
+              </div>
+
+            </div>
+
+
+            <!-- EMAIL -->
+
+            <div class="detail-item">
+
+              <div class="detail-icon">
+                <ion-icon name="mail-outline"></ion-icon>
+              </div>
+
+              <div class="detail-text">
+                <span>Email Address</span>
+                <strong>{{ user.email || 'Not available' }}</strong>
+              </div>
+
+            </div>
+
+
+            <!-- PHONE -->
+
+            <div class="detail-item">
+
+              <div class="detail-icon">
+                <ion-icon name="call-outline"></ion-icon>
+              </div>
+
+              <div class="detail-text">
+                <span>Phone Number</span>
+                <strong>{{ user.phone || 'Not available' }}</strong>
+              </div>
+
+            </div>
+
+
+            <!-- ACCOUNT ID -->
+
+            <div class="detail-item">
+
+              <div class="detail-icon">
+                <ion-icon name="shield-checkmark-outline"></ion-icon>
+              </div>
+
+              <div class="detail-text">
+                <span>Account ID</span>
+                <strong>#BMT-{{ user.id }}</strong>
+              </div>
+
+            </div>
+
+          </div>
+
+
+          <!-- TRAVEL OPTIONS -->
+
+          <div class="travel-card">
+
+            <div class="card-heading">
+
+              <div class="card-heading-icon">
+                <ion-icon name="ticket-outline"></ion-icon>
+              </div>
+
+              <div>
+                <h2>Your Travel Companion</h2>
+                <p>Choose how you want to travel.</p>
+              </div>
+
+            </div>
+
+
+            <div class="transport-grid">
+
+              <!-- FLIGHTS -->
+
+              <a
+                routerLink="/dashboard"
+                class="transport-item flight-item">
+
+                <div class="transport-icon">
+                  <ion-icon name="airplane-outline"></ion-icon>
+                </div>
+
+                <span>Flights</span>
+                <small>Fly high</small>
+
+              </a>
+
+
+              <!-- BUSES -->
+
+              <a
+                routerLink="/dashboard"
+                class="transport-item bus-item">
+
+                <div class="transport-icon">
+                  <ion-icon name="bus-outline"></ion-icon>
+                </div>
+
+                <span>Buses</span>
+                <small>Travel comfortably</small>
+
+              </a>
+
+
+              <!-- TRAINS -->
+
+              <a
+                routerLink="/dashboard"
+                class="transport-item train-item">
+
+                <div class="transport-icon">
+                  <ion-icon name="train-outline"></ion-icon>
+                </div>
+
+                <span>Trains</span>
+                <small>Enjoy the journey</small>
+
+              </a>
+
+            </div>
+
+          </div>
+
+
+          <!-- LOGOUT -->
+
+          <div class="logout-card">
+
+            <div class="logout-info">
+
+              <div class="logout-icon">
+                <ion-icon name="log-out-outline"></ion-icon>
+              </div>
+
+              <div>
+                <h3>Account Session</h3>
+                <p>Logout when you finish using your account.</p>
+              </div>
+
+            </div>
+
+
+            <button
+              class="logout-button"
+              type="button"
+              [disabled]="isLoggingOut"
+              (click)="logout()">
+
+              <ion-icon name="log-out-outline"></ion-icon>
+
+              {{ isLoggingOut ? 'Logging out...' : 'Logout' }}
+
+            </button>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    }
+
+
+    <!-- FOOTER -->
+
+    <footer class="profile-footer">
+
+      <div class="footer-brand">
+        <div class="brand-icon">
+          <img src="assets/images/logo.png"
+               alt="BookMyTicketLogo" 
+               class="brand-logo"
+          />
+        </div>
+        
+        <div>
+
+          <h3>BookMy<span>Ticket</span></h3>
+
+          <p>Your journey, our priority</p>
+
+        </div>
+
+      </div>
+
+
+      <p class="copyright">
+        © 2026 BookMyTicket. All rights reserved.
+      </p>
+
+
+      <a routerLink="/dashboard">
+        Back to Home
+      </a>
+
+    </footer>
+
+  </div>
+
+</ion-content>

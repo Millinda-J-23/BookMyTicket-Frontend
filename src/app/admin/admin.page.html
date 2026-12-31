@@ -1,0 +1,1457 @@
+<ion-content [fullscreen]="true" class="admin-content">
+
+  <div class="admin-container">
+
+    <!-- HEADER -->
+
+    <header class="admin-header">
+
+      <a class="brand" routerLink="/dashboard">
+
+        <div class="brand-icon">
+          <img
+            src="assets/images/logo.png"
+            alt="BookMyTicket Logo"
+            class="brand-logo"
+          />
+        </div>
+
+        <div class="brand-text">
+          <h2>BookMy<span>Ticket</span></h2>
+          <p>Administration Portal</p>
+        </div>
+
+      </a>
+
+      <nav class="navigation">
+
+        <button
+          type="button"
+          [class.active]="activeSection === 'overview'"
+          (click)="changeSection('overview')">
+
+          <ion-icon name="grid-outline"></ion-icon>
+          <span>Overview</span>
+
+        </button>
+
+        <button
+          type="button"
+          [class.active]="activeSection === 'bookings'"
+          (click)="changeSection('bookings')">
+
+          <ion-icon name="ticket-outline"></ion-icon>
+          <span>Bookings</span>
+
+        </button>
+
+        <button
+          type="button"
+          [class.active]="activeSection === 'passengers'"
+          (click)="changeSection('passengers')">
+
+          <ion-icon name="people-outline"></ion-icon>
+          <span>Passengers</span>
+
+        </button>
+
+      </nav>
+
+      <button
+        type="button"
+        class="refresh-button"
+        [disabled]="isLoading"
+        (click)="refreshDashboard()">
+
+        <ion-icon
+          name="refresh-outline"
+          [class.spinning]="isLoading">
+        </ion-icon>
+
+        <span>
+          {{ isLoading ? 'Refreshing...' : 'Refresh' }}
+        </span>
+
+      </button>
+
+    </header>
+
+
+    <!-- HERO SECTION -->
+
+    <section class="hero">
+
+      <div class="hero-content">
+
+        <div class="hero-badge">
+
+          <ion-icon name="shield-checkmark-outline"></ion-icon>
+
+          ADMIN CONTROL CENTER
+
+        </div>
+
+        <h1>
+          Manage your
+          <span>travel business.</span>
+        </h1>
+
+        <p>
+          Monitor flight, bus and train bookings,
+          manage passenger information and track
+          confirmed booking payments from one place.
+        </p>
+
+        <div class="hero-stats">
+
+          <div class="hero-stat">
+            <h3>{{ totalBookings }}</h3>
+            <span>Total Bookings</span>
+          </div>
+
+          <div class="hero-stat">
+            <h3>{{ confirmedBookings }}</h3>
+            <span>Confirmed</span>
+          </div>
+
+          <div class="hero-stat">
+            <h3>{{ totalUsers }}</h3>
+            <span>Registered Users</span>
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- ADMIN VISUAL -->
+
+      <div class="hero-visual">
+
+        <div class="visual-top">
+
+          <div>
+            <span>BOOKMYTICKET</span>
+            <h3>Travel Management</h3>
+          </div>
+
+          <ion-icon name="shield-checkmark-outline"></ion-icon>
+
+        </div>
+
+        <div class="visual-transports">
+
+          <div>
+            <ion-icon name="airplane-outline"></ion-icon>
+            <span>Flights</span>
+          </div>
+
+          <div>
+            <ion-icon name="bus-outline"></ion-icon>
+            <span>Buses</span>
+          </div>
+
+          <div>
+            <ion-icon name="train-outline"></ion-icon>
+            <span>Trains</span>
+          </div>
+
+        </div>
+
+        <div class="visual-bottom">
+
+          <div>
+
+            <span>Confirmed Booking Value</span>
+
+            <h2>
+              {{ formatCurrency(totalRevenue) }}
+            </h2>
+
+          </div>
+
+          <ion-icon name="trending-up-outline"></ion-icon>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- ERROR MESSAGE -->
+
+    @if (errorMessage) {
+
+      <div class="error-message">
+
+        <ion-icon name="information-circle-outline"></ion-icon>
+
+        <span>{{ errorMessage }}</span>
+
+        <button
+          type="button"
+          (click)="refreshDashboard()">
+
+          Retry
+
+        </button>
+
+      </div>
+
+    }
+
+
+    <!-- OVERVIEW -->
+
+    @if (activeSection === 'overview') {
+
+      <div class="section-heading">
+
+        <div>
+
+          <span class="section-label">
+            DASHBOARD OVERVIEW
+          </span>
+
+          <h2>Business statistics</h2>
+
+          <p>
+            View the current booking performance.
+          </p>
+
+        </div>
+
+      </div>
+
+
+      <!-- STATISTICS CARDS -->
+
+      <div class="stats-grid">
+
+        <!-- TOTAL USERS -->
+
+        <article class="stat-card">
+
+          <div class="stat-icon purple">
+
+            <ion-icon name="person-outline"></ion-icon>
+
+          </div>
+
+          <div>
+
+            <p>Total Users</p>
+
+            <h3>{{ totalUsers }}</h3>
+
+            <span>Registered accounts</span>
+
+          </div>
+
+        </article>
+
+
+        <!-- TOTAL BOOKINGS -->
+
+        <article class="stat-card">
+
+          <div class="stat-icon purple">
+
+            <ion-icon name="ticket-outline"></ion-icon>
+
+          </div>
+
+          <div>
+
+            <p>Total Bookings</p>
+
+            <h3>{{ totalBookings }}</h3>
+
+            <span>All booking records</span>
+
+          </div>
+
+        </article>
+
+
+        <!-- CONFIRMED -->
+
+        <article class="stat-card">
+
+          <div class="stat-icon green">
+
+            <ion-icon name="checkmark-circle-outline"></ion-icon>
+
+          </div>
+
+          <div>
+
+            <p>Confirmed</p>
+
+            <h3>{{ confirmedBookings }}</h3>
+
+            <span>Successful bookings</span>
+
+          </div>
+
+        </article>
+
+
+        <!-- PENDING -->
+
+        <article class="stat-card">
+
+          <div class="stat-icon orange">
+
+            <ion-icon name="cart-outline"></ion-icon>
+
+          </div>
+
+          <div>
+
+            <p>Pending Cart</p>
+
+            <h3>{{ pendingBookings }}</h3>
+
+            <span>Awaiting confirmation</span>
+
+          </div>
+
+        </article>
+
+
+        <!-- REVENUE -->
+
+        <article class="stat-card">
+
+          <div class="stat-icon blue">
+
+            <ion-icon name="wallet-outline"></ion-icon>
+
+          </div>
+
+          <div>
+
+            <p>Confirmed Value</p>
+
+            <h3 class="money">
+
+              {{ formatCurrency(totalRevenue) }}
+
+            </h3>
+
+            <span>Confirmed booking value</span>
+
+          </div>
+
+        </article>
+
+
+        <!-- PASSENGERS -->
+
+        <article class="stat-card">
+
+          <div class="stat-icon pink">
+
+            <ion-icon name="people-outline"></ion-icon>
+
+          </div>
+
+          <div>
+
+            <p>Passengers</p>
+
+            <h3>{{ totalPassengers }}</h3>
+
+            <span>Passengers across all booking statuses</span>
+
+          </div>
+
+        </article>
+
+
+        <!-- CANCELLED -->
+
+        <article class="stat-card">
+
+          <div class="stat-icon red">
+
+            <ion-icon name="close-circle-outline"></ion-icon>
+
+          </div>
+
+          <div>
+
+            <p>Cancelled</p>
+
+            <h3>{{ cancelledBookings }}</h3>
+
+            <span>
+              {{ expiredBookings }} expired bookings
+            </span>
+
+          </div>
+
+        </article>
+
+      </div>
+
+
+      <!-- TRANSPORT AND STATUS -->
+
+      <div class="analytics-grid">
+
+        <!-- TRANSPORT OVERVIEW -->
+
+        <section class="panel">
+
+          <div class="panel-heading">
+
+            <div>
+
+              <span class="section-label">
+                TRAVEL SERVICES
+              </span>
+
+              <h2>Transport overview</h2>
+
+            </div>
+
+            <div class="panel-icon">
+
+              <ion-icon name="trending-up-outline"></ion-icon>
+
+            </div>
+
+          </div>
+
+          <div class="transport-list">
+
+            <!-- FLIGHTS -->
+
+            <div class="transport-item">
+
+              <div class="transport-icon flight">
+
+                <ion-icon name="airplane-outline"></ion-icon>
+
+              </div>
+
+              <div class="transport-info">
+
+                <div class="transport-title">
+
+                  <strong>Flights</strong>
+
+                  <span>
+                    {{ getTransportCount('flight') }} bookings
+                  </span>
+
+                </div>
+
+                <div class="progress-track">
+
+                  <div
+                    class="progress-fill flight"
+                    [style.width.%]="getTransportPercentage('flight')">
+                  </div>
+
+                </div>
+
+              </div>
+
+              <strong class="percentage">
+
+                {{ getTransportPercentage('flight') }}%
+
+              </strong>
+
+            </div>
+
+
+            <!-- BUSES -->
+
+            <div class="transport-item">
+
+              <div class="transport-icon bus">
+
+                <ion-icon name="bus-outline"></ion-icon>
+
+              </div>
+
+              <div class="transport-info">
+
+                <div class="transport-title">
+
+                  <strong>Buses</strong>
+
+                  <span>
+                    {{ getTransportCount('bus') }} bookings
+                  </span>
+
+                </div>
+
+                <div class="progress-track">
+
+                  <div
+                    class="progress-fill bus"
+                    [style.width.%]="getTransportPercentage('bus')">
+                  </div>
+
+                </div>
+
+              </div>
+
+              <strong class="percentage">
+
+                {{ getTransportPercentage('bus') }}%
+
+              </strong>
+
+            </div>
+
+
+            <!-- TRAINS -->
+
+            <div class="transport-item">
+
+              <div class="transport-icon train">
+
+                <ion-icon name="train-outline"></ion-icon>
+
+              </div>
+
+              <div class="transport-info">
+
+                <div class="transport-title">
+
+                  <strong>Trains</strong>
+
+                  <span>
+                    {{ getTransportCount('train') }} bookings
+                  </span>
+
+                </div>
+
+                <div class="progress-track">
+
+                  <div
+                    class="progress-fill train"
+                    [style.width.%]="getTransportPercentage('train')">
+                  </div>
+
+                </div>
+
+              </div>
+
+              <strong class="percentage">
+
+                {{ getTransportPercentage('train') }}%
+
+              </strong>
+
+            </div>
+
+          </div>
+
+        </section>
+
+
+        <!-- BOOKING STATUS -->
+
+        <section class="panel">
+
+          <div class="panel-heading">
+
+            <div>
+
+              <span class="section-label">
+                BOOKING ACTIVITY
+              </span>
+
+              <h2>Booking status</h2>
+
+            </div>
+
+            <div class="panel-icon">
+
+              <ion-icon name="receipt-outline"></ion-icon>
+
+            </div>
+
+          </div>
+
+          <div class="status-list">
+
+            <div class="status-item">
+
+              <div>
+
+                <ion-icon
+                  class="status-icon confirmed"
+                  name="checkmark-circle-outline">
+                </ion-icon>
+
+                <span>Confirmed bookings</span>
+
+              </div>
+
+              <strong>{{ confirmedBookings }}</strong>
+
+            </div>
+
+
+            <div class="status-item">
+
+              <div>
+
+                <ion-icon
+                  class="status-icon cart"
+                  name="time-outline">
+                </ion-icon>
+
+                <span>Pending bookings</span>
+
+              </div>
+
+              <strong>{{ pendingBookings }}</strong>
+
+            </div>
+
+
+            <div class="status-item">
+
+              <div>
+
+                <ion-icon
+                  class="status-icon cancelled"
+                  name="close-circle-outline">
+                </ion-icon>
+
+                <span>Cancelled bookings</span>
+
+              </div>
+
+              <strong>{{ cancelledBookings }}</strong>
+
+            </div>
+
+
+            <div class="status-item">
+
+              <div>
+
+                <ion-icon
+                  class="status-icon expired"
+                  name="calendar-outline">
+                </ion-icon>
+
+                <span>Expired bookings</span>
+
+              </div>
+
+              <strong>{{ expiredBookings }}</strong>
+
+            </div>
+
+          </div>
+
+        </section>
+
+      </div>
+
+
+      <!-- RECENT BOOKINGS -->
+
+      <section class="panel bookings-panel">
+
+        <div class="panel-heading">
+
+          <div>
+
+            <span class="section-label">
+              LATEST ACTIVITY
+            </span>
+
+            <h2>Recent bookings</h2>
+
+            <p>Latest booking records from Django.</p>
+
+          </div>
+
+          <button
+            type="button"
+            class="view-all-button"
+            (click)="changeSection('bookings')">
+
+            View All
+
+            <ion-icon name="arrow-forward-outline"></ion-icon>
+
+          </button>
+
+        </div>
+
+        <div class="table-wrapper">
+
+          <table>
+
+            <thead>
+
+              <tr>
+
+                <th>Booking ID</th>
+                <th>Passenger</th>
+                <th>Transport</th>
+                <th>Route</th>
+                <th>Amount</th>
+                <th>Status</th>
+                <th>Action</th>
+
+              </tr>
+
+            </thead>
+
+            <tbody>
+
+              @for (booking of recentBookings; track booking.id) {
+
+                <tr>
+
+                  <td class="booking-id">
+                    #{{ booking.id }}
+                  </td>
+
+                  <td>
+
+                    <div class="passenger-cell">
+
+                      <div class="avatar">
+
+                        {{ booking.passengerName.charAt(0).toUpperCase() }}
+
+                      </div>
+
+                      {{ booking.passengerName }}
+
+                    </div>
+
+                  </td>
+
+                  <td>
+
+                    <div class="transport-cell">
+
+                      <ion-icon
+                        [name]="getTransportIcon(booking.type)">
+                      </ion-icon>
+
+                      <div>
+
+                        <strong>{{ booking.name }}</strong>
+
+                        <small>{{ booking.number }}</small>
+
+                      </div>
+
+                    </div>
+
+                  </td>
+
+                  <td>
+
+                    <div class="route-cell">
+
+                      <span>{{ booking.from }}</span>
+
+                      <ion-icon name="arrow-forward-outline"></ion-icon>
+
+                      <span>{{ booking.to }}</span>
+
+                    </div>
+
+                  </td>
+
+                  <td class="amount">
+
+                    {{ formatCurrency(booking.totalPrice) }}
+
+                  </td>
+
+                  <td>
+
+                    <span
+                      class="status-badge"
+                      [ngClass]="booking.status">
+
+                      {{ getStatusLabel(booking.status) }}
+
+                    </span>
+
+                  </td>
+
+                  <td>
+
+                    <button
+                      type="button"
+                      class="action-button"
+                      aria-label="View booking details"
+                      (click)="viewBooking(booking)">
+
+                      <ion-icon name="eye-outline"></ion-icon>
+
+                    </button>
+
+                  </td>
+
+                </tr>
+
+              }
+
+            </tbody>
+
+          </table>
+
+        </div>
+
+
+        @if (!isLoading && recentBookings.length === 0) {
+
+          <div class="empty-state">
+
+            <div class="empty-icon">
+
+              <ion-icon name="ticket-outline"></ion-icon>
+
+            </div>
+
+            <h3>No bookings available</h3>
+
+            <p>
+              New bookings will appear here after refreshing.
+            </p>
+
+          </div>
+
+        }
+
+      </section>
+
+
+      <!-- RECENT REGISTERED USERS -->
+
+      <section class="panel bookings-panel">
+
+        <div class="panel-heading">
+
+          <div>
+
+            <span class="section-label">
+              USER MANAGEMENT
+            </span>
+
+            <h2>Recent registered users</h2>
+
+            <p>
+              Latest user accounts from the Django database.
+            </p>
+
+          </div>
+
+          <div class="panel-icon">
+
+            <ion-icon name="people-outline"></ion-icon>
+
+          </div>
+
+        </div>
+
+        <div class="table-wrapper">
+
+          <table>
+
+            <thead>
+
+              <tr>
+
+                <th>User ID</th>
+
+                <th>Name</th>
+
+                <th>Email</th>
+
+                <th>Phone</th>
+
+              </tr>
+
+            </thead>
+
+            <tbody>
+
+              @for (user of recentUsers; track user.id) {
+
+                <tr>
+
+                  <td class="booking-id">
+
+                    #{{ user.id }}
+
+                  </td>
+
+                  <td>
+
+                    <div class="passenger-cell">
+
+                      <div class="avatar">
+
+                        {{ user.name.charAt(0).toUpperCase() }}
+
+                      </div>
+
+                      <strong>{{ user.name }}</strong>
+
+                    </div>
+
+                  </td>
+
+                  <td>
+
+                    {{ user.email }}
+
+                  </td>
+
+                  <td>
+
+                    {{ user.phone || 'Not provided' }}
+
+                  </td>
+
+                </tr>
+
+              }
+
+            </tbody>
+
+          </table>
+
+        </div>
+
+
+        @if (!isLoading && recentUsers.length === 0) {
+
+          <div class="empty-state">
+
+            <div class="empty-icon">
+
+              <ion-icon name="people-outline"></ion-icon>
+
+            </div>
+
+            <h3>No registered users available</h3>
+
+            <p>
+              Recently registered accounts will appear here.
+            </p>
+
+          </div>
+
+        }
+
+      </section>
+
+    }
+
+
+    <!-- ALL BOOKINGS -->
+
+    @if (activeSection === 'bookings') {
+
+      <section class="panel bookings-panel">
+
+        <div class="panel-heading">
+
+          <div>
+
+            <span class="section-label">
+              BOOKING MANAGEMENT
+            </span>
+
+            <h2>All bookings</h2>
+
+            <p>
+              Search and filter all flight, bus and train bookings.
+            </p>
+
+          </div>
+
+          <div class="panel-icon">
+
+            <ion-icon name="ticket-outline"></ion-icon>
+
+          </div>
+
+        </div>
+
+
+        <!-- SEARCH AND FILTER -->
+
+        <div class="filter-grid">
+
+          <div class="input-group">
+
+            <label for="search-bookings">
+              Search bookings
+            </label>
+
+            <div class="input-box">
+
+              <ion-icon name="search-outline"></ion-icon>
+
+              <input
+                id="search-bookings"
+                type="text"
+                placeholder="Name, booking ID, route..."
+                [(ngModel)]="searchText"
+              />
+
+            </div>
+
+          </div>
+
+
+          <div class="input-group">
+
+            <label for="transport-filter">
+              Transport type
+            </label>
+
+            <div class="input-box">
+
+              <ion-icon name="airplane-outline"></ion-icon>
+
+              <select
+                id="transport-filter"
+                [(ngModel)]="selectedTransport">
+
+                <option value="all">All Transport</option>
+                <option value="flight">Flights</option>
+                <option value="bus">Buses</option>
+                <option value="train">Trains</option>
+
+              </select>
+
+            </div>
+
+          </div>
+
+
+          <div class="input-group">
+
+            <label for="status-filter">
+              Booking status
+            </label>
+
+            <div class="input-box">
+
+              <ion-icon name="grid-outline"></ion-icon>
+
+              <select
+                id="status-filter"
+                [(ngModel)]="selectedStatus">
+
+                <option value="all">All Status</option>
+                <option value="confirmed">Confirmed</option>
+                <option value="cart">Pending</option>
+                <option value="cancelled">Cancelled</option>
+                <option value="expired">Expired</option>
+
+              </select>
+
+            </div>
+
+          </div>
+
+        </div>
+
+
+        <div class="result-count">
+
+          Showing {{ filteredBookings.length }} of
+          {{ totalBookings }} bookings
+
+        </div>
+
+
+        <!-- BOOKINGS TABLE -->
+
+        <div class="table-wrapper">
+
+          <table>
+
+            <thead>
+
+              <tr>
+
+                <th>ID</th>
+                <th>Passenger</th>
+                <th>Transport</th>
+                <th>Route</th>
+                <th>Journey Date</th>
+                <th>Amount</th>
+                <th>Status</th>
+                <th>Details</th>
+
+              </tr>
+
+            </thead>
+
+            <tbody>
+
+              @for (booking of filteredBookings; track booking.id) {
+
+                <tr>
+
+                  <td class="booking-id">
+
+                    #{{ booking.id }}
+
+                  </td>
+
+                  <td>
+
+                    <div class="passenger-cell">
+
+                      <div class="avatar">
+
+                        {{ booking.passengerName.charAt(0).toUpperCase() }}
+
+                      </div>
+
+                      <div>
+
+                        <strong>{{ booking.passengerName }}</strong>
+
+                        <small>
+                          {{ booking.passengers }} passenger(s)
+                        </small>
+
+                      </div>
+
+                    </div>
+
+                  </td>
+
+                  <td>
+
+                    <div class="transport-cell">
+
+                      <ion-icon
+                        [name]="getTransportIcon(booking.type)">
+                      </ion-icon>
+
+                      <div>
+
+                        <strong>{{ booking.name }}</strong>
+
+                        <small>{{ booking.number }}</small>
+
+                      </div>
+
+                    </div>
+
+                  </td>
+
+                  <td>
+
+                    <div class="route-cell">
+
+                      {{ booking.from }}
+
+                      <ion-icon name="arrow-forward-outline"></ion-icon>
+
+                      {{ booking.to }}
+
+                    </div>
+
+                  </td>
+
+                  <td>
+
+                    {{ booking.journeyDate }}
+
+                  </td>
+
+                  <td class="amount">
+
+                    {{ formatCurrency(booking.totalPrice) }}
+
+                  </td>
+
+                  <td>
+
+                    <span
+                      class="status-badge"
+                      [ngClass]="booking.status">
+
+                      {{ getStatusLabel(booking.status) }}
+
+                    </span>
+
+                  </td>
+
+                  <td>
+
+                    <button
+                      type="button"
+                      class="action-button"
+                      aria-label="View booking details"
+                      (click)="viewBooking(booking)">
+
+                      <ion-icon name="eye-outline"></ion-icon>
+
+                    </button>
+
+                  </td>
+
+                </tr>
+
+              }
+
+            </tbody>
+
+          </table>
+
+        </div>
+
+
+        @if (!isLoading && filteredBookings.length === 0) {
+
+          <div class="empty-state">
+
+            <div class="empty-icon">
+
+              <ion-icon name="search-outline"></ion-icon>
+
+            </div>
+
+            <h3>No matching bookings</h3>
+
+            <p>
+              Try changing your search or filter options.
+            </p>
+
+          </div>
+
+        }
+
+      </section>
+
+    }
+
+
+    <!-- PASSENGERS -->
+
+    @if (activeSection === 'passengers') {
+
+      <section class="panel bookings-panel">
+
+        <div class="panel-heading">
+
+          <div>
+
+            <span class="section-label">
+              PASSENGER MANAGEMENT
+            </span>
+
+            <h2>Confirmed passengers</h2>
+
+            <p>
+              Passenger details from confirmed bookings.
+            </p>
+
+          </div>
+
+          <div class="panel-icon">
+
+            <ion-icon name="people-outline"></ion-icon>
+
+          </div>
+
+        </div>
+
+        <div class="table-wrapper">
+
+          <table>
+
+            <thead>
+
+              <tr>
+
+                <th>Passenger</th>
+                <th>Booking ID</th>
+                <th>Transport</th>
+                <th>Class</th>
+                <th>Seats</th>
+                <th>Details</th>
+
+              </tr>
+
+            </thead>
+
+            <tbody>
+
+              @for (booking of passengerBookings; track booking.id) {
+
+                <tr>
+
+                  <td>
+
+                    <div class="passenger-cell">
+
+                      <div class="avatar">
+
+                        {{ booking.passengerName.charAt(0).toUpperCase() }}
+
+                      </div>
+
+                      <div>
+
+                        <strong>{{ booking.passengerName }}</strong>
+
+                        <small>
+                          {{ booking.passengers }} passenger(s)
+                        </small>
+
+                      </div>
+
+                    </div>
+
+                  </td>
+
+                  <td class="booking-id">
+
+                    #{{ booking.id }}
+
+                  </td>
+
+                  <td>
+
+                    <div class="transport-cell">
+
+                      <ion-icon
+                        [name]="getTransportIcon(booking.type)">
+                      </ion-icon>
+
+                      {{ booking.name }}
+
+                    </div>
+
+                  </td>
+
+                  <td>
+
+                    {{ booking.travelClass }}
+
+                  </td>
+
+                  <td>
+
+                    {{ booking.seats.join(', ') || 'Not selected' }}
+
+                  </td>
+
+                  <td>
+
+                    <button
+                      type="button"
+                      class="action-button"
+                      aria-label="View passenger details"
+                      (click)="viewBooking(booking)">
+
+                      <ion-icon name="eye-outline"></ion-icon>
+
+                    </button>
+
+                  </td>
+
+                </tr>
+
+              }
+
+            </tbody>
+
+          </table>
+
+        </div>
+
+
+        @if (!isLoading && passengerBookings.length === 0) {
+
+          <div class="empty-state">
+
+            <div class="empty-icon">
+
+              <ion-icon name="people-outline"></ion-icon>
+
+            </div>
+
+            <h3>No confirmed passengers</h3>
+
+            <p>
+              Confirmed booking passengers will appear here.
+            </p>
+
+          </div>
+
+        }
+
+      </section>
+
+    }
+
+
+    <!-- FOOTER -->
+
+    <footer class="admin-footer">
+
+      <div class="footer-brand">
+
+        <div class="brand-icon">
+
+          <img
+            src="assets/images/logo.png"
+            alt="BookMyTicket Logo"
+            class="brand-logo"
+          />
+
+        </div>
+
+        <div>
+
+          <h3>BookMy<span>Ticket</span></h3>
+
+          <p>Administration Portal</p>
+
+        </div>
+
+      </div>
+
+      <p>
+
+        © 2026 BookMyTicket · Admin Dashboard
+
+      </p>
+
+      <a routerLink="/dashboard">
+
+        <ion-icon name="home-outline"></ion-icon>
+
+        Back to Website
+
+      </a>
+
+    </footer>
+
+  </div>
+
+</ion-content>

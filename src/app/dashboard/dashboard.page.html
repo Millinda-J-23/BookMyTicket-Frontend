@@ -1,0 +1,694 @@
+<ion-content class="dashboard-content">
+
+  <div class="dashboard-container">
+
+    <!-- HEADER -->
+    <header class="dashboard-header">
+
+      <a class="brand" routerLink="/dashboard">
+
+        <div class="brand-icon">
+            <img
+              src="assets/images/logo.png"
+              alt="BookMyTicket Logo"
+              class="brand-logo"
+            />
+        </div>
+
+        <div class="brand-text">
+          <h2>BookMy<span>Ticket</span></h2>
+          <p>Your journey, our priority</p>
+        </div>
+
+      </a>
+
+      <nav class="navigation">
+
+        <a routerLink="/dashboard"
+           routerLinkActive="active"
+           [routerLinkActiveOptions]="{ exact: true }">
+          <ion-icon name="home-outline"></ion-icon>
+          <span>Home</span>
+        </a>
+
+        <a routerLink="/my-bookings"
+           routerLinkActive="active">
+          <ion-icon name="ticket-outline"></ion-icon>
+          <span>My Bookings</span>
+        </a>
+
+        <a routerLink="/profile"
+           routerLinkActive="active">
+          <ion-icon name="person-circle-outline"></ion-icon>
+          <span>Profile</span>
+        </a>
+
+        <a routerLink="/cart"
+           routerLinkActive="active">
+          <ion-icon name="cart-outline"></ion-icon>
+          <span>Cart</span>
+        </a>
+
+      </nav>
+
+    </header>
+
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+
+      <div class="hero-content">
+
+        <span class="hero-badge">
+          <ion-icon name="sparkles-outline"></ion-icon>
+          Explore more. Travel better.
+        </span>
+
+        <h1>
+          Your next journey
+          <br>
+          starts <span>here.</span>
+        </h1>
+
+        <p class="hero-description">
+          Book flights, buses and trains with ease.
+          Discover new destinations and make every
+          journey memorable.
+        </p>
+
+        <div class="hero-stats">
+
+          <div class="hero-stat">
+            <h3>3</h3>
+            <p>Travel options</p>
+          </div>
+
+          <div class="hero-stat">
+            <h3>24/7</h3>
+            <p>Digital access</p>
+          </div>
+
+          <div class="hero-stat">
+            <h3>100%</h3>
+            <p>Digital experience</p>
+          </div>
+
+        </div>
+
+      </div>
+
+      <div class="hero-image">
+
+        @if (travelType === 'flight') {
+          <img src="assets/images/airplane.avif"
+               alt="Flight journey">
+        }
+
+        @if (travelType === 'bus') {
+          <img src="assets/images/bus.jpg"
+               alt="Bus journey">
+        }
+
+        @if (travelType === 'train') {
+          <img src="assets/images/train.jpg"
+               alt="Train journey">
+        }
+
+        <div class="image-overlay"></div>
+
+        <div class="image-caption">
+
+          <ion-icon name="location-outline"></ion-icon>
+
+          <span>
+            Beautiful journeys begin here
+          </span>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- BOOKING SECTION -->
+    <section class="booking-card">
+
+      <div class="booking-heading">
+
+        <div>
+
+          <span class="section-label">
+            PLAN YOUR JOURNEY
+          </span>
+
+          <h2>Where are you going?</h2>
+
+          <p>
+            Find the perfect journey in just a few steps.
+          </p>
+
+        </div>
+
+        <div class="booking-icon">
+          <ion-icon name="navigate-outline"></ion-icon>
+        </div>
+
+      </div>
+
+
+      <!-- TRAVEL TABS -->
+      <div class="travel-tabs">
+
+        <button type="button"
+                [class.active]="travelType === 'flight'"
+                [attr.aria-pressed]="travelType === 'flight'"
+                (click)="selectTravelType('flight')">
+
+          <ion-icon name="airplane-outline"></ion-icon>
+          <span>Flights</span>
+
+        </button>
+
+        <button type="button"
+                [class.active]="travelType === 'bus'"
+                [attr.aria-pressed]="travelType === 'bus'"
+                (click)="selectTravelType('bus')">
+
+          <ion-icon name="bus-outline"></ion-icon>
+          <span>Buses</span>
+
+        </button>
+
+        <button type="button"
+                [class.active]="travelType === 'train'"
+                [attr.aria-pressed]="travelType === 'train'"
+                (click)="selectTravelType('train')">
+
+          <ion-icon name="train-outline"></ion-icon>
+          <span>Trains</span>
+
+        </button>
+
+      </div>
+
+
+      <!-- TRIP OPTIONS -->
+      @if (travelType === 'flight') {
+
+        <div class="trip-options">
+
+          <label class="trip-option">
+
+            <input type="radio"
+                   name="tripType"
+                   value="one-way"
+                   [(ngModel)]="tripType">
+
+            <span>One way</span>
+
+          </label>
+
+          <label class="trip-option">
+
+            <input type="radio"
+                   name="tripType"
+                   value="round-trip"
+                   [(ngModel)]="tripType">
+
+            <span>Round trip</span>
+
+          </label>
+
+        </div>
+
+      }
+
+
+      <!-- SEARCH FORM -->
+      <div class="search-form">
+
+        <!-- FROM -->
+        <div class="input-group">
+
+          <label for="from-city">From</label>
+
+          <div class="input-box">
+
+            <ion-icon name="location-outline"></ion-icon>
+
+            <select id="from-city"
+                    [(ngModel)]="from">
+
+              @for (city of cities; track city) {
+                <option [value]="city">
+                  {{ city }}
+                </option>
+              }
+
+            </select>
+
+          </div>
+
+        </div>
+
+
+        <!-- TO -->
+        <div class="input-group">
+
+          <label for="to-city">To</label>
+
+          <div class="input-box">
+
+            <ion-icon name="location-outline"></ion-icon>
+
+            <select id="to-city"
+                    [(ngModel)]="to">
+
+              @for (city of cities; track city) {
+                <option [value]="city">
+                  {{ city }}
+                </option>
+              }
+
+            </select>
+
+          </div>
+
+        </div>
+
+
+        <!-- DEPARTURE -->
+        <div class="input-group">
+
+          <label for="departure-date">
+            Departure date
+          </label>
+
+          <div class="input-box">
+
+            <ion-icon name="calendar-outline"></ion-icon>
+
+            <input id="departure-date"
+                   type="date"
+                   [ngModel]="journeyDate"
+                   (ngModelChange)="updateJourneyDate($event)"
+                   [min]="today">
+
+          </div>
+
+        </div>
+
+
+        <!-- RETURN -->
+        @if (
+          travelType === 'flight' &&
+          tripType === 'round-trip'
+        ) {
+
+          <div class="input-group">
+
+            <label for="return-date">
+              Return date
+            </label>
+
+            <div class="input-box">
+
+              <ion-icon name="calendar-outline"></ion-icon>
+
+              <input id="return-date"
+                     type="date"
+                     [(ngModel)]="returnDate"
+                     [min]="journeyDate">
+
+            </div>
+
+          </div>
+
+        }
+
+
+        <!-- PASSENGERS -->
+        <div class="input-group">
+
+          <label for="passenger-count">
+            Passengers
+          </label>
+
+          <div class="input-box">
+
+            <ion-icon name="people-outline"></ion-icon>
+
+            <select id="passenger-count"
+                    [(ngModel)]="passengers">
+
+              <option [ngValue]="1">1 Passenger</option>
+              <option [ngValue]="2">2 Passengers</option>
+              <option [ngValue]="3">3 Passengers</option>
+              <option [ngValue]="4">4 Passengers</option>
+              <option [ngValue]="5">5 Passengers</option>
+              <option [ngValue]="6">6 Passengers</option>
+
+            </select>
+
+          </div>
+
+        </div>
+
+
+        <!-- TRAVEL CLASS -->
+        @if (travelType === 'flight') {
+
+          <div class="input-group">
+
+            <label for="travel-class">
+              Travel class
+            </label>
+
+            <div class="input-box">
+
+              <ion-icon name="briefcase-outline"></ion-icon>
+
+              <select id="travel-class"
+                      [(ngModel)]="travelClass">
+
+                <option value="Economy">
+                  Economy
+                </option>
+
+                <option value="Premium Economy">
+                  Premium Economy
+                </option>
+
+                <option value="Business">
+                  Business
+                </option>
+
+                <option value="First Class">
+                  First Class
+                </option>
+
+              </select>
+
+            </div>
+
+          </div>
+
+        }
+
+      </div>
+
+
+      <!-- SEARCH BUTTON -->
+      <button type="button"
+              class="search-button"
+              (click)="searchTravel()">
+
+        <ion-icon name="search-outline"></ion-icon>
+
+        <span>
+          Search
+          {{
+            travelType === 'flight'
+              ? 'Flights'
+              : travelType === 'bus'
+              ? 'Buses'
+              : 'Trains'
+          }}
+        </span>
+
+        <ion-icon name="arrow-forward-outline"></ion-icon>
+
+      </button>
+
+    </section>
+
+
+    <!-- SERVICES -->
+    <section class="services">
+
+      <div class="section-heading">
+
+        <span class="section-label">
+          TRAVEL YOUR WAY
+        </span>
+
+        <h2>Choose your experience</h2>
+
+        <p>
+          Three ways to travel.
+          One simple booking experience.
+        </p>
+
+      </div>
+
+      <div class="service-grid">
+
+        <!-- FLIGHT -->
+        <article class="service-card">
+
+          <div class="service-image">
+
+            <img src="assets/images/airplane.avif"
+                 alt="Airplane journey"
+                 loading="lazy">
+
+            <span class="service-tag">
+              <ion-icon name="airplane-outline"></ion-icon>
+              FLIGHTS
+            </span>
+
+          </div>
+
+          <div class="service-details">
+
+            <h3>Fly beyond limits</h3>
+
+            <p>
+              Explore destinations faster and enjoy
+              a comfortable journey above the clouds.
+            </p>
+
+            <button type="button"
+                    (click)="openBooking('flight')">
+
+              <span>Explore Flights</span>
+
+              <ion-icon name="arrow-forward-outline"></ion-icon>
+
+            </button>
+
+          </div>
+
+        </article>
+
+
+        <!-- BUS -->
+        <article class="service-card">
+
+          <div class="service-image">
+
+            <img src="assets/images/bus.jpg"
+                 alt="Bus journey"
+                 loading="lazy">
+
+            <span class="service-tag">
+              <ion-icon name="bus-outline"></ion-icon>
+              BUSES
+            </span>
+
+          </div>
+
+          <div class="service-details">
+
+            <h3>Comfort on the road</h3>
+
+            <p>
+              Discover convenient and affordable bus
+              journeys for your everyday adventures.
+            </p>
+
+            <button type="button"
+                    (click)="openBooking('bus')">
+
+              <span>Explore Buses</span>
+
+              <ion-icon name="arrow-forward-outline"></ion-icon>
+
+            </button>
+
+          </div>
+
+        </article>
+
+
+        <!-- TRAIN -->
+        <article class="service-card">
+
+          <div class="service-image">
+
+            <img src="assets/images/train.jpg"
+                 alt="Train journey"
+                 loading="lazy">
+
+            <span class="service-tag">
+              <ion-icon name="train-outline"></ion-icon>
+              TRAINS
+            </span>
+
+          </div>
+
+          <div class="service-details">
+
+            <h3>Enjoy the scenic route</h3>
+
+            <p>
+              Sit back, relax and experience the joy
+              of travelling through beautiful landscapes.
+            </p>
+
+            <button type="button"
+                    (click)="openBooking('train')">
+
+              <span>Explore Trains</span>
+
+              <ion-icon name="arrow-forward-outline"></ion-icon>
+
+            </button>
+
+          </div>
+
+        </article>
+
+      </div>
+
+    </section>
+
+
+    <!-- FEATURES -->
+    <section class="features">
+
+      <div class="section-heading centered">
+
+        <span class="section-label">
+          WHY BOOKMYTICKET
+        </span>
+
+        <h2>Made for better journeys</h2>
+
+        <p>
+          Everything you need for a simple
+          digital travel experience.
+        </p>
+
+      </div>
+
+      <div class="feature-grid">
+
+        <article class="feature-card">
+
+          <div class="feature-icon">
+            <ion-icon name="flash-outline"></ion-icon>
+          </div>
+
+          <h3>Quick booking</h3>
+
+          <p>
+            Find your journey and complete your
+            booking in a few simple steps.
+          </p>
+
+        </article>
+
+        <article class="feature-card">
+
+          <div class="feature-icon">
+            <ion-icon name="shield-checkmark-outline"></ion-icon>
+          </div>
+
+          <h3>Simple experience</h3>
+
+          <p>
+            Enjoy a clean and organized interface
+            designed for easy navigation.
+          </p>
+
+        </article>
+
+        <article class="feature-card">
+
+          <div class="feature-icon">
+            <ion-icon name="ticket-outline"></ion-icon>
+          </div>
+
+          <h3>Digital tickets</h3>
+
+          <p>
+            View and manage your bookings
+            from a single dashboard.
+          </p>
+
+        </article>
+
+        <article class="feature-card">
+
+          <div class="feature-icon">
+            <ion-icon name="phone-portrait-outline"></ion-icon>
+          </div>
+
+          <h3>Travel anywhere</h3>
+
+          <p>
+            Access your travel dashboard
+            on mobile or desktop.
+          </p>
+
+        </article>
+
+      </div>
+
+    </section>
+
+
+    <!-- FOOTER -->
+    <footer class="dashboard-footer">
+
+      <div class="footer-brand">
+
+        <div class="brand-icon">
+            <img
+              src="assets/images/logo.png"
+              alt="BookMyTicket Logo"
+              class="brand-logo"
+            />
+        </div>
+
+        <div>
+
+          <h3>BookMy<span>Ticket</span></h3>
+
+          <p>Your journey, our priority.</p>
+
+        </div>
+
+      </div>
+
+      <p class="copyright">
+        © 2026 BookMyTicket. All rights reserved.
+      </p>
+
+      <div class="footer-links">
+
+        <a routerLink="/dashboard">Home</a>
+
+        <a routerLink="/my-bookings">My Bookings</a>
+
+        <a routerLink="/profile">Profile</a>
+
+      </div>
+
+    </footer>
+
+  </div>
+
+</ion-content>

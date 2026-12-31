@@ -1,0 +1,1248 @@
+/* =================================================
+   BOOKMYTICKET
+   PROFESSIONAL PURPLE & WHITE REGISTER PAGE
+================================================= */
+
+:host {
+  display: block;
+
+  font-family: "Inter", "Poppins", Arial, sans-serif;
+
+  --page-bg: #f7f5fc;
+  --white: #ffffff;
+  --primary: #713bd1;
+  --primary-hover: #5d2bb9;
+  --lavender: #b794ff;
+  --text-dark: #251b3d;
+  --text-muted: #746b88;
+  --border: #ebe6f3;
+}
+
+/* =================================================
+   MAIN CONTENT
+================================================= */
+
+ion-content.register-content {
+  --background: #f7f5fc;
+  --padding-top: 0;
+  --padding-bottom: 0;
+  --padding-start: 0;
+  --padding-end: 0;
+}
+
+.outer-container {
+  width: 100%;
+  min-height: 100vh;
+
+  padding: 35px 5%;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  box-sizing: border-box;
+
+  background:
+    radial-gradient(
+      circle at 90% 5%,
+      rgba(183, 148, 255, 0.15),
+      transparent 30%
+    ),
+    radial-gradient(
+      circle at 10% 95%,
+      rgba(183, 148, 255, 0.10),
+      transparent 35%
+    ),
+    #f7f5fc;
+}
+
+.outer-container * {
+  box-sizing: border-box;
+}
+
+/* =================================================
+   MAIN REGISTER PANEL
+================================================= */
+
+.register-panel {
+  position: relative;
+  isolation: isolate;
+
+  display: grid;
+
+  grid-template-columns:
+    minmax(0, 1fr)
+    minmax(0, 1fr);
+
+  width: 100%;
+  max-width: 1150px;
+  min-height: 850px;
+
+  overflow: hidden;
+
+  border: 1px solid #eee9f5;
+  border-radius: 26px;
+
+  background: #ffffff;
+
+  box-shadow:
+    0 20px 60px rgba(62, 35, 105, 0.15);
+}
+
+/* =================================================
+   LEFT BRANDING SECTION
+================================================= */
+
+.branding-section {
+  position: relative;
+  isolation: isolate;
+
+  min-width: 0;
+
+  padding: 55px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  overflow: hidden;
+
+  border-radius: 25px 0 0 25px;
+
+  background:
+    radial-gradient(
+      circle at 90% 25%,
+      rgba(183, 148, 255, 0.25),
+      transparent 42%
+    ),
+    linear-gradient(
+      145deg,
+      #160d2e 0%,
+      #21103f 40%,
+      #30175a 72%,
+      #713bd1 100%
+    );
+
+  color: #ffffff;
+}
+
+/* =================================================
+   DECORATIVE BACKGROUND
+================================================= */
+
+.background-shape {
+  position: absolute;
+
+  z-index: -1;
+
+  border-radius: 50%;
+
+  pointer-events: none;
+}
+
+.shape-one {
+  width: 350px;
+  height: 350px;
+
+  top: -150px;
+  right: -120px;
+
+  border: 1px solid rgba(183, 148, 255, 0.25);
+
+  box-shadow:
+    0 0 0 35px rgba(183, 148, 255, 0.06),
+    0 0 0 75px rgba(183, 148, 255, 0.04);
+}
+
+.shape-two {
+  width: 220px;
+  height: 220px;
+
+  bottom: -85px;
+  left: -70px;
+
+  background: rgba(183, 148, 255, 0.10);
+}
+
+.shape-three {
+  width: 100px;
+  height: 100px;
+
+  right: 35px;
+  bottom: 50px;
+
+  border: 1px solid rgba(255, 255, 255, 0.12);
+
+  background: rgba(255, 255, 255, 0.04);
+}
+
+/* =================================================
+   WELCOME CONTENT
+================================================= */
+
+.welcome-content {
+  position: relative;
+
+  z-index: 2;
+
+  width: 100%;
+  max-width: 420px;
+}
+
+/* =================================================
+   BRAND LOGO AND NAME
+================================================= */
+
+.brand {
+  display: flex;
+  align-items: center;
+
+  gap: 13px;
+
+  margin-bottom: 55px;
+}
+
+/* WHITE LOGO BOX */
+
+.brand-icon {
+  width: 64px;
+  height: 64px;
+
+  flex-shrink: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 5px;
+
+  overflow: hidden;
+
+  border: 1px solid rgba(255, 255, 255, 0.75);
+
+  border-radius: 16px;
+
+  background: transparent;
+
+  box-shadow:
+    0 8px 22px rgba(22, 13, 46, 0.25);
+}
+
+/* PNG LOGO */
+
+.brand-logo {
+  display: block;
+
+  width: 100%;
+  height: 100%;
+
+  max-width: 100%;
+  max-height: 100%;
+
+  object-fit: contain;
+  object-position: center;
+
+  border-radius: 8px;
+}
+
+/* BRAND TEXT */
+
+.brand-text {
+  min-width: 0;
+}
+
+.brand-text h2 {
+  margin: 0;
+
+  color: #ffffff;
+
+  font-size: 25px;
+  font-weight: 800;
+
+  line-height: 1.2;
+  letter-spacing: -0.7px;
+
+  white-space: nowrap;
+}
+
+.brand-text h2 span {
+  color: #c5a5ff;
+}
+
+.brand-text p {
+  margin: 6px 0 0;
+
+  color: #cfc0e8;
+
+  font-size: 11px;
+  font-weight: 500;
+
+  line-height: 1.4;
+  letter-spacing: 0.3px;
+
+  white-space: nowrap;
+}
+
+/* =================================================
+   WELCOME TAG
+================================================= */
+
+.welcome-tag {
+  width: fit-content;
+
+  display: inline-flex;
+  align-items: center;
+
+  gap: 9px;
+
+  padding: 8px 14px;
+
+  border: 1px solid rgba(183, 148, 255, 0.25);
+
+  border-radius: 30px;
+
+  background: rgba(183, 148, 255, 0.12);
+
+  color: #d9c2ff;
+
+  font-size: 11px;
+  font-weight: 700;
+
+  letter-spacing: 0.8px;
+}
+
+.tag-dot {
+  width: 8px;
+  height: 8px;
+
+  flex-shrink: 0;
+
+  border-radius: 50%;
+
+  background: #b794ff;
+
+  box-shadow: 0 0 10px #b794ff;
+}
+
+/* =================================================
+   WELCOME HEADING
+================================================= */
+
+.welcome-content h1 {
+  margin: 25px 0 18px;
+
+  color: #ffffff;
+
+  font-size: clamp(34px, 4vw, 47px);
+  font-weight: 800;
+
+  line-height: 1.15;
+
+  letter-spacing: -1.2px;
+
+  overflow-wrap: break-word;
+}
+
+.welcome-content h1 span {
+  color: #d9c2ff;
+}
+
+.welcome-description {
+  max-width: 400px;
+
+  margin: 0;
+
+  color: #d0c4e3;
+
+  font-size: 15px;
+  font-weight: 400;
+
+  line-height: 1.75;
+}
+
+/* =================================================
+   REGISTRATION BENEFITS
+================================================= */
+
+.travel-benefits {
+  display: flex;
+  flex-direction: column;
+
+  gap: 14px;
+
+  margin-top: 30px;
+}
+
+.benefit-item {
+  display: flex;
+  align-items: center;
+
+  gap: 12px;
+
+  color: #e1d4f5;
+
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.benefit-icon {
+  width: 34px;
+  height: 34px;
+
+  flex-shrink: 0;
+
+  display: grid;
+  place-items: center;
+
+  border: 1px solid rgba(183, 148, 255, 0.25);
+
+  border-radius: 10px;
+
+  background: rgba(183, 148, 255, 0.12);
+
+  color: #d9c2ff;
+}
+
+.benefit-icon ion-icon {
+  font-size: 19px;
+}
+
+/* =================================================
+   SECURITY INFORMATION
+================================================= */
+
+.security-info {
+  display: flex;
+  align-items: center;
+
+  gap: 13px;
+
+  margin-top: 32px;
+}
+
+.security-icon {
+  width: 46px;
+  height: 46px;
+
+  flex-shrink: 0;
+
+  display: grid;
+  place-items: center;
+
+  border: 1px solid rgba(183, 148, 255, 0.25);
+
+  border-radius: 13px;
+
+  background: rgba(183, 148, 255, 0.13);
+
+  color: #d9c2ff;
+}
+
+.security-icon ion-icon {
+  font-size: 24px;
+}
+
+.security-info strong {
+  display: block;
+
+  margin-bottom: 5px;
+
+  color: #ffffff;
+
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.security-info span {
+  display: block;
+
+  color: #cfc0e8;
+
+  font-size: 12px;
+}
+
+/* =================================================
+   RIGHT REGISTRATION SECTION
+================================================= */
+
+.form-section {
+  position: relative;
+
+  min-width: 0;
+
+  padding: 45px 65px 75px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background:
+    radial-gradient(
+      circle at 100% 0%,
+      rgba(183, 148, 255, 0.15),
+      transparent 35%
+    ),
+    #ffffff;
+}
+
+.form-card {
+  width: 100%;
+  max-width: 410px;
+}
+
+/* =================================================
+   FORM HEADING
+================================================= */
+
+.form-heading {
+  margin-bottom: 30px;
+}
+
+.form-tag {
+  display: inline-block;
+
+  margin-bottom: 12px;
+
+  color: #8954e9;
+
+  font-size: 11px;
+  font-weight: 800;
+
+  letter-spacing: 1.2px;
+}
+
+.form-heading h2 {
+  margin: 0 0 10px;
+
+  color: #251b3d;
+
+  font-size: 34px;
+  font-weight: 800;
+
+  line-height: 1.2;
+
+  letter-spacing: -0.7px;
+}
+
+.form-heading p {
+  margin: 0;
+
+  color: #746b88;
+
+  font-size: 14px;
+
+  line-height: 1.6;
+}
+
+/* =================================================
+   FORM CONTAINER
+================================================= */
+
+.form-container {
+  display: flex;
+  flex-direction: column;
+
+  gap: 20px;
+}
+
+.input-group {
+  display: flex;
+  flex-direction: column;
+
+  gap: 9px;
+
+  width: 100%;
+  min-width: 0;
+}
+
+.input-group ion-label {
+  color: #3e3152;
+
+  font-size: 13px;
+  font-weight: 700;
+}
+
+/* =================================================
+   INPUT FIELDS
+================================================= */
+
+.input-field {
+  --background: #f8f7fb;
+
+  --border-radius: 13px;
+
+  --border-color: #e8e2f0;
+  --border-style: solid;
+  --border-width: 1px;
+
+  --min-height: 57px;
+
+  --padding-start: 15px;
+  --padding-end: 10px;
+  --inner-padding-end: 5px;
+
+  width: 100%;
+  min-width: 0;
+
+  transition:
+    background 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.input-field:hover {
+  --border-color: #cbb5f4;
+  --background: #ffffff;
+}
+
+.input-field:focus-within {
+  --border-color: #8954ee;
+  --background: #ffffff;
+
+  box-shadow:
+    0 0 0 4px rgba(137, 84, 238, 0.10);
+}
+
+.input-field ion-icon[slot="start"] {
+  flex-shrink: 0;
+
+  margin-right: 12px;
+
+  color: #8553e7;
+
+  font-size: 21px;
+}
+
+.input-field ion-input {
+  --color: #302442;
+
+  --placeholder-color: #a59bb5;
+  --placeholder-opacity: 1;
+
+  width: 100%;
+  min-width: 0;
+
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* =================================================
+   PASSWORD EYE BUTTON
+================================================= */
+
+.eye-button {
+  --color: #8c7ba7;
+  --background-hover: transparent;
+
+  --padding-start: 8px;
+  --padding-end: 8px;
+
+  width: 44px;
+  height: 44px;
+
+  margin: 0;
+
+  flex-shrink: 0;
+}
+
+.eye-button ion-icon {
+  font-size: 21px;
+}
+
+.eye-button:hover {
+  --color: #713bd1;
+}
+
+/* =================================================
+   SECURE REGISTRATION ROW
+================================================= */
+
+.remember-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 10px;
+
+  margin-top: -5px;
+
+  color: #817795;
+
+  font-size: 12px;
+}
+
+.protected-text {
+  display: flex;
+  align-items: center;
+
+  gap: 6px;
+
+  color: #713bd1;
+
+  font-weight: 700;
+}
+
+.protected-text ion-icon {
+  font-size: 17px;
+}
+
+/* =================================================
+   CREATE ACCOUNT BUTTON
+================================================= */
+
+.login-button {
+  --background:
+    linear-gradient(
+      135deg,
+      #8954ee,
+      #6733cb
+    );
+
+  --background-hover: #5d2bb9;
+  --background-activated: #512b98;
+
+  --border-radius: 14px;
+  --color: #ffffff;
+
+  --box-shadow:
+    0 8px 20px rgba(113, 59, 209, 0.25);
+
+  width: 100%;
+  height: 57px;
+
+  margin: 5px 0 0;
+
+  font-size: 15px;
+  font-weight: 700;
+
+  text-transform: none;
+
+  transition:
+    transform 0.25s ease,
+    filter 0.25s ease;
+}
+
+.login-button ion-icon {
+  font-size: 21px;
+}
+
+.login-button ion-spinner {
+  width: 21px;
+  height: 21px;
+
+  --color: #ffffff;
+}
+
+.login-button:not(.button-disabled):hover {
+  transform: translateY(-3px);
+
+  filter: brightness(1.08);
+}
+
+.login-button:active {
+  transform: translateY(0);
+}
+
+/* =================================================
+   SIGN IN SECTION
+================================================= */
+
+.signup-section {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  flex-wrap: wrap;
+
+  gap: 6px;
+
+  margin-top: 28px;
+
+  color: #817795;
+
+  font-size: 13px;
+
+  text-align: center;
+}
+
+.signup-section a {
+  color: #713bd1;
+
+  font-weight: 700;
+
+  text-decoration: none;
+
+  cursor: pointer;
+
+  transition: color 0.25s ease;
+}
+
+.signup-section a:hover {
+  color: #5d2bb9;
+
+  text-decoration: underline;
+}
+
+/* =================================================
+   FORM FOOTER
+================================================= */
+
+.form-footer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 8px;
+
+  margin-top: 30px;
+  padding-top: 20px;
+
+  border-top: 1px solid #eee8f5;
+
+  color: #9187a3;
+
+  font-size: 12px;
+
+  text-align: center;
+}
+
+.form-footer ion-icon {
+  color: #8954e9;
+
+  font-size: 17px;
+}
+
+/* =================================================
+   COPYRIGHT
+================================================= */
+
+.footer {
+  position: absolute;
+
+  right: 0;
+  bottom: 18px;
+
+  width: 50%;
+
+  padding: 0 15px;
+
+  color: #817795;
+
+  font-size: 11px;
+
+  text-align: center;
+
+  pointer-events: none;
+}
+
+/* =================================================
+   ACCESSIBILITY
+================================================= */
+
+button,
+a,
+ion-button,
+ion-input {
+  -webkit-tap-highlight-color: transparent;
+}
+
+.eye-button:focus-visible,
+.signup-section a:focus-visible {
+  outline: 2px solid #713bd1;
+
+  outline-offset: 3px;
+}
+
+/* =================================================
+   LARGE DESKTOP
+================================================= */
+
+@media (min-width: 1500px) {
+
+  .register-panel {
+    max-width: 1250px;
+    min-height: 880px;
+  }
+
+  .branding-section {
+    padding: 65px;
+  }
+
+  .form-section {
+    padding: 55px 80px 85px;
+  }
+
+  .welcome-content h1 {
+    font-size: 52px;
+  }
+}
+
+/* =================================================
+   SMALL LAPTOP
+================================================= */
+
+@media (max-width: 1100px) {
+
+  .outer-container {
+    padding: 30px 4%;
+  }
+
+  .branding-section {
+    padding: 45px;
+  }
+
+  .form-section {
+    padding: 45px 45px 70px;
+  }
+
+  .welcome-content h1 {
+    font-size: 40px;
+  }
+}
+
+/* =================================================
+   TABLET
+================================================= */
+
+@media (max-width: 900px) {
+
+  .outer-container {
+    padding: 25px 3%;
+  }
+
+  .register-panel {
+    grid-template-columns: 0.95fr 1.05fr;
+
+    min-height: 800px;
+  }
+
+  .branding-section {
+    padding: 35px;
+  }
+
+  .form-section {
+    padding: 35px 30px 65px;
+  }
+
+  .brand {
+    gap: 10px;
+
+    margin-bottom: 40px;
+  }
+
+  .brand-icon {
+    width: 53px;
+    height: 53px;
+
+    padding: 5px;
+
+    border-radius: 15px;
+  }
+
+  .brand-text h2 {
+    font-size: 22px;
+  }
+
+  .welcome-content h1 {
+    font-size: 34px;
+  }
+
+  .welcome-description {
+    font-size: 14px;
+  }
+
+  .form-heading h2 {
+    font-size: 29px;
+  }
+
+  .security-info {
+    margin-top: 28px;
+  }
+}
+
+/* =================================================
+   MOBILE
+================================================= */
+
+@media (max-width: 700px) {
+
+  .outer-container {
+    min-height: 100vh;
+
+    align-items: flex-start;
+
+    padding: 15px;
+  }
+
+  .register-panel {
+    grid-template-columns: 1fr;
+
+    min-height: auto;
+
+    margin-bottom: 15px;
+
+    border-radius: 21px;
+  }
+
+  /* BRANDING SECTION */
+
+  .branding-section {
+    min-height: auto;
+
+    padding: 32px 25px;
+
+    border-radius: 20px 20px 0 0;
+  }
+
+  .welcome-content {
+    max-width: 100%;
+  }
+
+  /* SINGLE LOGO */
+
+  .brand {
+    margin-bottom: 28px;
+  }
+
+  .brand-icon {
+    width: 50px;
+    height: 50px;
+
+    padding: 4px;
+
+    border-radius: 14px;
+  }
+
+  .brand-text h2 {
+    font-size: 22px;
+  }
+
+  .brand-text p {
+    font-size: 10px;
+  }
+
+  /* WELCOME CONTENT */
+
+  .welcome-tag {
+    padding: 7px 12px;
+
+    font-size: 10px;
+  }
+
+  .welcome-content h1 {
+    margin: 18px 0 12px;
+
+    font-size: 32px;
+
+    letter-spacing: -0.7px;
+  }
+
+  .welcome-description {
+    font-size: 13px;
+
+    line-height: 1.65;
+  }
+
+  /* BENEFITS */
+
+  .travel-benefits {
+    gap: 10px;
+
+    margin-top: 22px;
+  }
+
+  .benefit-item {
+    font-size: 12px;
+  }
+
+  .benefit-icon {
+    width: 30px;
+    height: 30px;
+
+    border-radius: 9px;
+  }
+
+  .benefit-icon ion-icon {
+    font-size: 17px;
+  }
+
+  /* SECURITY */
+
+  .security-info {
+    gap: 10px;
+
+    margin-top: 22px;
+  }
+
+  .security-icon {
+    width: 40px;
+    height: 40px;
+
+    border-radius: 11px;
+  }
+
+  .security-icon ion-icon {
+    font-size: 21px;
+  }
+
+  .security-info strong {
+    font-size: 12px;
+  }
+
+  .security-info span {
+    font-size: 11px;
+  }
+
+  /* REGISTRATION SECTION */
+
+  .form-section {
+    padding: 35px 25px 25px;
+  }
+
+  .form-card {
+    max-width: 100%;
+  }
+
+  /* FORM HEADING */
+
+  .form-heading {
+    margin-bottom: 25px;
+  }
+
+  .form-tag {
+    margin-bottom: 9px;
+
+    font-size: 10px;
+  }
+
+  .form-heading h2 {
+    font-size: 28px;
+  }
+
+  .form-heading p {
+    font-size: 13px;
+  }
+
+  /* INPUTS */
+
+  .form-container {
+    gap: 20px;
+  }
+
+  .input-field {
+    --min-height: 53px;
+  }
+
+  /* CREATE ACCOUNT BUTTON */
+
+  .login-button {
+    height: 53px;
+  }
+
+  /* SIGN IN SECTION */
+
+  .signup-section {
+    margin-top: 25px;
+
+    font-size: 12px;
+  }
+
+  /* FORM FOOTER */
+
+  .form-footer {
+    margin-top: 28px;
+    padding-top: 18px;
+
+    font-size: 11px;
+  }
+
+  /* COPYRIGHT */
+
+  .footer {
+    position: static;
+
+    width: 100%;
+
+    padding: 0 15px 18px;
+
+    color: #817795;
+
+    font-size: 10px;
+
+    text-align: center;
+  }
+}
+
+/* =================================================
+   SMALL MOBILE
+================================================= */
+
+@media (max-width: 380px) {
+
+  .outer-container {
+    padding: 10px;
+  }
+
+  .register-panel {
+    border-radius: 18px;
+  }
+
+  .branding-section {
+    padding: 28px 20px;
+
+    border-radius: 17px 17px 0 0;
+  }
+
+  .brand {
+    gap: 9px;
+  }
+
+  .brand-icon {
+    width: 46px;
+    height: 46px;
+
+    padding: 4px;
+  }
+
+  .brand-text h2 {
+    font-size: 20px;
+  }
+
+  .welcome-content h1 {
+    font-size: 28px;
+  }
+
+  .welcome-description {
+    font-size: 12px;
+  }
+
+  .form-section {
+    padding: 28px 20px 22px;
+  }
+
+  .form-heading h2 {
+    font-size: 25px;
+  }
+
+  .remember-row {
+    font-size: 11px;
+  }
+
+  .login-button {
+    height: 50px;
+  }
+}
+
+/* =================================================
+   REDUCED MOTION
+================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .register-panel *,
+  .register-panel *::before,
+  .register-panel *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

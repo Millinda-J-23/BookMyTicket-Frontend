@@ -1,0 +1,7 @@
+{
+  "name": "LoginProject",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular-standalone"
+}

@@ -1,0 +1,367 @@
+<ion-content [fullscreen]="true" class="register-content">
+
+  <main class="outer-container">
+
+    <section class="register-panel">
+
+      <!-- LEFT BRANDING SECTION -->
+      <div class="branding-section">
+
+        <div class="background-shape shape-one"></div>
+        <div class="background-shape shape-two"></div>
+        <div class="background-shape shape-three"></div>
+
+        <div class="welcome-content">
+
+          <!-- LOGO AND BRAND NAME -->
+          <div class="brand">
+
+            <div class="brand-icon">
+              <img
+                src="assets/images/logo.png"
+                alt="BookMyTicket Logo"
+                class="brand-logo"
+              />
+            </div>
+
+            <div class="brand-text">
+              <h2>BookMy<span>Ticket</span></h2>
+              <p>Your journey, our priority</p>
+            </div>
+
+          </div>
+
+          <!-- WELCOME TAG -->
+          <span class="welcome-tag">
+            <span class="tag-dot"></span>
+            YOUR JOURNEY STARTS HERE
+          </span>
+
+          <!-- WELCOME TEXT -->
+          <h1>
+            Create Your<br />
+            <span>BookMyTicket</span><br />
+            Account
+          </h1>
+
+          <p class="welcome-description">
+            One account, endless journeys! Join BookMyTicket
+            and enjoy a simple way to discover, book and
+            manage your tickets.
+          </p>
+
+          <!-- TRAVEL BENEFITS -->
+          <div class="travel-benefits">
+
+            <div class="benefit-item">
+
+              <div class="benefit-icon">
+                <ion-icon name="ticket-outline"></ion-icon>
+              </div>
+
+              <span>Easy ticket booking</span>
+
+            </div>
+
+            <div class="benefit-item">
+
+              <div class="benefit-icon">
+                <ion-icon name="checkmark-circle-outline"></ion-icon>
+              </div>
+
+              <span>Manage all your bookings</span>
+
+            </div>
+
+          </div>
+
+          <!-- SECURITY INFORMATION -->
+          <div class="security-info">
+
+            <div class="security-icon">
+              <ion-icon name="shield-checkmark-outline"></ion-icon>
+            </div>
+
+            <div>
+              <strong>Safe and secure</strong>
+              <span>Your account is protected</span>
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- RIGHT REGISTRATION SECTION -->
+      <div class="form-section">
+
+        <div class="form-card">
+
+          <!-- FORM HEADING -->
+          <div class="form-heading">
+
+            <span class="form-tag">
+              LET'S GET STARTED
+            </span>
+
+            <h2>Create Account</h2>
+
+            <p>
+              Enter your details to start your booking journey.
+            </p>
+
+          </div>
+
+          <!-- REGISTRATION FORM -->
+          <form
+            class="form-container"
+            (ngSubmit)="createAccount()">
+
+            <!-- FULL NAME -->
+            <div class="input-group">
+
+              <ion-label for="name">
+                Full Name
+              </ion-label>
+
+              <ion-item
+                lines="none"
+                class="input-field">
+
+                <ion-icon
+                  name="person-outline"
+                  slot="start">
+                </ion-icon>
+
+                <ion-input
+                  id="name"
+                  type="text"
+                  placeholder="Enter your full name"
+                  [(ngModel)]="name"
+                  name="name"
+                  autocomplete="name"
+                  required>
+                </ion-input>
+
+              </ion-item>
+
+            </div>
+
+            <!-- EMAIL ADDRESS -->
+            <div class="input-group">
+
+              <ion-label for="email">
+                Email Address
+              </ion-label>
+
+              <ion-item
+                lines="none"
+                class="input-field">
+
+                <ion-icon
+                  name="mail-outline"
+                  slot="start">
+                </ion-icon>
+
+                <ion-input
+                  id="email"
+                  type="email"
+                  placeholder="name@example.com"
+                  [(ngModel)]="email"
+                  name="email"
+                  autocomplete="email"
+                  inputmode="email"
+                  required>
+                </ion-input>
+
+              </ion-item>
+
+            </div>
+
+            <!-- PHONE NUMBER -->
+            <div class="input-group">
+
+              <ion-label for="phone">
+                Phone Number
+              </ion-label>
+
+              <ion-item
+                lines="none"
+                class="input-field">
+
+                <ion-icon
+                  name="call-outline"
+                  slot="start">
+                </ion-icon>
+
+                <ion-input
+                  id="phone"
+                  type="tel"
+                  placeholder="Enter 10-digit phone number"
+                  maxlength="10"
+                  [(ngModel)]="phone"
+                  name="phone"
+                  autocomplete="tel"
+                  inputmode="numeric"
+                  required>
+                </ion-input>
+
+              </ion-item>
+
+            </div>
+
+            <!-- PASSWORD -->
+            <div class="input-group">
+
+              <ion-label for="password">
+                Password
+              </ion-label>
+
+              <ion-item
+                lines="none"
+                class="input-field">
+
+                <ion-icon
+                  name="lock-closed-outline"
+                  slot="start">
+                </ion-icon>
+
+                <ion-input
+                  id="password"
+                  [type]="showPassword ? 'text' : 'password'"
+                  placeholder="Create your password"
+                  [(ngModel)]="password"
+                  name="password"
+                  autocomplete="new-password"
+                  required>
+                </ion-input>
+
+                <ion-button
+                  fill="clear"
+                  slot="end"
+                  type="button"
+                  class="eye-button"
+                  (click)="togglePassword()"
+                  [attr.aria-label]="showPassword ? 'Hide password' : 'Show password'">
+
+                  <ion-icon
+                    [name]="showPassword ? 'eye-off-outline' : 'eye-outline'">
+                  </ion-icon>
+
+                </ion-button>
+
+              </ion-item>
+
+            </div>
+
+            <!-- CONFIRM PASSWORD -->
+            <div class="input-group">
+
+              <ion-label for="confirmPassword">
+                Confirm Password
+              </ion-label>
+
+              <ion-item
+                lines="none"
+                class="input-field">
+
+                <ion-icon
+                  name="lock-closed-outline"
+                  slot="start">
+                </ion-icon>
+
+                <ion-input
+                  id="confirmPassword"
+                  [type]="showConfirmPassword ? 'text' : 'password'"
+                  placeholder="Re-enter your password"
+                  [(ngModel)]="confirmPassword"
+                  name="confirmPassword"
+                  autocomplete="new-password"
+                  required>
+                </ion-input>
+
+                <ion-button
+                  fill="clear"
+                  slot="end"
+                  type="button"
+                  class="eye-button"
+                  (click)="toggleConfirmPassword()"
+                  [attr.aria-label]="showConfirmPassword ? 'Hide confirm password' : 'Show confirm password'">
+
+                  <ion-icon
+                    [name]="showConfirmPassword ? 'eye-off-outline' : 'eye-outline'">
+                  </ion-icon>
+
+                </ion-button>
+
+              </ion-item>
+
+            </div>
+
+            <!-- SECURE REGISTRATION -->
+            <div class="remember-row">
+
+              <span>Secure registration</span>
+
+              <span class="protected-text">
+
+                <ion-icon name="shield-checkmark-outline"></ion-icon>
+
+                Protected
+
+              </span>
+
+            </div>
+
+            <!-- CREATE ACCOUNT BUTTON -->
+            <ion-button
+              type="submit"
+              expand="block"
+              class="login-button">
+
+              <span>Create Account</span>
+
+              <ion-icon
+                name="arrow-forward-outline"
+                slot="end">
+              </ion-icon>
+
+            </ion-button>
+
+          </form>
+
+          <!-- SIGN IN -->
+          <div class="signup-section">
+
+            <span>Already have an account?</span>
+
+            <a routerLink="/home">
+              Sign In
+            </a>
+
+          </div>
+
+          <!-- FORM FOOTER -->
+          <div class="form-footer">
+
+            <ion-icon name="lock-closed-outline"></ion-icon>
+
+            <span>Your information is kept secure</span>
+
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- COPYRIGHT -->
+      <div class="footer">
+        © 2026 BookMyTicket. All Rights Reserved.
+      </div>
+
+    </section>
+
+  </main>
+
+</ion-content>

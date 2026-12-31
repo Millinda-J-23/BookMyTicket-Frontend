@@ -1,0 +1,398 @@
+<ion-content [fullscreen]="true" class="travel-content">
+
+  <div class="travel-container">
+
+    <!-- HEADER -->
+    <header class="page-header">
+
+      <div class="logo">
+
+        <div class="brand-icon">
+
+          <img
+            src="assets/images/logo.png"
+            alt="BookMyTicket Logo"
+            class="brand-logo"
+          />
+
+        </div>
+
+        <div class="brand-text">
+
+          <h2>BookMy<span>Ticket</span></h2>
+
+          <p>Your journey, our priority</p>
+
+        </div>
+
+      </div>
+
+      <a routerLink="/dashboard" class="back-link">
+
+        <ion-icon name="arrow-back-outline"></ion-icon>
+
+        Dashboard
+
+      </a>
+
+    </header>
+
+
+    <!-- TRAIN HERO SECTION -->
+    <section class="hero-section">
+
+      <span class="hero-tag">
+        RAIL TRAVEL
+      </span>
+
+      <h1>
+        Discover Your Next
+        <span>Train Journey</span>
+      </h1>
+
+      <p>
+        Explore railway journeys, discover beautiful
+        destinations and plan your next trip with
+        BookMyTicket.
+      </p>
+
+    </section>
+
+
+    <!-- TRAIN SEARCH CARD -->
+    <section class="search-card">
+
+      <div class="card-heading">
+
+        <div class="heading-icon">
+
+          <ion-icon name="train-outline"></ion-icon>
+
+        </div>
+
+        <div>
+
+          <h2>Search Trains</h2>
+
+          <p>
+            Enter your railway journey information below.
+          </p>
+
+        </div>
+
+      </div>
+
+
+      <form (ngSubmit)="searchTrains()">
+
+        <!-- SOURCE AND DESTINATION -->
+        <div class="form-row">
+
+          <div class="input-group">
+
+            <label for="trainFrom">
+              From Station
+            </label>
+
+            <div class="input-box">
+
+              <ion-icon name="location-outline"></ion-icon>
+
+              <input
+                id="trainFrom"
+                type="text"
+                placeholder="Enter source station"
+                [(ngModel)]="from"
+                name="from"
+                required
+              >
+
+            </div>
+
+          </div>
+
+
+          <!-- SWAP BUTTON -->
+          <button
+            type="button"
+            class="swap-button"
+            (click)="swapCities()"
+            aria-label="Swap stations">
+
+            <ion-icon name="swap-horizontal-outline"></ion-icon>
+
+          </button>
+
+
+          <!-- DESTINATION -->
+          <div class="input-group">
+
+            <label for="trainTo">
+              To Station
+            </label>
+
+            <div class="input-box">
+
+              <ion-icon name="location-outline"></ion-icon>
+
+              <input
+                id="trainTo"
+                type="text"
+                placeholder="Enter destination station"
+                [(ngModel)]="to"
+                name="to"
+                required
+              >
+
+            </div>
+
+          </div>
+
+        </div>
+
+
+        <!-- JOURNEY DATE AND PASSENGERS -->
+        <div class="form-row second-row">
+
+          <div class="input-group">
+
+            <label for="trainDate">
+              Journey Date
+            </label>
+
+            <div class="input-box">
+
+              <ion-icon name="calendar-outline"></ion-icon>
+
+              <input
+                id="trainDate"
+                type="date"
+                [(ngModel)]="date"
+                name="date"
+                [min]="minDate"
+                required
+              >
+
+            </div>
+
+          </div>
+
+
+          <div class="input-group">
+
+            <label for="trainPassengers">
+              Passengers
+            </label>
+
+            <div class="input-box">
+
+              <ion-icon name="people-outline"></ion-icon>
+
+              <select
+                id="trainPassengers"
+                [(ngModel)]="passengers"
+                name="passengers">
+
+                <option [ngValue]="1">1 Passenger</option>
+                <option [ngValue]="2">2 Passengers</option>
+                <option [ngValue]="3">3 Passengers</option>
+                <option [ngValue]="4">4 Passengers</option>
+                <option [ngValue]="5">5 Passengers</option>
+                <option [ngValue]="6">6 Passengers</option>
+                <option [ngValue]="7">7 Passengers</option>
+                <option [ngValue]="8">8 Passengers</option>
+                <option [ngValue]="9">9 Passengers</option>
+                <option [ngValue]="10">10 Passengers</option>
+
+              </select>
+
+            </div>
+
+          </div>
+
+        </div>
+
+
+        <!-- SEARCH BUTTON -->
+        <button
+          type="submit"
+          class="search-button">
+
+          <ion-icon name="search-outline"></ion-icon>
+
+          Search Trains
+
+        </button>
+
+      </form>
+
+    </section>
+
+
+    <!-- POPULAR DESTINATIONS -->
+    <section class="popular-section">
+
+      <div class="section-heading">
+
+        <span class="hero-tag">
+          EXPLORE INDIA
+        </span>
+
+        <h2>Popular Train Destinations</h2>
+
+        <p>
+          Discover some of India's popular railway
+          travel destinations.
+        </p>
+
+      </div>
+
+
+      <div class="destination-grid">
+
+        <!-- CHENNAI -->
+        <article class="destination-card">
+
+          <div class="destination-image chennai"></div>
+
+          <div class="destination-info">
+
+            <h3>Chennai</h3>
+
+            <p>
+              Discover the culture and heritage of
+              South India.
+            </p>
+
+          </div>
+
+        </article>
+
+
+        <!-- BENGALURU -->
+        <article class="destination-card">
+
+          <div class="destination-image bengaluru"></div>
+
+          <div class="destination-info">
+
+            <h3>Bengaluru</h3>
+
+            <p>
+              Explore the beautiful Garden City
+              of India.
+            </p>
+
+          </div>
+
+        </article>
+
+
+        <!-- MUMBAI -->
+        <article class="destination-card">
+
+          <div class="destination-image mumbai"></div>
+
+          <div class="destination-info">
+
+            <h3>Mumbai</h3>
+
+            <p>
+              Experience the vibrant city of dreams.
+            </p>
+
+          </div>
+
+        </article>
+
+
+        <!-- DELHI -->
+        <article class="destination-card">
+
+          <div class="destination-image delhi"></div>
+
+          <div class="destination-info">
+
+            <h3>Delhi</h3>
+
+            <p>
+              Explore India's history, culture
+              and iconic landmarks.
+            </p>
+
+          </div>
+
+        </article>
+
+      </div>
+
+    </section>
+
+
+    <!-- TRAIN TRAVEL FEATURES -->
+    <section class="information-section">
+
+      <h2>Train Travel Features</h2>
+
+      <div class="info-grid">
+
+        <div class="info-card">
+
+          <ion-icon name="train-outline"></ion-icon>
+
+          <h3>Train Options</h3>
+
+          <p>
+            Explore different railway travel options
+            for your next journey.
+          </p>
+
+        </div>
+
+
+        <div class="info-card">
+
+          <ion-icon name="time-outline"></ion-icon>
+
+          <h3>Journey Planning</h3>
+
+          <p>
+            Select your preferred travel date and
+            plan your railway journey conveniently.
+          </p>
+
+        </div>
+
+
+        <div class="info-card">
+
+          <ion-icon name="shield-checkmark-outline"></ion-icon>
+
+          <h3>Easy Search</h3>
+
+          <p>
+            Search your railway route quickly and
+            conveniently with BookMyTicket.
+          </p>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- FOOTER -->
+    <footer class="travel-footer">
+
+      <h3>BookMyTicket</h3>
+
+      <p>Making your journey simple.</p>
+
+      <p>© 2026 BookMyTicket. All rights reserved.</p>
+
+    </footer>
+
+  </div>
+
+</ion-content>

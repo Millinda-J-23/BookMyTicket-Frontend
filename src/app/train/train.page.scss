@@ -1,0 +1,1532 @@
+/* =================================================
+   BOOKMYTICKET - PROFESSIONAL TRAIN PAGE
+   White + Lavender + Purple Theme
+================================================= */
+
+:host {
+  display: block;
+  font-family: "Inter", "Poppins", Arial, sans-serif;
+
+  --page-bg: #f7f5fc;
+  --white: #ffffff;
+  --surface: #ffffff;
+  --surface-light: #f8f6fd;
+
+  --primary: #713bd1;
+  --primary-hover: #5d2bb9;
+  --lavender: #b794ff;
+  --lavender-light: #eee8ff;
+
+  --text-dark: #251b3d;
+  --text-muted: #746b88;
+  --border: #ebe6f3;
+
+  --shadow: 0 10px 30px rgba(62, 35, 105, 0.08);
+  --shadow-hover: 0 18px 40px rgba(62, 35, 105, 0.15);
+}
+
+/* =================================================
+   MAIN CONTENT
+================================================= */
+
+ion-content.travel-content {
+  --background: #f7f5fc;
+  --padding-top: 0;
+  --padding-bottom: 0;
+  --padding-start: 0;
+  --padding-end: 0;
+}
+
+.travel-container {
+  width: 100%;
+  min-height: 100%;
+  padding: 24px 6% 30px;
+  color: var(--text-dark);
+
+  background:
+    radial-gradient(
+      circle at 90% 5%,
+      rgba(183, 148, 255, 0.15),
+      transparent 30%
+    ),
+    #f7f5fc;
+}
+
+.travel-container * {
+  box-sizing: border-box;
+}
+
+.travel-container button,
+.travel-container input,
+.travel-container select {
+  font-family: inherit;
+}
+
+.travel-container button {
+  cursor: pointer;
+}
+
+/* =================================================
+   HEADER
+================================================= */
+
+.page-header {
+  max-width: 1350px;
+  min-height: 76px;
+
+  margin: 0 auto 26px;
+  padding: 13px 22px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+
+  background: #ffffff;
+  border: 1px solid #eee9f5;
+  border-radius: 18px;
+  box-shadow: var(--shadow);
+}
+
+/* LOGO */
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  min-width: 0;
+  text-decoration: none;
+}
+
+.brand-icon {
+  width: 46px;
+  height: 46px;
+  flex-shrink: 0;
+
+  display: grid;
+  place-items: center;
+
+  overflow: hidden;
+
+  border-radius: 14px;
+
+  background: linear-gradient(
+    145deg,
+    #7779e8,
+    #5b5fd6
+  );
+
+  border: none;
+
+  box-shadow:
+    0 8px 18px rgba(91, 95, 214, 0.25);
+}
+
+.brand-logo {
+  display: block;
+
+  width: 100%;
+  height: 100%;
+
+  max-width: 100%;
+  max-height: 100%;
+
+  object-fit: contain;
+  object-position: center;
+
+  border-radius: 8px;
+}
+
+/* BRAND TEXT */
+
+.brand-text {
+  min-width: 0;
+}
+
+.brand-text h2 {
+  margin: 0;
+
+  color: #251b3d;
+
+  font-size: 25px;
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -0.7px;
+  white-space: nowrap;
+}
+
+.brand-text h2 span {
+  color: #713bd1;
+}
+
+.brand-text p {
+  margin: 6px 0 0;
+
+  color: #817795;
+
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: 0.3px;
+  white-space: nowrap;
+}
+
+/* BACK BUTTON */
+
+.back-link {
+  min-height: 44px;
+  padding: 10px 17px;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+
+  border: 1px solid #eee8f5;
+  border-radius: 11px;
+
+  background: #f8f6fc;
+  color: #655b78;
+
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+
+  transition: all 0.25s ease;
+}
+
+.back-link ion-icon {
+  color: #713bd1;
+  font-size: 19px;
+}
+
+.back-link:hover {
+  transform: translateX(-3px);
+
+  border-color: #d8c4fa;
+  background: #eee8ff;
+  color: #713bd1;
+}
+
+/* =================================================
+   TRAIN HERO SECTION
+================================================= */
+
+.hero-section {
+  position: relative;
+  isolation: isolate;
+
+  max-width: 1350px;
+  min-height: 400px;
+
+  margin: 0 auto 28px;
+  padding: 46px 50px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+
+  overflow: hidden;
+
+  border: 1px solid #e9defa;
+  border-radius: 26px;
+
+  background-color: #f4eeff;
+
+  background-image:
+    linear-gradient(
+      90deg,
+      #ffffff 0%,
+      rgba(250, 247, 255, 0.99) 28%,
+      rgba(244, 238, 255, 0.94) 42%,
+      rgba(233, 220, 255, 0.20) 68%,
+      rgba(233, 220, 255, 0.03) 100%
+    ),
+    url('/assets/images/train_hero.jpg');
+
+  background-size: cover;
+  background-position: center;
+
+  box-shadow: var(--shadow);
+}
+
+.hero-section::before {
+  content: "";
+
+  position: absolute;
+  z-index: -1;
+
+  width: 420px;
+  height: 420px;
+
+  top: -190px;
+  left: -130px;
+
+  border: 1px solid rgba(113, 59, 209, 0.08);
+  border-radius: 50%;
+
+  box-shadow:
+    0 0 0 35px rgba(113, 59, 209, 0.025),
+    0 0 0 75px rgba(113, 59, 209, 0.02);
+}
+
+.hero-tag {
+  width: fit-content;
+  padding: 8px 14px;
+
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+
+  border: 1px solid #e4d7fa;
+  border-radius: 30px;
+
+  background: #ffffff;
+  color: #713bd1;
+
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+}
+
+.hero-tag ion-icon {
+  font-size: 17px;
+}
+
+.hero-section h1 {
+  max-width: 580px;
+  margin: 20px 0 17px;
+
+  color: #251b3d;
+
+  font-size: clamp(38px, 4.5vw, 62px);
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -2px;
+}
+
+.hero-section h1 span {
+  display: block;
+  color: #713bd1;
+}
+
+.hero-section p {
+  max-width: 440px;
+  margin: 0;
+
+  color: #6d6381;
+
+  font-size: 16px;
+  line-height: 1.75;
+}
+
+/* =================================================
+   TRAIN SEARCH CARD
+================================================= */
+
+.search-card {
+  position: relative;
+  z-index: 2;
+
+  max-width: 1350px;
+  margin: 0 auto 42px;
+  padding: 32px;
+
+  border: 1px solid #eee9f5;
+  border-radius: 24px;
+
+  background: #ffffff;
+  color: #251b3d;
+
+  box-shadow: var(--shadow);
+}
+
+/* SEARCH CARD HEADING */
+
+.card-heading {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+
+  margin-bottom: 25px;
+  padding-bottom: 22px;
+
+  border-bottom: 1px solid #eee8f5;
+}
+
+.heading-icon {
+  width: 57px;
+  height: 57px;
+  flex-shrink: 0;
+
+  display: grid;
+  place-items: center;
+
+  border-radius: 16px;
+
+  background: #eee8ff;
+  color: #713bd1;
+}
+
+.heading-icon ion-icon {
+  font-size: 28px;
+}
+
+.card-heading h2 {
+  margin: 0 0 6px;
+
+  color: #251b3d;
+
+  font-size: 28px;
+  font-weight: 800;
+  letter-spacing: -0.6px;
+}
+
+.card-heading p {
+  margin: 0;
+
+  color: #746b88;
+
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+/* =================================================
+   SEARCH FORM
+================================================= */
+
+.search-card form {
+  width: 100%;
+}
+
+.form-row {
+  display: grid;
+
+  grid-template-columns:
+    minmax(0, 1fr)
+    auto
+    minmax(0, 1fr);
+
+  align-items: end;
+  gap: 18px;
+
+  margin-bottom: 22px;
+}
+
+.second-row {
+  grid-template-columns:
+    repeat(2, minmax(0, 1fr));
+}
+
+.input-group {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+
+  min-width: 0;
+}
+
+.input-group > label {
+  color: #3e3152;
+
+  font-size: 13px;
+  font-weight: 700;
+}
+
+/* INPUT BOX */
+
+.input-box {
+  min-width: 0;
+  min-height: 57px;
+  padding: 0 14px;
+
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  border: 1px solid #e8e2f0;
+  border-radius: 13px;
+
+  background: #f8f7fb;
+
+  transition:
+    border-color 0.25s ease,
+    background 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.input-box > ion-icon {
+  flex-shrink: 0;
+
+  color: #8553e7;
+  font-size: 21px;
+}
+
+.input-box:hover {
+  border-color: #cbb5f4;
+  background: #ffffff;
+}
+
+.input-box:focus-within {
+  border-color: #8954ee;
+  background: #ffffff;
+
+  box-shadow:
+    0 0 0 4px rgba(137, 84, 238, 0.10);
+}
+
+.input-box input,
+.input-box select {
+  display: block;
+  flex: 1;
+
+  width: 100%;
+  min-width: 0;
+  min-height: 53px;
+
+  margin: 0;
+  padding: 0;
+
+  border: 0;
+  outline: 0;
+
+  background: transparent;
+  color: #302442;
+
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.input-box input::placeholder {
+  color: #9a91aa;
+  font-weight: 400;
+}
+
+.input-box select {
+  cursor: pointer;
+  accent-color: #713bd1;
+}
+
+.input-box input[type="date"] {
+  color-scheme: light;
+  cursor: pointer;
+}
+
+.input-box input[type="date"]::-webkit-calendar-picker-indicator {
+  cursor: pointer;
+}
+
+.input-box option {
+  color: #302442;
+  background: #ffffff;
+}
+
+/* =================================================
+   SWAP CITY BUTTON
+================================================= */
+
+.swap-button {
+  width: 48px;
+  height: 48px;
+
+  margin-bottom: 4px;
+  padding: 0;
+
+  display: grid;
+  place-items: center;
+
+  border: 1px solid #e4d7fa;
+  border-radius: 50%;
+
+  background: #eee8ff;
+  color: #713bd1;
+
+  transition:
+    transform 0.3s ease,
+    background 0.3s ease,
+    color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.swap-button ion-icon {
+  font-size: 24px;
+}
+
+.swap-button:hover {
+  transform: rotate(180deg);
+
+  border-color: #713bd1;
+  background: #713bd1;
+  color: #ffffff;
+
+  box-shadow:
+    0 6px 16px rgba(113, 59, 209, 0.30);
+}
+
+.swap-button:active {
+  transform: scale(0.95);
+}
+
+/* =================================================
+   PASSENGER COUNTER
+   Supports counter or select-based passenger field
+================================================= */
+
+.counter-button {
+  width: 35px;
+  height: 35px;
+  flex-shrink: 0;
+
+  padding: 0;
+
+  display: grid;
+  place-items: center;
+
+  border: 0;
+  border-radius: 9px;
+
+  background: #eee8ff;
+  color: #713bd1;
+
+  font-size: 21px;
+  font-weight: 700;
+
+  transition: all 0.2s ease;
+}
+
+.counter-button:hover:not(:disabled) {
+  background: #713bd1;
+  color: #ffffff;
+}
+
+.counter-button:active:not(:disabled) {
+  transform: scale(0.92);
+}
+
+.counter-button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.input-box input[type="number"] {
+  flex: 1;
+
+  min-width: 25px;
+  min-height: auto;
+  padding: 0;
+
+  color: #302442;
+  text-align: center;
+
+  font-size: 16px;
+  font-weight: 800;
+  cursor: default;
+
+  appearance: textfield;
+  -moz-appearance: textfield;
+}
+
+.input-box input[type="number"]::-webkit-inner-spin-button,
+.input-box input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+/* =================================================
+   SEARCH TRAINS BUTTON
+================================================= */
+
+.search-button {
+  min-width: 240px;
+  min-height: 57px;
+
+  margin-top: 26px;
+  padding: 14px 25px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+
+  border: 0;
+  border-radius: 14px;
+
+  background: linear-gradient(
+    135deg,
+    #8954ee,
+    #6733cb
+  );
+
+  color: #ffffff;
+
+  font-size: 15px;
+  font-weight: 700;
+
+  box-shadow:
+    0 8px 20px rgba(113, 59, 209, 0.25);
+
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease,
+    filter 0.25s ease;
+}
+
+.search-button ion-icon {
+  font-size: 21px;
+}
+
+.search-button:hover {
+  transform: translateY(-3px);
+  filter: brightness(1.08);
+
+  box-shadow:
+    0 13px 26px rgba(113, 59, 209, 0.35);
+}
+
+.search-button:active {
+  transform: translateY(0);
+}
+
+/* =================================================
+   COMMON SECTION HEADINGS
+================================================= */
+
+.popular-section,
+.information-section {
+  max-width: 1350px;
+
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.section-heading {
+  margin-bottom: 25px;
+}
+
+.section-heading h2,
+.information-section > h2 {
+  margin: 8px 0;
+
+  color: #251b3d;
+
+  font-size: 30px;
+  font-weight: 800;
+  letter-spacing: -0.6px;
+}
+
+.section-heading p {
+  margin: 0;
+
+  color: #746b88;
+
+  font-size: 15px;
+  line-height: 1.65;
+}
+
+/* =================================================
+   POPULAR TRAIN DESTINATIONS
+================================================= */
+
+.popular-section {
+  margin-top: 55px;
+  margin-bottom: 42px;
+}
+
+.destination-grid {
+  display: grid;
+
+  grid-template-columns:
+    repeat(4, minmax(0, 1fr));
+
+  gap: 23px;
+}
+
+.destination-card {
+  min-width: 0;
+  padding: 0;
+
+  display: flex;
+  flex-direction: column;
+
+  overflow: hidden;
+
+  border: 1px solid #eee8f5;
+  border-radius: 21px;
+
+  background: #ffffff;
+  text-align: left;
+
+  box-shadow: var(--shadow);
+
+  transition:
+    transform 0.35s ease,
+    border-color 0.35s ease,
+    box-shadow 0.35s ease;
+}
+
+.destination-card:hover {
+  transform: translateY(-7px);
+
+  border-color: #c5a7ff;
+  box-shadow: var(--shadow-hover);
+}
+
+/* DESTINATION IMAGES */
+
+.destination-image {
+  position: relative;
+
+  width: 100%;
+  height: 215px;
+  flex-shrink: 0;
+
+  overflow: hidden;
+
+  background-color: #eee8ff;
+  background-size: cover;
+  background-position: center;
+}
+
+.destination-image::before {
+  content: "";
+
+  position: absolute;
+  inset: 0;
+
+  background-image: inherit;
+  background-size: cover;
+  background-position: center;
+
+  transition: transform 0.5s ease;
+}
+
+.destination-card:hover .destination-image::before {
+  transform: scale(1.08);
+}
+
+/* CHENNAI */
+
+.chennai {
+  background-image:
+    url('https://images.unsplash.com/photo-1582510003544-4d00b7f74220?auto=format&fit=crop&w=700&q=80');
+}
+
+/* BENGALURU */
+
+.bengaluru,
+.bangalore {
+  background-image:
+    url('https://images.unsplash.com/photo-1596176530529-78163a4f7af2?auto=format&fit=crop&w=700&q=80');
+}
+
+/* MUMBAI */
+
+.mumbai {
+  background-image:
+    url('https://images.unsplash.com/photo-1570168007204-dfb528c6958f?auto=format&fit=crop&w=700&q=80');
+}
+
+/* DELHI */
+
+.delhi {
+  background-image:
+    url('https://images.unsplash.com/photo-1587474260584-136574528ed5?auto=format&fit=crop&w=700&q=80');
+}
+
+.destination-image::after {
+  content: "";
+
+  position: absolute;
+  inset: 0;
+
+  background: linear-gradient(
+    to top,
+    rgba(30, 15, 57, 0.30),
+    transparent 55%
+  );
+
+  pointer-events: none;
+}
+
+/* DESTINATION DETAILS */
+
+.destination-info {
+  position: relative;
+  padding: 23px;
+
+  background: #ffffff;
+}
+
+.destination-info h3 {
+  margin: 0 0 8px;
+
+  color: #251b3d;
+
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: -0.3px;
+
+  transition: color 0.25s ease;
+}
+
+.destination-info p {
+  margin: 0;
+
+  color: #756987;
+
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.destination-card:hover .destination-info h3 {
+  color: #713bd1;
+}
+
+/* =================================================
+   TRAIN FEATURES
+   WHY BOOK WITH US
+================================================= */
+
+.information-section {
+  margin-top: 55px;
+  margin-bottom: 38px;
+  padding: 36px;
+
+  border: 1px solid #eee8f5;
+  border-radius: 24px;
+
+  background: #ffffff;
+
+  box-shadow: var(--shadow);
+}
+
+.information-section > h2 {
+  margin: 0 0 25px;
+}
+
+.info-grid {
+  display: grid;
+
+  grid-template-columns:
+    repeat(3, minmax(0, 1fr));
+
+  gap: 20px;
+}
+
+.info-card {
+  min-width: 0;
+  min-height: 180px;
+
+  padding: 23px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+
+  border: 1px solid #eee8f5;
+  border-radius: 18px;
+
+  background: #faf9fd;
+
+  transition:
+    transform 0.3s ease,
+    background 0.3s ease,
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.info-card:hover {
+  transform: translateY(-5px);
+
+  border-color: #c5a7ff;
+  background: #f5efff;
+
+  box-shadow:
+    0 10px 22px rgba(113, 59, 209, 0.10);
+}
+
+.info-card > ion-icon {
+  width: 51px;
+  height: 51px;
+
+  margin-bottom: 18px;
+  padding: 12px;
+
+  border-radius: 14px;
+
+  background: #eee8ff;
+  color: #713bd1;
+
+  font-size: 27px;
+}
+
+.info-card h3 {
+  margin: 0 0 10px;
+
+  color: #251b3d;
+
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.info-card p {
+  margin: 0;
+
+  color: #746b88;
+
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+/* =================================================
+   FOOTER
+================================================= */
+
+.travel-footer {
+  max-width: 1350px;
+
+  margin: 0 auto;
+  padding: 26px 22px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+
+  border: 1px solid #eee8f5;
+  border-radius: 18px;
+
+  background: #ffffff;
+  color: #817795;
+
+  text-align: center;
+
+  box-shadow: var(--shadow);
+}
+
+.travel-footer h3 {
+  margin: 0 0 5px;
+
+  color: #251b3d;
+
+  font-size: 20px;
+  font-weight: 800;
+}
+
+.travel-footer p {
+  margin: 0;
+
+  color: #817795;
+
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+/* =================================================
+   ACCESSIBILITY
+================================================= */
+
+.travel-container button,
+.travel-container a,
+.travel-container input,
+.travel-container select {
+  -webkit-tap-highlight-color: transparent;
+}
+
+.travel-container button:focus-visible,
+.travel-container a:focus-visible {
+  outline: 2px solid #713bd1;
+  outline-offset: 3px;
+}
+
+/* =================================================
+   LARGE DESKTOP
+================================================= */
+
+@media (min-width: 1500px) {
+
+  .travel-container {
+    padding-left: 7%;
+    padding-right: 7%;
+  }
+
+  .hero-section {
+    min-height: 440px;
+  }
+
+}
+
+/* =================================================
+   SMALL LAPTOP
+================================================= */
+
+@media (max-width: 1100px) {
+
+  .travel-container {
+    padding: 20px 4% 30px;
+  }
+
+  .hero-section {
+    padding: 40px;
+  }
+
+  .destination-grid,
+  .info-grid {
+    gap: 19px;
+  }
+
+  .destination-info,
+  .info-card {
+    padding: 22px;
+  }
+
+  .destination-image {
+    height: 190px;
+  }
+
+}
+
+/* =================================================
+   TABLET
+================================================= */
+
+@media (max-width: 900px) {
+
+  .page-header {
+    padding: 14px 17px;
+  }
+
+  /* TRAIN IMAGE ON TABLET */
+
+  .hero-section {
+    min-height: 350px;
+    padding: 35px 30px;
+
+    background-image:
+      linear-gradient(
+        90deg,
+        #ffffff 0%,
+        rgba(250, 247, 255, 0.98) 32%,
+        rgba(244, 238, 255, 0.88) 50%,
+        rgba(233, 220, 255, 0.15) 100%
+      ),
+      url('/assets/images/train_hero.jpg');
+
+    background-position: center;
+  }
+
+  .hero-section h1 {
+    font-size: 44px;
+    letter-spacing: -1px;
+  }
+
+  .hero-section p {
+    max-width: 350px;
+    font-size: 14px;
+  }
+
+  .destination-grid {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+  }
+
+  .destination-image {
+    height: 215px;
+  }
+
+  .info-grid {
+    gap: 15px;
+  }
+
+  .info-card {
+    padding: 19px;
+  }
+
+}
+
+/* =================================================
+   MOBILE
+================================================= */
+
+@media (max-width: 700px) {
+
+  .travel-container {
+    padding: 15px 15px 25px;
+  }
+
+  /* HEADER */
+
+  .page-header {
+    min-height: auto;
+
+    margin-bottom: 18px;
+    padding: 13px;
+
+    gap: 12px;
+
+    border-radius: 16px;
+  }
+
+  .logo {
+    gap: 9px;
+  }
+
+  .brand-icon {
+    width: 40px;
+    height: 40px;
+
+    border-radius: 11px;
+  }
+
+  .brand-text h2 {
+    font-size: 20px;
+  }
+
+  .brand-text p {
+    margin-top: 4px;
+    font-size: 10px;
+  }
+
+  .back-link {
+    min-height: 40px;
+    padding: 8px 11px;
+
+    gap: 6px;
+
+    font-size: 11px;
+  }
+
+  .back-link ion-icon {
+    font-size: 17px;
+  }
+
+  /* TRAIN HERO */
+
+  .hero-section {
+    min-height: 330px;
+
+    margin-bottom: 22px;
+    padding: 25px 21px;
+
+    border-radius: 21px;
+
+    background-image:
+      linear-gradient(
+        90deg,
+        rgba(255, 255, 255, 0.98) 0%,
+        rgba(250, 247, 255, 0.95) 45%,
+        rgba(244, 238, 255, 0.65) 72%,
+        rgba(233, 220, 255, 0.25) 100%
+      ),
+      url('/assets/images/train_hero.jpg');
+
+    background-position: center;
+  }
+
+  .hero-tag {
+    padding: 7px 11px;
+    font-size: 10px;
+  }
+
+  .hero-section h1 {
+    margin: 15px 0;
+
+    font-size: 36px;
+    line-height: 1.15;
+    letter-spacing: -1px;
+  }
+
+  .hero-section p {
+    max-width: 260px;
+
+    font-size: 14px;
+    line-height: 1.7;
+  }
+
+  /* SEARCH CARD */
+
+  .search-card {
+    margin-bottom: 32px;
+    padding: 23px 17px;
+
+    border-radius: 21px;
+  }
+
+  .card-heading {
+    gap: 12px;
+
+    margin-bottom: 21px;
+    padding-bottom: 18px;
+  }
+
+  .heading-icon {
+    width: 48px;
+    height: 48px;
+
+    border-radius: 13px;
+  }
+
+  .heading-icon ion-icon {
+    font-size: 24px;
+  }
+
+  .card-heading h2 {
+    font-size: 24px;
+  }
+
+  .card-heading p {
+    font-size: 12px;
+  }
+
+  /* SEARCH FORM */
+
+  .form-row,
+  .second-row {
+    grid-template-columns: 1fr;
+    gap: 15px;
+
+    margin-bottom: 18px;
+  }
+
+  .input-group > label {
+    font-size: 12px;
+  }
+
+  .input-box {
+    min-height: 53px;
+    padding: 0 12px;
+
+    gap: 9px;
+  }
+
+  .input-box > ion-icon {
+    font-size: 20px;
+  }
+
+  .input-box input,
+  .input-box select {
+    min-height: 49px;
+    font-size: 13px;
+  }
+
+  .swap-button {
+    justify-self: center;
+
+    width: 43px;
+    height: 43px;
+
+    margin: -2px 0;
+  }
+
+  .swap-button ion-icon {
+    font-size: 22px;
+  }
+
+  .counter-button {
+    width: 32px;
+    height: 32px;
+
+    font-size: 19px;
+  }
+
+  .search-button {
+    width: 100%;
+    min-width: 0;
+    min-height: 55px;
+
+    margin-top: 22px;
+
+    font-size: 15px;
+  }
+
+  /* COMMON SECTIONS */
+
+  .popular-section,
+  .information-section {
+    margin-top: 38px;
+    margin-bottom: 32px;
+  }
+
+  .section-heading {
+    margin-bottom: 21px;
+  }
+
+  .section-heading h2,
+  .information-section > h2 {
+    font-size: 24px;
+  }
+
+  .section-heading p {
+    font-size: 14px;
+  }
+
+  /* DESTINATIONS */
+
+  .destination-grid {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+
+    gap: 14px;
+  }
+
+  .destination-card {
+    border-radius: 17px;
+  }
+
+  .destination-image {
+    height: 140px;
+  }
+
+  .destination-info {
+    padding: 15px 12px;
+  }
+
+  .destination-info h3 {
+    font-size: 16px;
+  }
+
+  .destination-info p {
+    font-size: 12px;
+  }
+
+  /* WHY BOOK WITH US */
+
+  .information-section {
+    padding: 25px 17px;
+
+    border-radius: 21px;
+  }
+
+  .information-section > h2 {
+    margin-bottom: 21px;
+  }
+
+  .info-grid {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+
+    gap: 13px;
+  }
+
+  .info-card {
+    min-height: auto;
+    padding: 17px;
+  }
+
+  .info-card > ion-icon {
+    width: 46px;
+    height: 46px;
+
+    margin-bottom: 15px;
+    padding: 11px;
+
+    font-size: 24px;
+  }
+
+  .info-card h3 {
+    font-size: 15px;
+  }
+
+  .info-card p {
+    font-size: 12px;
+  }
+
+  /* FOOTER */
+
+  .travel-footer {
+    padding: 22px 15px;
+
+    border-radius: 16px;
+  }
+
+  .travel-footer h3 {
+    font-size: 18px;
+  }
+
+  .travel-footer p {
+    font-size: 11px;
+  }
+
+}
+
+/* =================================================
+   SMALL MOBILE
+================================================= */
+
+@media (max-width: 380px) {
+
+  .travel-container {
+    padding: 12px;
+  }
+
+  .page-header {
+    padding: 12px;
+  }
+
+  .logo {
+    gap: 7px;
+  }
+
+  .brand-icon {
+    width: 35px;
+    height: 35px;
+
+    border-radius: 10px;
+  }
+
+  .brand-text h2 {
+    font-size: 18px;
+  }
+
+  .brand-text p {
+    font-size: 9px;
+  }
+
+  .back-link {
+    padding: 7px 9px;
+  }
+
+  .hero-section h1 {
+    font-size: 31px;
+  }
+
+  .search-card {
+    padding: 21px 14px;
+  }
+
+  .destination-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .destination-image {
+    height: 180px;
+  }
+
+  .destination-info {
+    padding: 18px;
+  }
+
+  .info-grid {
+    grid-template-columns: 1fr;
+  }
+
+}
+
+/* =================================================
+   REDUCED MOTION
+================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .travel-container *,
+  .travel-container *::before,
+  .travel-container *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+}

@@ -1,0 +1,503 @@
+<ion-content
+  [fullscreen]="true"
+  class="results-content">
+
+  <div class="results-container">
+
+    <!-- HEADER -->
+
+    <header class="page-header">
+
+      <a class="brand" routerLink="/dashboard">
+
+        <div class="brand-icon">
+            <img
+              src="assets/images/logo.png"
+              alt="BookMyTicket Logo"
+              class="brand-logo"
+            />
+        </div>
+
+        <div class="brand-text">
+          <h2>BookMy<span>Ticket</span></h2>
+          <p>Your journey, our priority</p>
+        </div>
+
+      </a>
+
+      <a
+        class="back-link"
+        routerLink="/dashboard">
+
+        <ion-icon name="arrow-back-outline"></ion-icon>
+        <span>Back to Search</span>
+
+      </a>
+
+    </header>
+
+
+    <!-- HERO SECTION -->
+
+    <section class="hero-section">
+
+      <div class="hero-content">
+
+        <div class="hero-badge">
+          <ion-icon [name]="transportIcon"></ion-icon>
+          {{ transportLabel }}
+        </div>
+
+        <h1>{{ heroTitle }}</h1>
+
+        <p>{{ heroDescription }}</p>
+
+        <div class="hero-stats">
+
+          <div>
+            <h3>{{ sortedResults.length }}</h3>
+            <span>Travel Options</span>
+          </div>
+
+          <div>
+            <h3>Easy</h3>
+            <span>Booking Process</span>
+          </div>
+
+          <div>
+            <h3>24/7</h3>
+            <span>Travel Planning</span>
+          </div>
+
+        </div>
+
+      </div>
+
+      <div class="hero-image">
+
+        <img
+          [src]="heroImage"
+          [alt]="transportLabel">
+
+        <div class="image-overlay"></div>
+
+        <div class="image-caption">
+
+          <ion-icon [name]="transportIcon"></ion-icon>
+
+          <span>{{ transportLabel }} • Your next journey</span>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- JOURNEY DETAILS -->
+
+    <section class="journey-card">
+
+      <div class="journey-item">
+
+        <span>From</span>
+        <h3>{{ from }}</h3>
+
+      </div>
+
+      <div class="journey-arrow">
+
+        <ion-icon name="arrow-forward-outline"></ion-icon>
+
+      </div>
+
+      <div class="journey-item">
+
+        <span>To</span>
+        <h3>{{ to }}</h3>
+
+      </div>
+
+      <div class="journey-divider"></div>
+
+      <div class="journey-item">
+
+        <span>Journey Date</span>
+        <h3>{{ journeyDate }}</h3>
+
+      </div>
+
+      <div class="journey-divider"></div>
+
+      <div class="journey-item">
+
+        <span>Passengers</span>
+        <h3>{{ passengers }}</h3>
+
+      </div>
+
+      @if (travelType === 'flight') {
+
+        <div class="journey-divider"></div>
+
+        <div class="journey-item">
+
+          <span>Class</span>
+          <h3>{{ travelClass }}</h3>
+
+        </div>
+
+      }
+
+    </section>
+
+
+    <!-- RESULTS HEADING -->
+
+    <section class="results-header">
+
+      <div class="results-heading">
+
+        <span class="section-label">
+          FIND YOUR JOURNEY
+        </span>
+
+        <h2>Available {{ transportLabel }}</h2>
+
+        <p>
+          {{ sortedResults.length }}
+          options found for your journey
+        </p>
+
+      </div>
+
+      <div class="sort-container">
+
+        <ion-icon name="filter-outline"></ion-icon>
+
+        <select
+          [(ngModel)]="sortBy"
+          (change)="sortResults()">
+
+          <option value="recommended">
+            Recommended
+          </option>
+
+          <option value="price-low">
+            Price: Low to High
+          </option>
+
+          <option value="price-high">
+            Price: High to Low
+          </option>
+
+          <option value="duration">
+            Shortest Duration
+          </option>
+
+          <option value="departure">
+            Earliest Departure
+          </option>
+
+        </select>
+
+      </div>
+
+    </section>
+
+
+    <!-- EMPTY STATE -->
+
+    @if (sortedResults.length === 0) {
+
+      <div class="empty-state">
+
+        <div class="empty-icon">
+
+          <ion-icon [name]="transportIcon"></ion-icon>
+
+        </div>
+
+        <h2>No results found</h2>
+
+        <p>
+          Try changing your journey details
+          or select another travel option.
+        </p>
+
+        <a
+          routerLink="/dashboard"
+          class="empty-button">
+
+          Search Again
+
+        </a>
+
+      </div>
+
+    }
+
+
+    <!-- TICKET CARDS -->
+
+    <section class="tickets-list">
+
+      @for (item of sortedResults; track item.number) {
+
+        <article class="ticket-card">
+
+          <!-- TRANSPORT -->
+
+          <div class="transport-info">
+
+            <div class="transport-icon">
+
+              <ion-icon [name]="transportIcon"></ion-icon>
+
+            </div>
+
+            <div class="transport-name">
+
+              <h3>{{ item.name }}</h3>
+
+              <p>{{ item.number }}</p>
+
+              <span>{{ item.type }}</span>
+
+            </div>
+
+          </div>
+
+
+          <!-- JOURNEY -->
+
+          <div class="ticket-journey">
+
+            <div class="time-block">
+
+              <h2>{{ item.departure }}</h2>
+              <p>{{ from }}</p>
+
+            </div>
+
+            <div class="duration-block">
+
+              <span>{{ item.duration }}</span>
+
+              <div class="route-line">
+
+                <span></span>
+
+                <ion-icon
+                  [name]="transportIcon">
+                </ion-icon>
+
+                <span></span>
+
+              </div>
+
+              <small>Direct</small>
+
+            </div>
+
+            <div class="time-block arrival-block">
+
+              <h2>{{ item.arrival }}</h2>
+              <p>{{ to }}</p>
+
+            </div>
+
+          </div>
+
+
+          <!-- PRICE -->
+
+          <div class="booking-info">
+
+            <div class="price-block">
+
+              <span>Per person</span>
+
+              <h2>₹{{ item.price | number }}</h2>
+
+              <p>
+                {{ item.seatsAvailable }}
+                seats available
+              </p>
+
+            </div>
+
+            <button
+              type="button"
+              class="book-button"
+              (click)="openBookingPopup(item)">
+
+              Book Now
+
+              <ion-icon name="arrow-forward-outline">
+              </ion-icon>
+
+            </button>
+
+          </div>
+
+        </article>
+
+      }
+
+    </section>
+
+
+    <!-- FOOTER -->
+
+    <footer class="results-footer">
+
+      <div class="footer-brand">
+
+        <div class="brand-icon">
+
+            <img
+              src="assets/images/logo.png"
+              alt="BookMyTicket Logo"
+              class="brand-logo"
+            />
+
+        </div>
+
+        <div>
+
+          <h3>BookMy<span>Ticket</span></h3>
+
+          <p>Your journey, our priority</p>
+
+        </div>
+
+      </div>
+
+      <p>BookMyTicket © {{ currentYear }}</p>
+
+    </footer>
+
+
+    <!-- BOOK NOW POPUP -->
+
+    @if (selectedTicket) {
+
+      <div class="popup-overlay">
+
+        <button
+          type="button"
+          class="popup-backdrop"
+          aria-label="Close booking popup"
+          (click)="closeBookingPopup()">
+        </button>
+
+        <div
+          class="booking-popup"
+          role="dialog"
+          aria-modal="true">
+
+          <button
+            type="button"
+            class="popup-close"
+            aria-label="Close"
+            (click)="closeBookingPopup()">
+
+            <ion-icon name="close-outline"></ion-icon>
+
+          </button>
+
+          <div class="popup-icon">
+
+            <ion-icon [name]="transportIcon"></ion-icon>
+
+          </div>
+
+          <span class="section-label">
+            YOUR JOURNEY
+          </span>
+
+          <h2>Ready to travel?</h2>
+
+          <p class="popup-description">
+
+            Review your selected journey before
+            continuing your booking.
+
+          </p>
+
+          <div class="popup-ticket">
+
+            <div class="popup-transport">
+
+              <strong>{{ selectedTicket.name }}</strong>
+
+              <span>{{ selectedTicket.number }}</span>
+
+            </div>
+
+            <div class="popup-route">
+
+              <div>
+
+                <strong>{{ selectedTicket.departure }}</strong>
+
+                <span>{{ from }}</span>
+
+              </div>
+
+              <ion-icon name="arrow-forward-outline">
+              </ion-icon>
+
+              <div>
+
+                <strong>{{ selectedTicket.arrival }}</strong>
+
+                <span>{{ to }}</span>
+
+              </div>
+
+            </div>
+
+            <div class="popup-price">
+
+              <span>Price per person</span>
+
+              <strong>
+                ₹{{ selectedTicket.price | number }}
+              </strong>
+
+            </div>
+
+          </div>
+
+          <button
+            type="button"
+            class="popup-confirm"
+            (click)="confirmBooking()">
+
+            Continue Booking
+
+            <ion-icon name="arrow-forward-outline">
+            </ion-icon>
+
+          </button>
+
+          <button
+            type="button"
+            class="popup-cancel"
+            (click)="closeBookingPopup()">
+
+            Maybe Later
+
+          </button>
+
+        </div>
+
+      </div>
+
+    }
+
+  </div>
+
+</ion-content>

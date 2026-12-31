@@ -1,0 +1,1134 @@
+<ion-content [fullscreen]="true" class="booking-content">
+
+  <div class="booking-container">
+
+    <!-- HEADER -->
+    <header class="top-header">
+
+      <a class="brand" routerLink="/dashboard">
+        <div class="brand-icon">
+          <img
+            src="assets/images/logo.png"
+            alt="BookMyTicket Logo"
+            class="brand-logo"
+          />
+        </div>
+
+        <div>
+          <h2>BookMy<span>Ticket</span></h2>
+          <p>Your journey, our priority</p>
+        </div>
+      </a>
+
+      <a class="back-link" routerLink="/search-results">
+        <ion-icon name="arrow-back-outline"></ion-icon>
+        Back to Results
+      </a>
+
+    </header>
+
+    <!-- HERO -->
+    <section class="booking-hero">
+
+      <div class="hero-content">
+
+        <span class="hero-label">
+          <ion-icon name="train-outline"></ion-icon>
+          JOURNEY THROUGH INDIA
+        </span>
+
+        <h1>
+          Every journey
+          <span>tells a story.</span>
+        </h1>
+
+        <p>
+          Complete your train booking
+          in three simple steps.
+        </p>
+
+      </div>
+
+      <div class="hero-decoration">
+        <ion-icon name="train-outline"></ion-icon>
+      </div>
+
+    </section>
+
+    <!-- BOOKING STEPS -->
+    <section class="booking-steps">
+
+      <div
+        class="step"
+        [class.active]="currentStep === 1"
+        [class.completed]="currentStep > 1">
+
+        <div class="step-icon">
+          <ion-icon
+            [name]="currentStep > 1
+              ? 'checkmark-circle-outline'
+              : 'person-outline'">
+          </ion-icon>
+        </div>
+
+        <div>
+          <strong>Passenger</strong>
+          <span>Your details</span>
+        </div>
+
+      </div>
+
+      <div class="step-line"></div>
+
+      <div
+        class="step"
+        [class.active]="currentStep === 2"
+        [class.completed]="currentStep > 2">
+
+        <div class="step-icon">
+          <ion-icon
+            [name]="currentStep > 2
+              ? 'checkmark-circle-outline'
+              : 'grid-outline'">
+          </ion-icon>
+        </div>
+
+        <div>
+          <strong>Berths</strong>
+          <span>Choose your berths</span>
+        </div>
+
+      </div>
+
+      <div class="step-line"></div>
+
+      <div
+        class="step"
+        [class.active]="currentStep === 3">
+
+        <div class="step-icon">
+          <ion-icon name="receipt-outline"></ion-icon>
+        </div>
+
+        <div>
+          <strong>Review</strong>
+          <span>Confirm booking</span>
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- MAIN LAYOUT -->
+    <main class="booking-layout">
+
+      <div class="booking-main">
+
+        <!-- JOURNEY CARD -->
+        <section class="journey-card">
+
+          <div class="journey-top">
+
+            <div>
+              <span class="eyebrow">YOUR TRAIN JOURNEY</span>
+              <h2>Ready for the journey?</h2>
+            </div>
+
+            <span class="class-badge">
+              {{ trainType || 'Sleeper' }}
+            </span>
+
+          </div>
+
+          <div class="journey-route">
+
+            <div class="city">
+
+              <span>FROM</span>
+              <h2>{{ from || 'From' }}</h2>
+              <strong>{{ departure || '--:--' }}</strong>
+
+            </div>
+
+            <div class="journey-middle">
+
+              <span>{{ duration || '--' }}</span>
+
+              <div class="train-line">
+                <span></span>
+                <ion-icon name="train-outline"></ion-icon>
+                <span></span>
+              </div>
+
+              <small>{{ trainType || 'Train journey' }}</small>
+
+            </div>
+
+            <div class="city destination">
+
+              <span>TO</span>
+              <h2>{{ to || 'To' }}</h2>
+              <strong>{{ arrival || '--:--' }}</strong>
+
+            </div>
+
+          </div>
+
+          <div class="journey-details">
+
+            <div>
+              <ion-icon name="train-outline"></ion-icon>
+              <span>Train Name</span>
+              <strong>{{ trainName || '--' }}</strong>
+            </div>
+
+            <div>
+              <ion-icon name="ticket-outline"></ion-icon>
+              <span>Train Number</span>
+              <strong>{{ trainNumber || '--' }}</strong>
+            </div>
+
+            <div>
+              <ion-icon name="calendar-outline"></ion-icon>
+              <span>Journey Date</span>
+              <strong>
+                {{ date ? (date | date:'dd MMM yyyy') : '--' }}
+              </strong>
+            </div>
+
+            <div>
+              <ion-icon name="grid-outline"></ion-icon>
+              <span>Selected Berths</span>
+              <strong>{{ selectedSeats.length }}</strong>
+            </div>
+
+          </div>
+
+        </section>
+
+        <!-- ==================================
+             STEP 1: PASSENGER
+        =================================== -->
+
+        @if (currentStep === 1 && !bookingConfirmed) {
+
+          <section class="booking-card">
+
+            <div class="card-heading">
+
+              <div class="card-icon">
+                <ion-icon name="person-outline"></ion-icon>
+              </div>
+
+              <div>
+                <h2>Passenger Details</h2>
+                <p>Tell us who is travelling.</p>
+              </div>
+
+            </div>
+
+            <!-- ROUTE -->
+            <h3 class="section-title">Your Train Route</h3>
+
+            <div class="editable-route">
+
+              <div class="route-point">
+
+                <label for="trainFrom">FROM</label>
+
+                <input
+                  id="trainFrom"
+                  type="text"
+                  [(ngModel)]="from"
+                  placeholder="Starting station"
+                />
+
+                <small>Departure Station</small>
+
+              </div>
+
+              <div class="route-middle">
+
+                <span>{{ duration || 'Journey duration' }}</span>
+
+                <div class="train-line">
+                  <span></span>
+                  <ion-icon name="train-outline"></ion-icon>
+                  <span></span>
+                </div>
+
+                <small>{{ trainType || 'Train journey' }}</small>
+
+              </div>
+
+              <div class="route-point route-arrival">
+
+                <label for="trainTo">TO</label>
+
+                <input
+                  id="trainTo"
+                  type="text"
+                  [(ngModel)]="to"
+                  placeholder="Destination station"
+                />
+
+                <small>Arrival Station</small>
+
+              </div>
+
+            </div>
+
+            <!-- TRAIN INFORMATION -->
+            <h3 class="section-title">Train Information</h3>
+
+            <div class="train-info">
+
+              <div class="info-box">
+                <ion-icon name="train-outline"></ion-icon>
+                <span>Train Name</span>
+                <strong>{{ trainName || 'Not available' }}</strong>
+              </div>
+
+              <div class="info-box">
+                <ion-icon name="ticket-outline"></ion-icon>
+                <span>Train Number</span>
+                <strong>{{ trainNumber || 'Not available' }}</strong>
+              </div>
+
+              <div class="info-box">
+                <ion-icon name="calendar-outline"></ion-icon>
+                <span>Travel Date</span>
+                <strong>
+                  {{ date ? (date | date:'dd MMM yyyy') : 'Not available' }}
+                </strong>
+              </div>
+
+              <div class="info-box">
+                <ion-icon name="time-outline"></ion-icon>
+                <span>Departure</span>
+                <strong>{{ departure || '--:--' }}</strong>
+              </div>
+
+              <div class="info-box">
+                <ion-icon name="time-outline"></ion-icon>
+                <span>Arrival</span>
+                <strong>{{ arrival || '--:--' }}</strong>
+              </div>
+
+              <div class="info-box">
+                <ion-icon name="briefcase-outline"></ion-icon>
+                <span>Travel Class</span>
+                <strong>{{ trainType || 'Sleeper' }}</strong>
+              </div>
+
+            </div>
+
+            <!-- PASSENGER INFORMATION -->
+            <h3 class="section-title">Passenger Information</h3>
+
+            <div class="passenger-form">
+
+              <div class="form-group full-width">
+
+                <label for="passengerName">Full Name</label>
+
+                <input
+                  id="passengerName"
+                  type="text"
+                  placeholder="Enter passenger full name"
+                  [(ngModel)]="passengerName"
+                />
+
+              </div>
+
+              <div class="form-group">
+
+                <label for="passengerAge">Age</label>
+
+                <input
+                  id="passengerAge"
+                  type="number"
+                  min="1"
+                  max="120"
+                  placeholder="Enter age"
+                  [(ngModel)]="age"
+                />
+
+              </div>
+
+              <div class="form-group">
+
+                <label for="passengerGender">Gender</label>
+
+                <select
+                  id="passengerGender"
+                  [(ngModel)]="gender">
+
+                  <option value="">Select gender</option>
+                  <option value="Male">Male</option>
+                  <option value="Female">Female</option>
+                  <option value="Other">Other</option>
+
+                </select>
+
+              </div>
+
+              <div class="form-group">
+
+                <label for="passengerEmail">Email Address</label>
+
+                <input
+                  id="passengerEmail"
+                  type="email"
+                  placeholder="Enter email address"
+                  [(ngModel)]="email"
+                />
+
+              </div>
+
+              <div class="form-group">
+
+                <label for="passengerPhone">Phone Number</label>
+
+                <input
+                  id="passengerPhone"
+                  type="tel"
+                  maxlength="10"
+                  placeholder="Enter 10-digit mobile number"
+                  [(ngModel)]="phone"
+                />
+
+              </div>
+
+            </div>
+
+            <div class="information-box">
+
+              <ion-icon name="information-circle-outline"></ion-icon>
+
+              <p>
+                Please enter the correct passenger details
+                before continuing to berth selection.
+              </p>
+
+            </div>
+
+            <div class="card-actions">
+
+              <button
+                type="button"
+                class="primary-button"
+                (click)="continueToSeats()">
+
+                Continue to Berths
+                <ion-icon name="arrow-forward-outline"></ion-icon>
+
+              </button>
+
+            </div>
+
+          </section>
+
+        }
+
+        <!-- ==================================
+             STEP 2: BERTH SELECTION
+        =================================== -->
+
+        @if (currentStep === 2 && !bookingConfirmed) {
+
+          <section class="booking-card">
+
+            <div class="card-heading">
+
+              <div class="card-icon">
+                <ion-icon name="grid-outline"></ion-icon>
+              </div>
+
+              <div>
+                <h2>Choose Your Berths</h2>
+                <p>Select your preferred train berths.</p>
+              </div>
+
+            </div>
+
+            <!-- LEGEND -->
+            <div class="seat-legend">
+
+              <div>
+                <span class="legend available"></span>
+                Available
+              </div>
+
+              <div>
+                <span class="legend selected"></span>
+                Selected
+              </div>
+
+              <div>
+                <span class="legend booked"></span>
+                Booked
+              </div>
+
+            </div>
+
+            <!-- TRAIN COACH -->
+            <div class="coach">
+
+              <div class="coach-heading">
+
+                <ion-icon name="train-outline"></ion-icon>
+
+                <span>
+                  {{ trainType || 'SLEEPER COACH' }}
+                </span>
+
+              </div>
+
+              <div class="coach-direction">
+
+                <ion-icon name="arrow-up-outline"></ion-icon>
+                FRONT OF TRAIN
+
+              </div>
+
+              <!-- FIXED SEAT MAP -->
+              <div class="seat-map">
+
+                <!-- COLUMN HEADINGS -->
+
+                <div class="seat-row seat-header">
+
+                  @for (
+                    column of seatColumns;
+                    track column;
+                    let i = $index
+                  ) {
+
+                    <span [class.aisle-gap]="i === 3">
+                      {{ column }}
+                    </span>
+
+                  }
+
+                </div>
+
+                <!-- BERTH ROWS -->
+
+                @for (row of seatRows; track row) {
+
+                  <div class="seat-row">
+
+                    @for (
+                      column of seatColumns;
+                      track column;
+                      let i = $index
+                    ) {
+
+                      <button
+                        type="button"
+                        class="seat"
+
+                        [class.available]="
+                          !isSeatSelected(row + column)
+                          && !isSeatBooked(row + column)
+                        "
+
+                        [class.selected]="
+                          isSeatSelected(row + column)
+                        "
+
+                        [class.booked]="
+                          isSeatBooked(row + column)
+                        "
+
+                        [class.aisle-gap]="i === 3"
+
+                        [disabled]="
+                          isSeatBooked(row + column)
+                          || isSaving
+                        "
+
+                        [attr.aria-label]="'Berth ' + row + column"
+
+                        [attr.aria-pressed]="
+                          isSeatSelected(row + column)
+                        "
+
+                        (click)="toggleSeat(row + column)">
+
+                        {{ row }}{{ column }}
+
+                      </button>
+
+                    }
+
+                  </div>
+
+                }
+
+              </div>
+
+              <div class="coach-bottom">
+                END OF COACH
+              </div>
+
+            </div>
+
+            <!-- SELECTED BERTHS -->
+            <div class="selected-info">
+
+              <div>
+
+                <h3>Selected Berths</h3>
+
+                <p>
+                  {{ selectedSeats.length }}
+
+                  {{ selectedSeats.length === 1
+                    ? 'berth selected'
+                    : 'berths selected' }}
+                </p>
+
+              </div>
+
+              <div class="seat-badges">
+
+                @for (seat of selectedSeats; track seat) {
+
+                  <span class="seat-badge">
+                    {{ seat }}
+                  </span>
+
+                }
+
+                @if (selectedSeats.length === 0) {
+
+                  <span class="empty-seat">
+                    No berths selected
+                  </span>
+
+                }
+
+              </div>
+
+            </div>
+
+            <!-- ACTIONS -->
+            <div class="card-actions">
+
+              <button
+                type="button"
+                class="secondary-button"
+                [disabled]="isSaving"
+                (click)="backToPassenger()">
+
+                <ion-icon name="arrow-back-outline"></ion-icon>
+                Back
+
+              </button>
+
+              <button
+                type="button"
+                class="primary-button"
+                [disabled]="isSaving"
+                (click)="continueToReview()">
+
+                Continue to Review
+                <ion-icon name="arrow-forward-outline"></ion-icon>
+
+              </button>
+
+            </div>
+
+          </section>
+
+        }
+
+        <!-- ==================================
+             STEP 3: REVIEW
+        =================================== -->
+
+        @if (currentStep === 3 && !bookingConfirmed) {
+
+          <section class="booking-card">
+
+            <div class="card-heading">
+
+              <div class="card-icon">
+                <ion-icon name="receipt-outline"></ion-icon>
+              </div>
+
+              <div>
+                <h2>Review Your Booking</h2>
+                <p>Check everything before confirming.</p>
+              </div>
+
+            </div>
+
+            <!-- TRAIN DETAILS -->
+            <div class="review-section">
+
+              <h3>Train Details</h3>
+
+              <div class="review-grid">
+
+                <div>
+                  <span>Train Name</span>
+                  <strong>{{ trainName || '--' }}</strong>
+                </div>
+
+                <div>
+                  <span>Train Number</span>
+                  <strong>{{ trainNumber || '--' }}</strong>
+                </div>
+
+                <div>
+                  <span>From</span>
+                  <strong>{{ from || '--' }}</strong>
+                </div>
+
+                <div>
+                  <span>To</span>
+                  <strong>{{ to || '--' }}</strong>
+                </div>
+
+                <div>
+                  <span>Journey Date</span>
+                  <strong>
+                    {{ date ? (date | date:'dd MMM yyyy') : '--' }}
+                  </strong>
+                </div>
+
+                <div>
+                  <span>Travel Class</span>
+                  <strong>{{ trainType || 'Sleeper' }}</strong>
+                </div>
+
+                <div>
+                  <span>Departure</span>
+                  <strong>{{ departure || '--:--' }}</strong>
+                </div>
+
+                <div>
+                  <span>Arrival</span>
+                  <strong>{{ arrival || '--:--' }}</strong>
+                </div>
+
+              </div>
+
+            </div>
+
+            <!-- PASSENGER DETAILS -->
+            <div class="review-section">
+
+              <h3>Passenger Details</h3>
+
+              <div class="review-grid">
+
+                <div>
+                  <span>Full Name</span>
+                  <strong>{{ passengerName }}</strong>
+                </div>
+
+                <div>
+                  <span>Age</span>
+                  <strong>{{ age }}</strong>
+                </div>
+
+                <div>
+                  <span>Gender</span>
+                  <strong>{{ gender }}</strong>
+                </div>
+
+                <div>
+                  <span>Email</span>
+                  <strong>{{ email }}</strong>
+                </div>
+
+                <div>
+                  <span>Phone</span>
+                  <strong>{{ phone }}</strong>
+                </div>
+
+              </div>
+
+            </div>
+
+            <!-- BERTHS -->
+            <div class="review-section">
+
+              <h3>Selected Berths</h3>
+
+              <div class="seat-badges">
+
+                @for (seat of selectedSeats; track seat) {
+
+                  <span class="seat-badge">
+                    {{ seat }}
+                  </span>
+
+                }
+
+              </div>
+
+            </div>
+
+            <!-- TOTAL -->
+            <div class="review-total">
+
+              <span>Total Booking Amount</span>
+
+              <strong>
+                {{ totalPrice | currency:'INR':'symbol':'1.2-2' }}
+              </strong>
+
+            </div>
+
+            <!-- ACTIONS -->
+            <div class="card-actions">
+
+              <button
+                type="button"
+                class="secondary-button"
+                [disabled]="isSaving"
+                (click)="backToSeats()">
+
+                <ion-icon name="arrow-back-outline"></ion-icon>
+                Back
+
+              </button>
+
+              <button
+                type="button"
+                class="primary-button"
+                [disabled]="isSaving || bookingConfirmed"
+                (click)="confirmBooking()">
+
+                <ion-icon name="cart-outline"></ion-icon>
+
+                {{
+                  isSaving
+                    ? 'Adding to Cart...'
+                    : 'Confirm & Add to Cart'
+                }}
+
+              </button>
+
+            </div>
+
+          </section>
+
+        }
+
+        <!-- ==================================
+             BOOKING SUCCESS
+        =================================== -->
+
+        @if (bookingConfirmed) {
+
+          <section class="booking-card confirmation-card">
+
+            <div class="confirmation-icon">
+              <ion-icon name="checkmark-circle-outline"></ion-icon>
+            </div>
+
+            <h2>Added to Cart!</h2>
+
+            <p>
+              Your train journey has been added successfully.
+            </p>
+
+            <div class="review-section">
+
+              <h3>Booking Details</h3>
+
+              <div class="review-grid">
+
+                <div>
+                  <span>Train</span>
+                  <strong>{{ trainName }}</strong>
+                </div>
+
+                <div>
+                  <span>Passenger</span>
+                  <strong>{{ passengerName }}</strong>
+                </div>
+
+                <div>
+                  <span>From</span>
+                  <strong>{{ from }}</strong>
+                </div>
+
+                <div>
+                  <span>To</span>
+                  <strong>{{ to }}</strong>
+                </div>
+
+                <div>
+                  <span>Selected Berths</span>
+                  <strong>{{ selectedSeats.join(', ') }}</strong>
+                </div>
+
+                <div>
+                  <span>Total Amount</span>
+
+                  <strong>
+                    {{ totalPrice | currency:'INR':'symbol':'1.2-2' }}
+                  </strong>
+                </div>
+
+              </div>
+
+            </div>
+
+            <a
+              class="primary-button cart-link"
+              routerLink="/cart">
+
+              <ion-icon name="cart-outline"></ion-icon>
+              Go to Cart
+
+            </a>
+
+          </section>
+
+        }
+
+      </div>
+
+      <!-- ==================================
+           RIGHT SIDEBAR
+      =================================== -->
+
+      <aside class="booking-sidebar">
+
+        <!-- TRAIN SUMMARY -->
+        <section class="summary-card">
+
+          <div class="summary-image">
+
+            <span>YOUR JOURNEY</span>
+
+            <h2>Beyond the tracks.</h2>
+
+            <p>Discover more with every journey.</p>
+
+          </div>
+
+          <div class="summary-body">
+
+            <div class="summary-heading">
+
+              <div class="card-icon">
+                <ion-icon name="train-outline"></ion-icon>
+              </div>
+
+              <div>
+                <h2>Train Summary</h2>
+                <p>Your selected journey</p>
+              </div>
+
+            </div>
+
+            <div class="train-row">
+
+              <div class="train-icon">
+                <ion-icon name="train-outline"></ion-icon>
+              </div>
+
+              <div>
+                <h3>{{ trainName || 'Train' }}</h3>
+                <p>{{ trainNumber || '--' }}</p>
+              </div>
+
+              <span class="class-badge">
+                {{ trainType || 'Sleeper' }}
+              </span>
+
+            </div>
+
+            <div class="summary-route">
+
+              <div>
+                <strong>{{ from || 'From' }}</strong>
+                <span>{{ departure || '--:--' }}</span>
+              </div>
+
+              <div class="train-line">
+                <span></span>
+                <ion-icon name="train-outline"></ion-icon>
+                <span></span>
+              </div>
+
+              <div class="destination">
+                <strong>{{ to || 'To' }}</strong>
+                <span>{{ arrival || '--:--' }}</span>
+              </div>
+
+            </div>
+
+            <div class="summary-divider"></div>
+
+            <div class="summary-detail">
+
+              <ion-icon name="calendar-outline"></ion-icon>
+
+              <span>Journey Date</span>
+
+              <strong>
+                {{ date ? (date | date:'dd MMM yyyy') : '--' }}
+              </strong>
+
+            </div>
+
+            <div class="summary-detail">
+
+              <ion-icon name="time-outline"></ion-icon>
+
+              <span>Duration</span>
+
+              <strong>{{ duration || '--' }}</strong>
+
+            </div>
+
+            <div class="summary-detail">
+
+              <ion-icon name="briefcase-outline"></ion-icon>
+
+              <span>Travel Class</span>
+
+              <strong>{{ trainType || 'Sleeper' }}</strong>
+
+            </div>
+
+            <div class="summary-detail">
+
+              <ion-icon name="grid-outline"></ion-icon>
+
+              <span>Selected Berths</span>
+
+              <strong>{{ selectedSeats.length }}</strong>
+
+            </div>
+
+          </div>
+
+        </section>
+
+        <!-- FARE SUMMARY -->
+        <section class="summary-card fare-card">
+
+          <div class="summary-body">
+
+            <div class="summary-heading">
+
+              <div class="card-icon">
+                <ion-icon name="wallet-outline"></ion-icon>
+              </div>
+
+              <div>
+                <h2>Fare Summary</h2>
+                <p>Your price breakdown</p>
+              </div>
+
+            </div>
+
+            <div class="fare-row">
+
+              <span>Price per berth</span>
+
+              <strong>
+                {{ price | currency:'INR':'symbol':'1.2-2' }}
+              </strong>
+
+            </div>
+
+            <div class="fare-row">
+
+              <span>Number of berths</span>
+
+              <strong>{{ selectedSeats.length }}</strong>
+
+            </div>
+
+            <div class="fare-row">
+
+              <span>Selected berths</span>
+
+              <strong>
+                {{ selectedSeats.length
+                  ? selectedSeats.join(', ')
+                  : 'Not selected' }}
+              </strong>
+
+            </div>
+
+            <div class="summary-divider"></div>
+
+            <div class="fare-total">
+
+              <div>
+                <span>Total Amount</span>
+                <small>Before cart convenience fee</small>
+              </div>
+
+              <strong>
+                {{ totalPrice | currency:'INR':'symbol':'1.2-2' }}
+              </strong>
+
+            </div>
+
+          </div>
+
+        </section>
+
+        <!-- INFORMATION -->
+        <section class="secure-card">
+
+          <ion-icon name="checkmark-circle-outline"></ion-icon>
+
+          <div>
+
+            <h4>Review before booking</h4>
+
+            <p>
+              Check your train and passenger details
+              before confirming.
+            </p>
+
+          </div>
+
+        </section>
+
+      </aside>
+
+    </main>
+
+    <footer class="booking-footer">
+
+  <div class="footer-brand">
+
+    <div class="brand-icon">
+      <img
+        src="assets/images/logo.png"
+        alt="BookMyTicket Logo"
+        class="brand-logo"
+      />
+    </div>
+
+    <div class="footer-text">
+
+      <p>BookMy<span>Ticket</span></p>
+
+      <span>Your journey, our priority.</span>
+
+    </div>
+
+  </div>
+
+</footer>
+
+  </div>
+
+</ion-content>

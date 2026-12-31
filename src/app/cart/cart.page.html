@@ -1,0 +1,940 @@
+<ion-content
+  [fullscreen]="true"
+  class="cart-content">
+
+  <div class="cart-container">
+
+    <!-- =========================================
+         HEADER
+    ========================================== -->
+
+    <header class="cart-header">
+
+      <a
+        class="brand"
+        routerLink="/dashboard">
+
+        <div class="brand-icon">
+            <img
+              src="assets/images/logo.png"
+              alt="BookMyTicket Logo"
+              class="brand-logo"
+            />
+        </div>
+
+        <div class="logo">
+
+          <h2>BookMy<span>Ticket</span></h2>
+
+          <p>Your journey, our priority</p>
+
+        </div>
+
+      </a>
+
+      <div class="header-right">
+
+        <div class="header-status">
+
+          <span></span>
+
+          Secure demo checkout
+
+        </div>
+
+        <a
+          routerLink="/dashboard"
+          class="back-link">
+
+          <ion-icon
+            name="arrow-back-outline">
+          </ion-icon>
+
+          <span>Back to Dashboard</span>
+
+        </a>
+
+      </div>
+
+    </header>
+
+
+    <!-- =========================================
+         HERO SECTION
+    ========================================== -->
+
+    <section class="page-heading">
+
+      <div class="hero-content">
+
+        <div class="hero-badge">
+
+          <ion-icon
+            name="cart-outline">
+          </ion-icon>
+
+          YOUR TRAVEL CART
+
+        </div>
+
+        <h1>
+
+          Almost ready<br>
+
+          for <span>takeoff.</span>
+
+        </h1>
+
+        <p>
+
+          Review your journeys, passenger details
+
+          and fares before completing your booking.
+
+        </p>
+
+        <div class="hero-stats">
+
+          <div class="hero-stat">
+
+            <div class="stat-icon">
+
+              <ion-icon
+                name="ticket-outline">
+              </ion-icon>
+
+            </div>
+
+            <div>
+
+              <strong>{{ totalTickets }}</strong>
+
+              <span>Tickets</span>
+
+            </div>
+
+          </div>
+
+          <div class="stat-divider"></div>
+
+          <div class="hero-stat">
+
+            <div class="stat-icon">
+
+              <ion-icon
+                name="people-outline">
+              </ion-icon>
+
+            </div>
+
+            <div>
+
+              <strong>{{ totalPassengers }}</strong>
+
+              <span>Passengers</span>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+
+      <!-- HERO VISUAL -->
+
+      <div class="hero-decoration">
+
+        <div class="hero-circle circle-one"></div>
+
+        <div class="hero-circle circle-two"></div>
+
+        <div class="hero-circle circle-three"></div>
+
+        <div class="hero-orbit"></div>
+
+        <div class="hero-cart-icon">
+
+          <ion-icon
+            name="cart-outline">
+          </ion-icon>
+
+        </div>
+
+        <div class="floating-ticket">
+
+          <div class="floating-icon">
+
+            <ion-icon
+              name="ticket-outline">
+            </ion-icon>
+
+          </div>
+
+          <div>
+
+            <strong>Ready for adventure?</strong>
+
+            <span>Flights · Buses · Trains</span>
+
+          </div>
+
+        </div>
+
+        <div class="hero-caption">
+
+          EVERY JOURNEY BEGINS HERE
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- =========================================
+         LOADING STATE
+    ========================================== -->
+
+    @if (isLoading) {
+
+      <div class="state-card">
+
+        <div class="loading-spinner"></div>
+
+        <h2>Preparing your journeys...</h2>
+
+        <p>
+
+          We're getting your latest booking details.
+
+        </p>
+
+      </div>
+
+    }
+
+
+    <!-- =========================================
+         ERROR STATE
+    ========================================== -->
+
+    @if (!isLoading && errorMessage) {
+
+      <div class="state-card error-state">
+
+        <div class="state-icon error-icon">
+
+          <ion-icon
+            name="alert-circle-outline">
+          </ion-icon>
+
+        </div>
+
+        <h2>Something went wrong</h2>
+
+        <p>{{ errorMessage }}</p>
+
+        <button
+          type="button"
+          class="primary-button"
+          (click)="loadCart()">
+
+          <ion-icon name="refresh-outline"></ion-icon>
+
+          Try Again
+
+        </button>
+
+      </div>
+
+    }
+
+
+    <!-- =========================================
+         EMPTY CART
+    ========================================== -->
+
+    @if (
+      !isLoading &&
+      !errorMessage &&
+      cartItems.length === 0
+    ) {
+
+      <div class="state-card empty-card">
+
+        <div class="empty-decoration"></div>
+
+        <div class="state-icon">
+
+          <ion-icon
+            name="cart-outline">
+          </ion-icon>
+
+        </div>
+
+        <span class="empty-label">
+
+          YOUR NEXT ADVENTURE AWAITS
+
+        </span>
+
+        <h2>Your cart is empty</h2>
+
+        <p>
+
+          Discover exciting destinations and start
+
+          planning your next unforgettable journey.
+
+        </p>
+
+        <a
+          routerLink="/dashboard"
+          class="primary-button">
+
+          Explore Trips
+
+          <ion-icon
+            name="arrow-forward-outline">
+          </ion-icon>
+
+        </a>
+
+      </div>
+
+    }
+
+
+    <!-- =========================================
+         CART LAYOUT
+    ========================================== -->
+
+    @if (!isLoading && cartItems.length > 0) {
+
+      <div class="cart-layout">
+
+        <!-- =====================================
+             LEFT SIDE - BOOKING DETAILS
+        ====================================== -->
+
+        <section class="bookings-section">
+
+          <div class="section-header">
+
+            <div>
+
+              <span class="section-label">
+
+                YOUR JOURNEYS
+
+              </span>
+
+              <h2>Booking Details</h2>
+
+              <p>
+
+                Review and manage your selected tickets.
+
+              </p>
+
+            </div>
+
+            <button
+              type="button"
+              class="clear-btn"
+              [disabled]="isRemoving || isCheckingOut"
+              (click)="clearCart()">
+
+              <ion-icon name="trash-outline"></ion-icon>
+
+              <span>Clear All</span>
+
+            </button>
+
+          </div>
+
+
+          <!-- ===================================
+               BOOKING CARDS
+          ==================================== -->
+
+          @for (item of cartItems; track item.id) {
+
+            <article
+              class="booking-card"
+              [class.expired-card]="isExpired(item.expiresAt)"
+              [class.bus-card]="item.type === 'bus'"
+              [class.train-card]="item.type === 'train'">
+
+
+              <!-- BOOKING HEADER -->
+
+              <div class="booking-top">
+
+                <div class="booking-identity">
+
+                  <div
+                    class="transport-icon"
+                    [class.flight]="item.type === 'flight'"
+                    [class.bus]="item.type === 'bus'"
+                    [class.train]="item.type === 'train'">
+
+                    <ion-icon
+                      [name]="getTransportIcon(item.type)">
+                    </ion-icon>
+
+                  </div>
+
+                  <div class="transport-name">
+
+                    <div class="transport-label">
+
+                      <span class="transport-type">
+
+                        {{ item.type | uppercase }}
+
+                      </span>
+
+                      <span class="booking-id">
+
+                        #BMT{{ item.id }}
+
+                      </span>
+
+                    </div>
+
+                    <h3>{{ item.name }}</h3>
+
+                    <p>
+
+                      {{ item.number }}
+
+                      <span class="text-dot"></span>
+
+                      {{ item.travelClass }}
+
+                    </p>
+
+                  </div>
+
+                </div>
+
+                <button
+                  type="button"
+                  class="remove-btn"
+                  title="Remove ticket"
+                  aria-label="Remove booking"
+                  [disabled]="isRemoving || isCheckingOut"
+                  (click)="removeItem(item.id)">
+
+                  <ion-icon
+                    name="trash-outline">
+                  </ion-icon>
+
+                </button>
+
+              </div>
+
+
+              <!-- JOURNEY ROUTE -->
+
+              <div class="journey-route">
+
+                <div class="location origin">
+
+                  <span class="location-label">
+
+                    DEPARTURE
+
+                  </span>
+
+                  <h3>{{ item.from }}</h3>
+
+                  <small>{{ item.departure }}</small>
+
+                </div>
+
+                <div class="route-middle">
+
+                  <span class="route-duration">
+
+                    {{ item.duration }}
+
+                  </span>
+
+                  <div class="route-path">
+
+                    <span class="route-dot"></span>
+
+                    <div class="route-line"></div>
+
+                    <div class="route-icon">
+
+                      <ion-icon
+                        [name]="getTransportIcon(item.type)">
+                      </ion-icon>
+
+                    </div>
+
+                    <div class="route-line"></div>
+
+                    <span class="route-dot end-dot"></span>
+
+                  </div>
+
+                  <span class="route-caption">
+
+                    YOUR JOURNEY
+
+                  </span>
+
+                </div>
+
+                <div class="location destination">
+
+                  <span class="location-label">
+
+                    ARRIVAL
+
+                  </span>
+
+                  <h3>{{ item.to }}</h3>
+
+                  <small>{{ item.arrival }}</small>
+
+                </div>
+
+              </div>
+
+
+              <!-- PASSENGER INFORMATION -->
+
+              <div class="booking-details">
+
+                <div class="detail-item">
+
+                  <div class="detail-icon">
+
+                    <ion-icon
+                      name="calendar-outline">
+                    </ion-icon>
+
+                  </div>
+
+                  <div>
+
+                    <span>Journey Date</span>
+
+                    <strong>
+
+                      {{ item.journeyDate | date:'dd MMM yyyy' }}
+
+                    </strong>
+
+                  </div>
+
+                </div>
+
+                <div class="detail-item">
+
+                  <div class="detail-icon">
+
+                    <ion-icon
+                      name="person-outline">
+                    </ion-icon>
+
+                  </div>
+
+                  <div>
+
+                    <span>Passenger</span>
+
+                    <strong>
+
+                      {{ item.passengerName }}
+
+                    </strong>
+
+                  </div>
+
+                </div>
+
+                <div class="detail-item">
+
+                  <div class="detail-icon">
+
+                    <ion-icon
+                      name="grid-outline">
+                    </ion-icon>
+
+                  </div>
+
+                  <div>
+
+                    <span>Selected Seats</span>
+
+                    <strong>
+
+                      {{ item.selectedSeats.length
+                        ? item.selectedSeats.join(', ')
+                        : 'Not selected' }}
+
+                    </strong>
+
+                  </div>
+
+                </div>
+
+              </div>
+
+
+              <!-- BOOKING FOOTER -->
+
+              <div class="booking-footer">
+
+                <div class="booking-state">
+
+                  <div
+                    class="booking-status"
+                    [class.status-expired]="isExpired(item.expiresAt)">
+
+                    <span class="status-dot"></span>
+
+                    {{ isExpired(item.expiresAt)
+                      ? 'Expired'
+                      : 'Added to cart' }}
+
+                  </div>
+
+                  <div
+                    class="booking-timer"
+                    [class.timer-warning]="isExpiringSoon(item.expiresAt)"
+                    [class.timer-expired]="isExpired(item.expiresAt)">
+
+                    <ion-icon
+                      name="time-outline">
+                    </ion-icon>
+
+                    @if (isExpired(item.expiresAt)) {
+
+                      <span>Reservation expired</span>
+
+                    } @else if (isTimerAvailable(item.expiresAt)) {
+
+                      <span>
+
+                        Expires in
+
+                        <strong>
+
+                          {{ getRemainingTime(item.expiresAt) }}
+
+                        </strong>
+
+                      </span>
+
+                    } @else {
+
+                      <span>Timer unavailable</span>
+
+                    }
+
+                  </div>
+
+                </div>
+
+                <div class="booking-price">
+
+                  <span>Booking Amount</span>
+
+                  <h3>
+
+                    {{ item.totalPrice
+                      | currency:'INR':'symbol':'1.0-0' }}
+
+                  </h3>
+
+                </div>
+
+              </div>
+
+            </article>
+
+          }
+
+        </section>
+
+
+        <!-- =====================================
+             RIGHT SIDE - FARE SUMMARY
+        ====================================== -->
+
+        <aside class="summary-card">
+
+          <div class="summary-header">
+
+            <div class="summary-icon">
+
+              <ion-icon
+                name="receipt-outline">
+              </ion-icon>
+
+            </div>
+
+            <div>
+
+              <span class="section-label">
+
+                PAYMENT DETAILS
+
+              </span>
+
+              <h2>Fare Summary</h2>
+
+              <p>Your booking breakdown</p>
+
+            </div>
+
+          </div>
+
+          <div class="summary-divider"></div>
+
+          <div class="summary-details">
+
+            <div class="summary-row">
+
+              <span>
+
+                <ion-icon name="ticket-outline"></ion-icon>
+
+                Total Tickets
+
+              </span>
+
+              <strong>{{ totalTickets }}</strong>
+
+            </div>
+
+            <div class="summary-row">
+
+              <span>
+
+                <ion-icon name="people-outline"></ion-icon>
+
+                Total Passengers
+
+              </span>
+
+              <strong>{{ totalPassengers }}</strong>
+
+            </div>
+
+            <div class="summary-row">
+
+              <span>
+
+                <ion-icon name="wallet-outline"></ion-icon>
+
+                Ticket Amount
+
+              </span>
+
+              <strong>
+
+                {{ totalAmount
+                  | currency:'INR':'symbol':'1.0-0' }}
+
+              </strong>
+
+            </div>
+
+            <div class="summary-row">
+
+              <span>
+
+                <ion-icon name="pricetag-outline"></ion-icon>
+
+                Convenience Fee
+
+              </span>
+
+              <strong>
+
+                {{ convenienceFee
+                  | currency:'INR':'symbol':'1.0-0' }}
+
+              </strong>
+
+            </div>
+
+          </div>
+
+          <div class="summary-divider dashed"></div>
+
+
+          <!-- GRAND TOTAL -->
+
+          <div class="grand-total">
+
+            <div>
+
+              <span>Grand Total</span>
+
+              <small>Including applicable fees</small>
+
+            </div>
+
+            <h2>
+
+              {{ grandTotal
+                | currency:'INR':'symbol':'1.0-0' }}
+
+            </h2>
+
+          </div>
+
+
+          <!-- RESERVATION WARNING -->
+
+          @if (
+            hasExpiredTickets() ||
+            hasUnavailableTimers()
+          ) {
+
+            <div class="timer-alert">
+
+              <ion-icon
+                name="alert-circle-outline">
+              </ion-icon>
+
+              <span>
+
+                Some reservations have expired or their
+
+                timer is unavailable. Please review your cart.
+
+              </span>
+
+            </div>
+
+          }
+
+
+          <!-- CHECKOUT BUTTON -->
+
+          <button
+            type="button"
+            class="checkout-btn"
+            [disabled]="!canCheckout()"
+            (click)="proceedToCheckout()">
+
+            <ion-icon
+              name="lock-closed-outline">
+            </ion-icon>
+
+            <span>
+
+              {{ isCheckingOut
+                ? 'Processing...'
+                : 'Proceed to Checkout' }}
+
+            </span>
+
+            <ion-icon
+              name="arrow-forward-outline">
+            </ion-icon>
+
+          </button>
+
+
+          <!-- SECURE INFORMATION -->
+
+          <div class="secure-info">
+
+            <ion-icon
+              name="shield-checkmark-outline">
+            </ion-icon>
+
+            <span>Secure demo checkout</span>
+
+          </div>
+
+          <div class="summary-note">
+
+            <ion-icon
+              name="information-circle-outline">
+            </ion-icon>
+
+            <p>
+
+              This is a demo payment.
+
+              No real money will be charged.
+
+            </p>
+
+          </div>
+
+        </aside>
+
+      </div>
+
+    }
+
+
+    <!-- =========================================
+         MOBILE CHECKOUT BAR
+    ========================================== -->
+
+    @if (!isLoading && cartItems.length > 0) {
+
+      <div class="mobile-checkout">
+
+        <div class="mobile-total">
+
+          <span>Total Payable</span>
+
+          <h2>
+
+            {{ grandTotal
+              | currency:'INR':'symbol':'1.0-0' }}
+
+          </h2>
+
+          <small>Including fees</small>
+
+        </div>
+
+        <button
+          type="button"
+          class="mobile-checkout-btn"
+          [disabled]="!canCheckout()"
+          (click)="proceedToCheckout()">
+
+          <ion-icon
+            name="lock-closed-outline">
+          </ion-icon>
+
+          <span>
+
+            {{ isCheckingOut
+              ? 'Processing...'
+              : 'Checkout' }}
+
+          </span>
+
+          <ion-icon
+            name="arrow-forward-outline">
+          </ion-icon>
+
+        </button>
+
+      </div>
+
+    }
+
+  </div>
+
+</ion-content>

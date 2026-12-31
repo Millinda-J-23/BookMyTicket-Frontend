@@ -1,0 +1,504 @@
+<ion-content [fullscreen]="true" class="travel-content">
+
+  <div class="travel-container">
+
+    <!-- HEADER -->
+    <header class="page-header">
+
+      <div class="logo">
+
+        <div class="brand-icon">
+          <img
+            src="assets/images/logo.png"
+            alt="BookMyTicket Logo"
+            class="brand-logo"
+          />
+        </div>
+
+        <div class="brand-text">
+          <h2>BookMy<span>Ticket</span></h2>
+          <p>Your journey, our priority<p>
+        </div>
+
+      </div>
+
+      <a routerLink="/dashboard" class="back-link">
+        <ion-icon name="arrow-back-outline"></ion-icon>
+        Dashboard
+      </a>
+
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="hero-section">
+
+      <span class="hero-tag">
+        AIR TRAVEL
+      </span>
+
+      <h1>
+        Find Your Perfect
+        <span>Flight</span>
+      </h1>
+
+      <p>
+        Explore destinations, compare travel options
+        and plan your next journey.
+      </p>
+
+    </section>
+
+    <!-- FLIGHT SEARCH CARD -->
+    <section class="search-card">
+
+      <div class="card-heading">
+
+        <div class="heading-icon">
+          <ion-icon name="airplane-outline"></ion-icon>
+        </div>
+
+        <div>
+          <h2>Search Flights</h2>
+          <p>Enter your travel information below.</p>
+        </div>
+
+      </div>
+
+      <form (ngSubmit)="searchFlights()">
+
+        <!-- TRIP TYPE -->
+        <div class="trip-selection">
+
+          <label class="trip-option">
+
+            <input
+              type="radio"
+              name="tripType"
+              value="oneway"
+              [(ngModel)]="tripType">
+
+            <span>One Way</span>
+
+          </label>
+
+          <label class="trip-option">
+
+            <input
+              type="radio"
+              name="tripType"
+              value="roundtrip"
+              [(ngModel)]="tripType">
+
+            <span>Round Trip</span>
+
+          </label>
+
+        </div>
+
+        <!-- DEPARTURE AND DESTINATION -->
+        <div class="form-row">
+
+          <!-- DEPARTURE CITY -->
+          <div class="input-group">
+
+            <label for="flightFrom">
+              Departure City
+            </label>
+
+            <div class="input-box">
+
+              <ion-icon name="location-outline"></ion-icon>
+
+              <input
+                id="flightFrom"
+                type="text"
+                list="airportList"
+                placeholder="Enter departure city"
+                [(ngModel)]="from"
+                name="from"
+                required>
+
+            </div>
+
+          </div>
+
+          <!-- SWAP BUTTON -->
+          <button
+            type="button"
+            class="swap-button"
+            aria-label="Swap departure and destination"
+            (click)="swapCities()">
+
+            <ion-icon name="swap-horizontal-outline"></ion-icon>
+
+          </button>
+
+          <!-- DESTINATION CITY -->
+          <div class="input-group">
+
+            <label for="flightTo">
+              Destination City
+            </label>
+
+            <div class="input-box">
+
+              <ion-icon name="location-outline"></ion-icon>
+
+              <input
+                id="flightTo"
+                type="text"
+                list="airportList"
+                placeholder="Enter destination city"
+                [(ngModel)]="to"
+                name="to"
+                required>
+
+            </div>
+
+          </div>
+
+        </div>
+
+        <!-- AIRPORT SUGGESTIONS -->
+        <datalist id="airportList">
+
+          <option value="Chennai"></option>
+          <option value="Coimbatore"></option>
+          <option value="Madurai"></option>
+          <option value="Bangalore"></option>
+          <option value="Hyderabad"></option>
+          <option value="Mumbai"></option>
+          <option value="Delhi"></option>
+          <option value="Kochi"></option>
+          <option value="Goa"></option>
+          <option value="Kolkata"></option>
+
+        </datalist>
+
+        <!-- DEPARTURE DATE AND PASSENGERS -->
+        <div class="form-row second-row">
+
+          <!-- DEPARTURE DATE -->
+          <div class="input-group">
+
+            <label for="flightDate">
+              Departure Date
+            </label>
+
+            <div class="input-box">
+
+              <ion-icon name="calendar-outline"></ion-icon>
+
+              <input
+                id="flightDate"
+                type="date"
+                [(ngModel)]="date"
+                name="date"
+                [min]="minDate"
+                required>
+
+            </div>
+
+          </div>
+
+          <!-- PASSENGERS -->
+          <div class="input-group">
+
+            <label for="passengers">
+              Passengers
+            </label>
+
+            <div class="input-box">
+
+              <ion-icon name="people-outline"></ion-icon>
+
+              <button
+                type="button"
+                class="counter-button"
+                aria-label="Remove passenger"
+                (click)="changePassengers(-1)"
+                [disabled]="passengers <= 1">
+                −
+              </button>
+
+              <input
+                id="passengers"
+                type="number"
+                [(ngModel)]="passengers"
+                name="passengers"
+                min="1"
+                max="10"
+                readonly>
+
+              <button
+                type="button"
+                class="counter-button"
+                aria-label="Add passenger"
+                (click)="changePassengers(1)"
+                [disabled]="passengers >= 10">
+                +
+              </button>
+
+            </div>
+
+          </div>
+
+        </div>
+
+        <!-- ROUND TRIP RETURN DATE -->
+        @if (tripType === 'roundtrip') {
+
+          <div class="input-group return-date">
+
+            <label for="returnDate">
+              Return Date
+            </label>
+
+            <div class="input-box">
+
+              <ion-icon name="calendar-outline"></ion-icon>
+
+              <input
+                id="returnDate"
+                type="date"
+                [(ngModel)]="returnDate"
+                name="returnDate"
+                [min]="date || minDate"
+                required>
+
+            </div>
+
+          </div>
+
+        }
+
+        <!-- TRAVEL CLASS -->
+        <div class="input-group travel-class">
+
+          <label for="travelClass">
+            Travel Class
+          </label>
+
+          <div class="input-box">
+
+            <ion-icon name="briefcase-outline"></ion-icon>
+
+            <select
+              id="travelClass"
+              [(ngModel)]="travelClass"
+              name="travelClass">
+
+              <option value="Economy">Economy</option>
+              <option value="Premium Economy">Premium Economy</option>
+              <option value="Business">Business Class</option>
+              <option value="First Class">First Class</option>
+
+            </select>
+
+          </div>
+
+        </div>
+
+        <!-- SEARCH BUTTON -->
+        <button
+          type="submit"
+          class="search-button">
+
+          <ion-icon name="search-outline"></ion-icon>
+          Search Flights
+
+        </button>
+
+      </form>
+
+    </section>
+
+    <!-- POPULAR DESTINATIONS -->
+    <section class="popular-section">
+
+      <div class="section-heading">
+
+        <h2>Popular Destinations</h2>
+        <p>Choose your favourite destination.</p>
+
+      </div>
+
+      <div class="destination-grid">
+
+        <!-- MUMBAI -->
+        <button
+          type="button"
+          class="destination-card"
+          (click)="selectDestination('Mumbai')">
+
+          <div class="destination-image mumbai"></div>
+
+          <div class="destination-info">
+            <h3>Mumbai</h3>
+            <p>City of Dreams</p>
+          </div>
+
+        </button>
+
+        <!-- DELHI -->
+        <button
+          type="button"
+          class="destination-card"
+          (click)="selectDestination('Delhi')">
+
+          <div class="destination-image delhi"></div>
+
+          <div class="destination-info">
+            <h3>New Delhi</h3>
+            <p>Capital City</p>
+          </div>
+
+        </button>
+
+        <!-- GOA -->
+        <button
+          type="button"
+          class="destination-card"
+          (click)="selectDestination('Goa')">
+
+          <div class="destination-image goa"></div>
+
+          <div class="destination-info">
+            <h3>Goa</h3>
+            <p>Beach Paradise</p>
+          </div>
+
+        </button>
+
+        <!-- BANGALORE -->
+        <button
+          type="button"
+          class="destination-card"
+          (click)="selectDestination('Bangalore')">
+
+          <div class="destination-image bangalore"></div>
+
+          <div class="destination-info">
+            <h3>Bangalore</h3>
+            <p>Garden City</p>
+          </div>
+
+        </button>
+
+      </div>
+
+    </section>
+
+    <!-- SPECIAL OFFERS -->
+    <section class="offers-section">
+
+      <div class="section-heading">
+
+        <span class="hero-tag">
+          SPECIAL OFFERS
+        </span>
+
+        <h2>Explore Travel Offers</h2>
+
+      </div>
+
+      <div class="offers-grid">
+
+        <div class="offer-card">
+
+          <ion-icon name="airplane-outline"></ion-icon>
+
+          <h3>Flight Deals</h3>
+
+          <p>
+            Explore available flight deals for your
+            next journey.
+          </p>
+
+        </div>
+
+        <div class="offer-card">
+
+          <ion-icon name="wallet-outline"></ion-icon>
+
+          <h3>Budget Travel</h3>
+
+          <p>
+            Compare travel options and plan within
+            your budget.
+          </p>
+
+        </div>
+
+        <div class="offer-card">
+
+          <ion-icon name="calendar-outline"></ion-icon>
+
+          <h3>Plan Ahead</h3>
+
+          <p>
+            Choose your travel dates and organize
+            your trip.
+          </p>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- WHY BOOK WITH US -->
+    <section class="information-section">
+
+      <h2>Why Book with Us?</h2>
+
+      <div class="info-grid">
+
+        <div class="info-card">
+
+          <ion-icon name="shield-checkmark-outline"></ion-icon>
+
+          <h3>Easy Booking</h3>
+
+          <p>Simple and convenient travel search.</p>
+
+        </div>
+
+        <div class="info-card">
+
+          <ion-icon name="time-outline"></ion-icon>
+
+          <h3>Quick Search</h3>
+
+          <p>Find travel options in one place.</p>
+
+        </div>
+
+        <div class="info-card">
+
+          <ion-icon name="airplane-outline"></ion-icon>
+
+          <h3>Explore More</h3>
+
+          <p>Discover new destinations.</p>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="travel-footer">
+
+      <h3>BookMyTicket</h3>
+
+      <p>Making your journey simple.</p>
+
+      <p>© 2026 BookMyTicket. All rights reserved.</p>
+
+    </footer>
+
+  </div>
+
+</ion-content>

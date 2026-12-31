@@ -1,0 +1,720 @@
+<ion-content
+  [fullscreen]="true"
+  class="bookings-content">
+
+  <div class="bookings-container">
+
+<!-- HEADER -->
+<header class="page-header">
+
+  <!-- LOGO -->
+  <a class="brand" routerLink="/dashboard">
+
+    <div class="brand-icon">
+
+      <img
+        src="assets/images/logo.png"
+        alt="BookMyTicket Logo"
+        class="brand-logo"
+      />
+
+    </div>
+
+    <div class="brand-text">
+
+      <h2>BookMy<span>Ticket</span></h2>
+
+      <p>Your journey, our priority</p>
+
+    </div>
+
+  </a>
+
+  <!-- BACK TO DASHBOARD -->
+  <a
+    routerLink="/dashboard"
+    class="back-link">
+
+    <ion-icon name="arrow-back-outline"></ion-icon>
+
+    <span>Dashboard</span>
+
+  </a>
+
+</header>
+
+
+    <!-- PAGE INTRO -->
+
+    <section class="page-intro">
+
+      <div class="intro-content">
+
+        <span class="eyebrow">
+          YOUR TRAVEL COLLECTION
+        </span>
+
+        <h1>
+          My <span>Bookings</span>
+        </h1>
+
+        <p>
+          Every journey has a story.
+          Manage yours here.
+        </p>
+
+      </div>
+
+    </section>
+
+
+    <!-- BOOKING FILTER PANEL -->
+
+    <section class="booking-filter-panel">
+
+      <!-- FILTER HEADER -->
+
+      <div class="filter-header">
+
+        <div class="filter-heading">
+
+          <div class="filter-icon">
+
+            <ion-icon
+              name="filter-outline">
+            </ion-icon>
+
+          </div>
+
+          <div>
+
+            <h2>Your Tickets</h2>
+
+            <p>
+              Find and manage your travel bookings
+            </p>
+
+          </div>
+
+        </div>
+
+        <button
+          type="button"
+          class="refresh-button"
+          (click)="loadBookings()">
+
+          <ion-icon
+            name="refresh-outline">
+          </ion-icon>
+
+          Refresh
+
+        </button>
+
+      </div>
+
+
+      <!-- FILTER CONTROLS -->
+
+      <div class="filter-controls">
+
+        <!-- SEARCH -->
+
+        <div class="filter-field search-field">
+
+          <label for="booking-search">Search Booking</label>
+
+          <div class="search-box">
+
+            <ion-icon
+              name="search-outline">
+            </ion-icon>
+
+            <input
+              id="booking-search"
+              type="search"
+              [(ngModel)]="searchText"
+              placeholder="Booking ID, passenger, city..."
+              aria-label="Search bookings">
+
+            @if (searchText) {
+
+              <button
+                type="button"
+                class="search-clear"
+                aria-label="Clear search"
+                (click)="searchText = ''">
+
+                <ion-icon
+                  name="close-outline">
+                </ion-icon>
+
+              </button>
+
+            }
+
+          </div>
+
+        </div>
+
+
+        <!-- TRANSPORT FILTER -->
+
+        <div class="filter-field">
+
+          <label for="transport-filter">Transport Type</label>
+
+          <div class="select-box">
+
+            <ion-icon
+              name="airplane-outline">
+            </ion-icon>
+
+            <select
+              id="transport-filter"
+              [(ngModel)]="selectedTransport"
+              aria-label="Transport type">
+
+              <option value="all">
+                All Transport
+              </option>
+
+              <option value="flight">
+                Flights
+              </option>
+
+              <option value="bus">
+                Buses
+              </option>
+
+              <option value="train">
+                Trains
+              </option>
+
+            </select>
+
+            <ion-icon
+              class="select-arrow"
+              name="chevron-down-outline">
+            </ion-icon>
+
+          </div>
+
+        </div>
+
+
+        <!-- JOURNEY FILTER -->
+
+        <div class="filter-field">
+
+          <label for="journey-filter">Journey Type</label>
+
+          <div class="select-box">
+
+            <ion-icon
+              name="calendar-outline">
+            </ion-icon>
+
+            <select
+              id="journey-filter"
+              [(ngModel)]="selectedTrip"
+              aria-label="Journey type">
+
+              <option value="all">
+                All Journeys
+              </option>
+
+              <option value="upcoming">
+                Upcoming Trips
+              </option>
+
+              <option value="past">
+                Past Trips
+              </option>
+
+            </select>
+
+            <ion-icon
+              class="select-arrow"
+              name="chevron-down-outline">
+            </ion-icon>
+
+          </div>
+
+        </div>
+
+
+        <!-- CLEAR FILTERS -->
+
+        <button
+          type="button"
+          class="clear-filter-button"
+          (click)="clearFilters()">
+
+          <ion-icon
+            name="close-circle-outline">
+          </ion-icon>
+
+          Clear Filters
+
+        </button>
+
+      </div>
+
+    </section>
+
+
+    <!-- LOADING STATE -->
+
+    @if (isLoading) {
+
+      <div class="state-card">
+
+        <div class="loader"></div>
+
+        <h3>Loading your journeys...</h3>
+
+        <p>Please wait a moment.</p>
+
+      </div>
+
+    }
+
+
+    <!-- ERROR STATE -->
+
+    @else if (errorMessage) {
+
+      <div class="state-card">
+
+        <div class="empty-icon error-icon">
+
+          <ion-icon
+            name="alert-circle-outline">
+          </ion-icon>
+
+        </div>
+
+        <h3>Something went wrong</h3>
+
+        <p>{{ errorMessage }}</p>
+
+        <button
+          type="button"
+          class="primary-button"
+          (click)="loadBookings()">
+
+          <ion-icon
+            name="refresh-outline">
+          </ion-icon>
+
+          Try Again
+
+        </button>
+
+      </div>
+
+    }
+
+
+    <!-- EMPTY BOOKINGS -->
+
+    @else if (bookings.length === 0) {
+
+      <div class="state-card">
+
+        <div class="empty-icon">
+
+          <ion-icon
+            name="ticket-outline">
+          </ion-icon>
+
+        </div>
+
+        <h3>No bookings yet</h3>
+
+        <p>
+          Your next adventure is waiting for you.
+        </p>
+
+        <a
+          routerLink="/dashboard"
+          class="primary-button">
+
+          Explore Trips
+
+          <ion-icon
+            name="arrow-forward-outline">
+          </ion-icon>
+
+        </a>
+
+      </div>
+
+    }
+
+
+    <!-- NO MATCHING FILTER RESULTS -->
+
+    @else if (filteredBookings.length === 0) {
+
+      <div class="state-card filter-empty-state">
+
+        <div class="empty-icon">
+
+          <ion-icon
+            name="search-outline">
+          </ion-icon>
+
+        </div>
+
+        <h3>No matching tickets</h3>
+
+        <p>
+          Try changing your search or filter options.
+        </p>
+
+        <button
+          type="button"
+          class="primary-button"
+          (click)="clearFilters()">
+
+          <ion-icon
+            name="refresh-outline">
+          </ion-icon>
+
+          Clear Filters
+
+        </button>
+
+      </div>
+
+    }
+
+
+    <!-- BOOKING LIST -->
+
+    @else {
+
+      <section class="booking-list">
+
+        @for (
+          booking of filteredBookings;
+          track booking.id
+        ) {
+
+          <article
+            class="ticket-card"
+            [class.flight-card]="booking.type === 'flight'"
+            [class.bus-card]="booking.type === 'bus'"
+            [class.train-card]="booking.type === 'train'"
+            [class.selected-ticket]="printingBookingId === booking.id">
+
+
+            <!-- TRANSPORT IMAGE -->
+
+            <div class="ticket-visual">
+
+              @if (booking.type === 'flight') {
+
+                <img
+                  src="assets/images/airplane.avif"
+                  alt="Flight journey"
+                  loading="lazy">
+
+              } @else if (booking.type === 'bus') {
+
+                <img
+                  src="assets/images/bus-booking.jpg"
+                  alt="Bus journey"
+                  loading="lazy">
+
+              } @else if (booking.type === 'train') {
+
+                <img
+                  src="assets/images/train-booking.jpg"
+                  alt="Train journey"
+                  loading="lazy">
+
+              }
+
+              <div class="image-overlay"></div>
+
+              <div class="transport-label">
+
+                <div class="transport-icon">
+
+                  <ion-icon
+                    [name]="getTransportIcon(booking.type)">
+                  </ion-icon>
+
+                </div>
+
+                <div>
+
+                  <span>TRAVEL BY</span>
+
+                  <h3>
+                    {{ getTransportTitle(booking.type) }}
+                  </h3>
+
+                </div>
+
+              </div>
+
+              <div class="image-bottom">
+
+                <span>BOOKMYTICKET</span>
+
+                <p>
+                  Make memories, not just journeys.
+                </p>
+
+              </div>
+
+            </div>
+
+
+            <!-- TICKET DETAILS -->
+
+            <div class="ticket-main">
+
+              <div class="ticket-top">
+
+                <div>
+
+                  <span class="booking-id">
+
+                    BOOKING #{{ booking.id }}
+
+                  </span>
+
+                  <h2>{{ booking.name }}</h2>
+
+                  <p class="transport-number">
+
+                    {{ booking.number }}
+
+                  </p>
+
+                </div>
+
+                <div
+                  class="status-badge"
+                  [class.confirmed-status]="booking.status === 'confirmed'"
+                  [class.cancelled-status]="booking.status === 'cancelled'"
+                  [class.expired-status]="booking.status === 'expired'">
+
+                  <ion-icon
+                    [name]="getStatusIcon(booking.status)">
+                  </ion-icon>
+
+                  {{ getStatusLabel(booking.status) }}
+
+                </div>
+
+              </div>
+
+
+              <!-- JOURNEY ROUTE -->
+
+              <div class="route-section">
+
+                <div class="route-city">
+
+                  <h2>{{ booking.from }}</h2>
+
+                  <p>
+                    {{ booking.departure || 'Departure' }}
+                  </p>
+
+                </div>
+
+                <div class="route-middle">
+
+                  <div class="route-line">
+
+                    <span></span>
+
+                    <ion-icon
+                      [name]="getTransportIcon(booking.type)">
+                    </ion-icon>
+
+                    <span></span>
+
+                  </div>
+
+                  <p>
+                    {{ booking.duration || 'Direct Journey' }}
+                  </p>
+
+                </div>
+
+                <div class="route-city destination">
+
+                  <h2>{{ booking.to }}</h2>
+
+                  <p>
+                    {{ booking.arrival || 'Arrival' }}
+                  </p>
+
+                </div>
+
+              </div>
+
+
+              <!-- PASSENGER INFORMATION -->
+
+              <div class="ticket-information">
+
+                <div class="info-item">
+
+                  <span>Journey Date</span>
+
+                  <strong>
+
+                    {{ formatJourneyDate(booking.journeyDate) }}
+
+                  </strong>
+
+                </div>
+
+                <div class="info-item">
+
+                  <span>Passenger</span>
+
+                  <strong>
+
+                    {{ booking.passengerName || 'Not Available' }}
+
+                  </strong>
+
+                </div>
+
+                <div class="info-item">
+
+                  <span>Passengers</span>
+
+                  <strong>
+
+                    {{ booking.passengers }}
+
+                  </strong>
+
+                </div>
+
+                <div class="info-item">
+
+                  <span>Seat / Berth</span>
+
+                  <strong>
+
+                    {{ getSelectedSeats(booking.selectedSeats) }}
+
+                  </strong>
+
+                </div>
+
+                <div class="info-item">
+
+                  <span>Travel Class</span>
+
+                  <strong>
+
+                    {{ booking.travelClass || 'Standard' }}
+
+                  </strong>
+
+                </div>
+
+                <div class="info-item">
+
+                  <span>Travel Type</span>
+
+                  <strong>
+
+                    {{ getTransportTitle(booking.type) }}
+
+                  </strong>
+
+                </div>
+
+              </div>
+
+            </div>
+
+
+            <!-- PRICE AND PRINT -->
+
+            <div class="ticket-side">
+
+              <div class="side-top">
+
+                <div class="ticket-symbol">
+
+                  <ion-icon
+                    name="ticket-outline">
+                  </ion-icon>
+
+                </div>
+
+                <span>HAVE A SAFE</span>
+
+                <strong>Journey!</strong>
+
+              </div>
+
+              <div class="side-bottom">
+
+                <p>Total Amount</p>
+
+                <h2>
+
+                  ₹{{ booking.totalPrice | number:'1.0-2' }}
+
+                </h2>
+
+                <button
+                  type="button"
+                  class="print-button"
+                  [disabled]="printingBookingId !== null"
+                  (click)="printTicket(booking)">
+
+                  <ion-icon
+                    name="print-outline">
+                  </ion-icon>
+
+                  Print Ticket
+
+                </button>
+
+              </div>
+
+            </div>
+
+          </article>
+
+        }
+
+      </section>
+
+    }
+
+
+    <!-- FOOTER -->
+
+    <footer class="page-footer">
+
+      <p>
+        Travel comfortably. Travel confidently.
+      </p>
+
+      <span>
+        BookMyTicket © 2026
+      </span>
+
+    </footer>
+
+  </div>
+
+</ion-content>
