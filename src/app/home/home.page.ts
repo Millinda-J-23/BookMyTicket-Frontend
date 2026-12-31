@@ -1,3 +1,4 @@
+
 import {
   Component,
   inject
@@ -65,21 +66,13 @@ addIcons({
   imports: [
 
     FormsModule,
-
     RouterLink,
-
     IonContent,
-
     IonItem,
-
     IonLabel,
-
     IonInput,
-
     IonButton,
-
     IonIcon,
-
     IonSpinner
 
   ]
@@ -88,11 +81,13 @@ addIcons({
 
 export class HomePage {
 
-  private readonly router =
-    inject(Router);
+  // =====================================
+  // ROUTER AND API SERVICE
+  // =====================================
 
-  private readonly apiService =
-    inject(ApiService);
+  private readonly router = inject(Router);
+
+  private readonly apiService = inject(ApiService);
 
 
   // =====================================
@@ -109,13 +104,61 @@ export class HomePage {
 
 
   // =====================================
+  // REUSABLE SWEETALERT FUNCTION
+  // =====================================
+
+  private showLoginAlert(
+
+    icon: 'success' | 'error' | 'warning' | 'info',
+
+    title: string,
+
+    text: string,
+
+    confirmButtonText = 'Okay'
+
+  ): Promise<any> {
+
+    return Swal.fire({
+
+      icon,
+
+      title,
+
+      text,
+
+      confirmButtonText,
+
+      confirmButtonColor: '#713bd1',
+
+      background: '#ffffff',
+
+      color: '#251b3d',
+
+      heightAuto: false,
+
+      buttonsStyling: true,
+
+      allowOutsideClick: false,
+
+      customClass: {
+
+        popup: 'bookmyticket-popup'
+
+      }
+
+    });
+
+  }
+
+
+  // =====================================
   // SHOW / HIDE PASSWORD
   // =====================================
 
   togglePassword(): void {
 
-    this.showPassword =
-      !this.showPassword;
+    this.showPassword = !this.showPassword;
 
   }
 
@@ -126,7 +169,7 @@ export class HomePage {
 
   login(): void {
 
-    // Prevent duplicate login requests
+    // Prevent duplicate requests
 
     if (this.isLoading) {
 
@@ -135,9 +178,9 @@ export class HomePage {
     }
 
 
-    // =================================
+    // =====================================
     // 1. CHECK EMPTY FIELDS
-    // =================================
+    // =====================================
 
     if (
 
@@ -147,117 +190,98 @@ export class HomePage {
 
     ) {
 
-      Swal.fire({
+      this.showLoginAlert(
 
-        icon: 'warning',
+        'warning',
 
-        title: 'Missing Details',
+        'Missing Details',
 
-        text:
-          'Please enter both email and password.',
+        'Please enter both email and password.',
 
-        confirmButtonColor: '#713bd1',
+        'Okay'
 
-        heightAuto: false
-
-      });
+      );
 
       return;
 
     }
 
 
-    // =================================
+    // =====================================
     // 2. VALIDATE EMAIL
-    // =================================
+    // =====================================
 
     const emailPattern =
       /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-    if (
+    if (!emailPattern.test(this.email.trim())) {
 
-      !emailPattern.test(
+      this.showLoginAlert(
 
-        this.email.trim()
+        'error',
 
-      )
+        'Invalid Email',
 
-    ) {
+        'Please enter a valid email address.',
 
-      Swal.fire({
+        'Try Again'
 
-        icon: 'error',
-
-        title: 'Invalid Email',
-
-        text:
-          'Please enter a valid email address.',
-
-        confirmButtonColor: '#713bd1',
-
-        heightAuto: false
-
-      });
+      );
 
       return;
 
     }
 
 
-    // =================================
+    // =====================================
     // 3. VALIDATE PASSWORD
-    // =================================
+    // =====================================
 
     if (this.password.length < 8) {
 
-      Swal.fire({
+      this.showLoginAlert(
 
-        icon: 'warning',
+        'warning',
 
-        title: 'Invalid Password',
+        'Invalid Password',
 
-        text:
-          'Password must contain at least 8 characters.',
+        'Password must contain at least 8 characters.',
 
-        confirmButtonColor: '#713bd1',
+        'Try Again'
 
-        heightAuto: false
-
-      });
+      );
 
       return;
 
     }
 
 
-    // =================================
-    // 4. CONNECT TO DJANGO LOGIN API
-    // =================================
+    // =====================================
+    // 4. START LOADING
+    // =====================================
 
     this.isLoading = true;
 
+
+    // =====================================
+    // 5. CONNECT TO DJANGO LOGIN API
+    // =====================================
+
     this.apiService.login({
 
-      email: this.email
-
-        .trim()
-
-        .toLowerCase(),
+      email: this.email.trim().toLowerCase(),
 
       password: this.password
 
     }).subscribe({
 
-      // ===============================
+      // =================================
       // LOGIN SUCCESS
-      // ===============================
+      // =================================
 
       next: (response) => {
 
-        // Keep loading until user
-        // confirms the success message
-
-        // Clear password from form
+        // Clear password
 
         this.password = '';
 
@@ -265,16 +289,15 @@ export class HomePage {
 
 
         // =================================
-        // 5. CHECK ADMIN OR NORMAL USER
+        // 6. CHECK ADMIN OR NORMAL USER
         // =================================
 
         const isAdmin =
-
           response.user.is_admin === true;
 
 
         // =================================
-        // 6. SELECT DASHBOARD
+        // 7. SELECT DASHBOARD
         // =================================
 
         const destination = isAdmin
@@ -285,47 +308,37 @@ export class HomePage {
 
 
         // =================================
-        // 7. SHOW SUCCESS MESSAGE
+        // 8. SUCCESS POPUP
         // =================================
 
-        Swal.fire({
+        this.showLoginAlert(
 
-          icon: 'success',
+          'success',
 
-          title: isAdmin
+          isAdmin
 
-            ? 'Admin Login Successful!'
+            ? 'Welcome, Administrator!'
 
-            : 'Login Successful!',
+            : 'Welcome Back!',
 
-          text: isAdmin
+          isAdmin
 
-            ? `Welcome ${response.user.name}! Opening Admin Dashboard.`
+            ? `Hello ${response.user.name}! Your admin dashboard is ready.`
 
-            : `Welcome ${response.user.name}!`,
+            : `Hello ${response.user.name}! You have logged in successfully.`,
 
-          confirmButtonText: isAdmin
+          isAdmin
 
-            ? 'Go to Admin Dashboard'
+            ? 'Open Admin Dashboard'
 
-            : 'Go to Dashboard',
+            : 'Go to Dashboard'
 
-          confirmButtonColor: '#713bd1',
-
-          heightAuto: false,
-
-          allowOutsideClick: false,
-
-          allowEscapeKey: false
-
-        }).then((result) => {
+        ).then((result) => {
 
           if (result.isConfirmed) {
 
-            // =========================
-            // ADMIN    -> /admin
-            // USER     -> /dashboard
-            // =========================
+            // ADMIN -> /admin
+            // USER  -> /dashboard
 
             this.router.navigateByUrl(
 
@@ -354,16 +367,15 @@ export class HomePage {
       },
 
 
-      // ===============================
+      // =================================
       // LOGIN FAILED
-      // ===============================
+      // =================================
 
       error: (error) => {
 
         this.isLoading = false;
 
         let message =
-
           'Unable to login. Please try again.';
 
 
@@ -378,7 +390,6 @@ export class HomePage {
         ) {
 
           message =
-
             'Invalid email or password. Please try again.';
 
         }
@@ -389,7 +400,6 @@ export class HomePage {
         else if (error.status === 403) {
 
           message =
-
             'You do not have permission to login.';
 
         }
@@ -400,7 +410,6 @@ export class HomePage {
         else if (error.status === 0) {
 
           message =
-
             'Cannot connect to Django. Check whether the backend is running.';
 
         }
@@ -411,29 +420,24 @@ export class HomePage {
         else if (error.status === 500) {
 
           message =
-
             'A server error occurred. Please try again later.';
 
         }
 
 
-        // Show error message
+        // Show error popup
 
-        Swal.fire({
+        this.showLoginAlert(
 
-          icon: 'error',
+          'error',
 
-          title: 'Login Failed',
+          'Login Failed',
 
-          text: message,
+          message,
 
-          confirmButtonText: 'Try Again',
+          'Try Again'
 
-          confirmButtonColor: '#713bd1',
-
-          heightAuto: false
-
-        });
+        );
 
       }
 

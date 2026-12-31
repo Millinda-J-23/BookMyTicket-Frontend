@@ -1,14 +1,16 @@
 /*
-=================================================
- BOOKMYTICKET - PREMIUM GLOBAL DESIGN SYSTEM
- Professional White & Lavender Purple Theme
-=================================================
+=========================================================
+ BOOKMYTICKET
+ PREMIUM GLOBAL DESIGN SYSTEM
+ Luxury White | Lavender | Deep Purple
+ Responsive Ionic + Angular Application
+=========================================================
 */
 
 
-/* =====================================
+/* =====================================================
    01. IONIC CORE CSS
-===================================== */
+===================================================== */
 
 @import "@ionic/angular/css/core.css";
 @import "@ionic/angular/css/normalize.css";
@@ -23,182 +25,180 @@
 @import "@ionic/angular/css/flex-utils.css";
 
 
-/* =====================================
-   02. GLOBAL DESIGN SYSTEM
-===================================== */
+/* =====================================================
+   02. GLOBAL DESIGN TOKENS
+===================================================== */
 
 :root {
-
-  /* Primary colors */
+  /* PRIMARY PURPLE */
 
   --app-primary: #713bd1;
-  --app-primary-dark: #5d2bb9;
-  --app-primary-light: #8954ee;
+  --app-primary-dark: #5625a9;
+  --app-primary-light: #9565eb;
+  --app-primary-soft: #eee6ff;
 
-  /* Lavender colors */
+  /* LAVENDER */
 
   --app-lavender: #b794ff;
-  --app-lavender-light: #eee8ff;
-  --app-lavender-soft: #f7f3ff;
+  --app-lavender-light: #e9ddff;
+  --app-lavender-soft: #f5f0ff;
 
-  /* Background colors */
+  /* BACKGROUNDS */
 
-  --app-background: #f7f5fc;
+  --app-background: #f7f6fc;
+  --app-background-alt: #f1edfa;
   --app-white: #ffffff;
-  --app-surface: #faf9fd;
+  --app-surface: #ffffff;
+  --app-surface-soft: #fbfaff;
 
-  /* Text colors */
+  /* TEXT */
 
-  --app-heading: #251b3d;
-  --app-text: #3e3152;
-  --app-muted: #746b88;
-  --app-light-text: #938ba6;
+  --app-heading: #211638;
+  --app-text: #403454;
+  --app-muted: #6e637e;
+  --app-light-text: #81758f;
 
-  /* Status colors */
+  /* STATUS COLORS */
 
-  --app-success: #1e9b68;
-  --app-success-light: #eaf8f1;
+  --app-success: #168657;
+  --app-success-light: #e8f7ef;
 
-  --app-danger: #e5484d;
+  --app-danger: #d63c4b;
   --app-danger-light: #fff0f1;
 
-  --app-warning: #e99a17;
-  --app-warning-light: #fff7e7;
+  --app-warning: #e69a24;
+  --app-warning-light: #fff6e6;
 
   --app-info: #713bd1;
-  --app-info-light: #f2ebff;
+  --app-info-light: #f1ebff;
 
-  /* Border colors */
+  /* BORDERS */
 
-  --app-border: #ebe6f3;
+  --app-border: #eae5f1;
   --app-border-light: #f2eef7;
+  --app-border-purple: #d9c9f5;
 
-  /* Primary gradient */
+  /* GRADIENTS */
 
   --app-gradient: linear-gradient(
     135deg,
-    #8954ee 0%,
-    #713bd1 55%,
-    #6733cb 100%
+    #9565eb 0%,
+    #713bd1 52%,
+    #5625a9 100%
   );
 
   --app-gradient-hover: linear-gradient(
     135deg,
-    #713bd1 0%,
-    #5d2bb9 100%
+    #8250db 0%,
+    #632db9 100%
   );
 
   --app-gradient-soft: linear-gradient(
     135deg,
     #ffffff 0%,
-    #f5efff 100%
+    #f3edff 100%
+  );
+
+  --app-gradient-dark: linear-gradient(
+    135deg,
+    #251344 0%,
+    #47217f 55%,
+    #713bd1 100%
   );
 
   --app-gradient-danger: linear-gradient(
     135deg,
-    #ef6267,
-    #df3f48
+    #f16a70,
+    #d93b4a
   );
 
-  --app-gradient-danger-hover: linear-gradient(
+  --app-gradient-success: linear-gradient(
     135deg,
-    #df3f48,
-    #c92e39
+    #27b47d,
+    #12865b
   );
 
-  /* Shadows */
+  /* SHADOWS */
+
+  --app-shadow-xs:
+    0 2px 7px rgba(49, 30, 83, 0.04);
 
   --app-shadow-sm:
-    0 4px 12px rgba(62, 35, 105, 0.06);
+    0 5px 15px rgba(49, 30, 83, 0.06);
 
   --app-shadow-md:
-    0 10px 30px rgba(62, 35, 105, 0.09);
+    0 10px 30px rgba(49, 30, 83, 0.09);
 
   --app-shadow-lg:
-    0 20px 55px rgba(62, 35, 105, 0.15);
+    0 18px 45px rgba(49, 30, 83, 0.12);
+
+  --app-shadow-xl:
+    0 25px 65px rgba(49, 30, 83, 0.16);
 
   --app-shadow-purple:
-    0 8px 20px rgba(113, 59, 209, 0.25);
+    0 8px 22px rgba(113, 59, 209, 0.24);
 
   --app-shadow-danger:
-    0 7px 18px rgba(229, 72, 77, 0.25);
+    0 8px 20px rgba(223, 70, 83, 0.20);
 
-  /* Border radius */
+  /* BORDER RADIUS */
 
-  --app-radius-sm: 9px;
-  --app-radius-md: 13px;
+  --app-radius-xs: 7px;
+  --app-radius-sm: 10px;
+  --app-radius-md: 14px;
   --app-radius-lg: 18px;
   --app-radius-xl: 22px;
-  --app-radius-2xl: 26px;
+  --app-radius-2xl: 28px;
+  --app-radius-full: 999px;
 
-  /* Transition */
+  /* TRANSITIONS */
 
   --app-transition:
     0.25s cubic-bezier(0.4, 0, 0.2, 1);
 
+  --app-transition-slow:
+    0.4s cubic-bezier(0.22, 1, 0.36, 1);
 
-  /* =====================================
-     IONIC PRIMARY COLOR
-  ===================================== */
+  /* IONIC PRIMARY */
 
   --ion-color-primary: #713bd1;
   --ion-color-primary-rgb: 113, 59, 209;
-
   --ion-color-primary-contrast: #ffffff;
   --ion-color-primary-contrast-rgb: 255, 255, 255;
+  --ion-color-primary-shade: #632db9;
+  --ion-color-primary-tint: #8954dc;
 
-  --ion-color-primary-shade: #632dbf;
-  --ion-color-primary-tint: #8954ee;
+  /* IONIC SUCCESS */
 
-
-  /* =====================================
-     IONIC SUCCESS COLOR
-  ===================================== */
-
-  --ion-color-success: #1e9b68;
-  --ion-color-success-rgb: 30, 155, 104;
-
+  --ion-color-success: #168657;
+  --ion-color-success-rgb: 22, 134, 87;
   --ion-color-success-contrast: #ffffff;
   --ion-color-success-contrast-rgb: 255, 255, 255;
+  --ion-color-success-shade: #13764d;
+  --ion-color-success-tint: #2d9268;
 
-  --ion-color-success-shade: #1a885c;
-  --ion-color-success-tint: #35a577;
+  /* IONIC DANGER */
 
-
-  /* =====================================
-     IONIC DANGER COLOR
-  ===================================== */
-
-  --ion-color-danger: #e5484d;
-  --ion-color-danger-rgb: 229, 72, 77;
-
+  --ion-color-danger: #d63c4b;
+  --ion-color-danger-rgb: 214, 60, 75;
   --ion-color-danger-contrast: #ffffff;
   --ion-color-danger-contrast-rgb: 255, 255, 255;
+  --ion-color-danger-shade: #bc3542;
+  --ion-color-danger-tint: #da505d;
 
-  --ion-color-danger-shade: #ca3f44;
-  --ion-color-danger-tint: #e85a5f;
+  /* IONIC WARNING */
 
+  --ion-color-warning: #e69a24;
+  --ion-color-warning-rgb: 230, 154, 36;
+  --ion-color-warning-contrast: #251638;
+  --ion-color-warning-contrast-rgb: 37, 22, 56;
+  --ion-color-warning-shade: #ca871f;
+  --ion-color-warning-tint: #e9a63b;
 
-  /* =====================================
-     IONIC WARNING COLOR
-  ===================================== */
+  /* IONIC GLOBAL */
 
-  --ion-color-warning: #e99a17;
-  --ion-color-warning-rgb: 233, 154, 23;
-
-  --ion-color-warning-contrast: #251b3d;
-  --ion-color-warning-contrast-rgb: 37, 27, 61;
-
-  --ion-color-warning-shade: #cd8814;
-  --ion-color-warning-tint: #eba42e;
-
-
-  /* =====================================
-     IONIC GLOBAL VARIABLES
-  ===================================== */
-
-  --ion-background-color: #f7f5fc;
-  --ion-text-color: #3e3152;
+  --ion-background-color: #f7f6fc;
+  --ion-text-color: #403454;
 
   --ion-font-family:
     "Inter",
@@ -211,20 +211,9 @@
 }
 
 
-/* =====================================
+/* =====================================================
    03. GLOBAL RESET
-===================================== */
-
-html,
-body {
-  width: 100%;
-  min-height: 100%;
-
-  margin: 0;
-  padding: 0;
-
-  background: var(--app-background);
-}
+===================================================== */
 
 *,
 *::before,
@@ -232,17 +221,25 @@ body {
   box-sizing: border-box;
 }
 
+html,
+body {
+  width: 100%;
+  min-height: 100%;
+  margin: 0;
+  padding: 0;
+  background: var(--app-background);
+}
+
 html {
   scroll-behavior: smooth;
 }
 
 body {
-  font-family: var(--ion-font-family);
-
   color: var(--app-text);
-
+  font-family: var(--ion-font-family);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
 }
 
 button,
@@ -257,42 +254,74 @@ a {
   -webkit-tap-highlight-color: transparent;
 }
 
+button {
+  cursor: pointer;
+}
+
 button:disabled {
   cursor: not-allowed;
 }
 
 
-/* =====================================
-   04. TEXT SELECTION
-===================================== */
+/* =====================================================
+   04. GLOBAL TYPOGRAPHY
+===================================================== */
 
-::selection {
-  background: #e8dcff;
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  color: var(--app-heading);
+  font-family: var(--ion-font-family);
+  font-weight: 750;
+  letter-spacing: -0.45px;
+}
+
+p {
+  color: var(--app-muted);
+  line-height: 1.7;
+}
+
+a {
+  color: var(--app-primary);
+  text-decoration: none;
+  transition: color var(--app-transition);
+}
+
+a:hover {
   color: var(--app-primary-dark);
 }
 
+::selection {
+  background: #e5d8ff;
+  color: #5625a9;
+}
 
-/* =====================================
-   05. GLOBAL FOCUS
-===================================== */
+
+/* =====================================================
+   05. ACCESSIBLE FOCUS
+===================================================== */
 
 button:focus-visible,
 a:focus-visible,
 input:focus-visible,
 select:focus-visible,
-textarea:focus-visible {
-  outline: 3px solid rgba(113, 59, 209, 0.35);
+textarea:focus-visible,
+ion-button:focus-visible {
+  outline: 3px solid rgba(113, 59, 209, 0.45);
   outline-offset: 3px;
 }
 
 
-/* =====================================
-   06. GLOBAL SCROLLBAR
-===================================== */
+/* =====================================================
+   06. PREMIUM SCROLLBAR
+===================================================== */
 
 * {
   scrollbar-width: thin;
-  scrollbar-color: #c6a9f5 #f7f5fc;
+  scrollbar-color: #cbb8ee #f7f5fc;
 }
 
 ::-webkit-scrollbar {
@@ -305,8 +334,8 @@ textarea:focus-visible {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #c6a9f5;
   border-radius: 20px;
+  background: #cbb8ee;
 }
 
 ::-webkit-scrollbar-thumb:hover {
@@ -314,9 +343,13 @@ textarea:focus-visible {
 }
 
 
-/* =====================================
+/* =====================================================
    07. GLOBAL IONIC THEME
-===================================== */
+===================================================== */
+
+ion-app {
+  background: var(--app-background);
+}
 
 ion-content {
   --background: var(--app-background);
@@ -327,11 +360,17 @@ ion-toolbar {
   --background: #ffffff;
   --color: var(--app-heading);
   --border-color: var(--app-border);
+  --min-height: 64px;
 }
 
 ion-header {
-  box-shadow:
-    0 4px 18px rgba(62, 35, 105, 0.05);
+  z-index: 10;
+  box-shadow: var(--app-shadow-xs);
+}
+
+ion-footer {
+  background: #ffffff;
+  box-shadow: 0 -4px 18px rgba(49, 30, 83, 0.04);
 }
 
 ion-spinner {
@@ -345,9 +384,7 @@ ion-back-button {
 ion-loading {
   --background: #ffffff;
   --spinner-color: var(--app-primary);
-
   color: var(--app-heading);
-
   font-weight: 600;
 }
 
@@ -356,21 +393,24 @@ ion-refresher {
 }
 
 
-/* =====================================
+/* =====================================================
    08. PREMIUM IONIC BUTTONS
-===================================== */
+===================================================== */
 
 ion-button {
   --border-radius: 12px;
+  --box-shadow: none;
 
   font-weight: 700;
   letter-spacing: 0.2px;
 
   transition:
-    transform var(--app-transition);
+    transform var(--app-transition),
+    box-shadow var(--app-transition);
 }
 
 ion-button:not([disabled]):hover {
+  --box-shadow: var(--app-shadow-purple);
   transform: translateY(-2px);
 }
 
@@ -379,18 +419,20 @@ ion-button:not([disabled]):active {
 }
 
 ion-button[disabled] {
+  opacity: 0.55;
   cursor: not-allowed;
 }
 
 
-/* =====================================
+/* =====================================================
    09. PREMIUM FORM CONTROLS
-===================================== */
+===================================================== */
 
 ion-input,
 ion-textarea,
 ion-select {
   --highlight-color-focused: var(--app-primary);
+  --highlight-color-valid: var(--app-success);
   --placeholder-color: var(--app-light-text);
   --color: var(--app-text);
 }
@@ -414,97 +456,345 @@ ion-toggle {
   --track-background-checked: var(--app-primary);
 }
 
-
-/* =====================================
-   10. SWEETALERT2 CONTAINER
-===================================== */
-
-.swal2-container {
-  z-index: 999999 !important;
-
-  padding: 22px !important;
-
-  overflow-y: auto;
-
-  backdrop-filter: blur(5px);
-  -webkit-backdrop-filter: blur(5px);
+ion-searchbar {
+  --background: #ffffff;
+  --border-radius: 13px;
+  --box-shadow: var(--app-shadow-xs);
+  --color: var(--app-text);
+  --placeholder-color: var(--app-light-text);
 }
 
 
-/* =====================================
-   11. PREMIUM POPUP CARD
-===================================== */
+/* =====================================================
+   10. PREMIUM GLASS CARD
+===================================================== */
 
-.swal2-popup {
-  width: 460px !important;
+.glass-card {
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  border-radius: var(--app-radius-xl);
 
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+
+  box-shadow: var(--app-shadow-md);
+}
+
+
+/* =====================================================
+   11. PREMIUM CARD EFFECTS
+===================================================== */
+
+.premium-card,
+.booking-card,
+.service-card,
+.feature-card {
+  transition:
+    transform var(--app-transition),
+    box-shadow var(--app-transition),
+    border-color var(--app-transition);
+}
+
+.premium-card:hover,
+.feature-card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--app-shadow-lg);
+}
+
+
+/* =====================================================
+   12. PREMIUM ICON BOX
+===================================================== */
+
+.premium-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+
+  width: 48px;
+  height: 48px;
+
+  border-radius: 15px;
+  background: var(--app-primary-soft);
+  color: var(--app-primary);
+
+  box-shadow: var(--app-shadow-xs);
+}
+
+.premium-icon ion-icon {
+  display: block;
+  font-size: 23px;
+}
+
+
+/* =====================================================
+   13. BOOKING STATUS BADGES
+===================================================== */
+
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 7px 13px;
+
+  border-radius: var(--app-radius-full);
+
+  font-size: 11px;
+  font-weight: 800;
+  line-height: 1.4;
+  letter-spacing: 0.35px;
+
+  white-space: nowrap;
+}
+
+.status-success {
+  background: var(--app-success-light);
+  color: var(--app-success);
+}
+
+.status-pending {
+  background: var(--app-warning-light);
+  color: #96600c;
+}
+
+.status-danger {
+  background: var(--app-danger-light);
+  color: var(--app-danger);
+}
+
+.status-info {
+  background: var(--app-info-light);
+  color: var(--app-primary);
+}
+
+
+/* =====================================================
+   14. PREMIUM DIVIDER
+===================================================== */
+
+.premium-divider {
+  width: 100%;
+  height: 1px;
+  margin: 22px 0;
+
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #d9c8f5,
+    transparent
+  );
+}
+
+
+/* =====================================================
+   15. PAGE ENTRANCE ANIMATION
+===================================================== */
+
+@keyframes pageFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.page-animation {
+  animation: pageFadeIn 0.45s ease both;
+}
+
+
+/* =====================================================
+   16. PREMIUM IMAGE HOVER
+===================================================== */
+
+.premium-image {
+  overflow: hidden;
+  border-radius: var(--app-radius-lg);
+}
+
+.premium-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.premium-image:hover img {
+  transform: scale(1.05);
+}
+
+
+/* =====================================================
+   17. FORM VALIDATION
+===================================================== */
+
+.form-error {
+  margin-top: 6px;
+  color: var(--app-danger);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.form-success {
+  margin-top: 6px;
+  color: var(--app-success);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+
+/* =====================================================
+   18. PREMIUM EMPTY STATE
+===================================================== */
+
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  gap: 12px;
+  padding: 42px 20px;
+  text-align: center;
+}
+
+.empty-state ion-icon {
+  font-size: 55px;
+  color: var(--app-lavender);
+}
+
+.empty-state h3 {
+  margin: 0;
+  color: var(--app-heading);
+  font-size: 20px;
+  font-weight: 800;
+}
+
+.empty-state p {
+  max-width: 340px;
+  margin: 0;
+  color: var(--app-muted);
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+
+/* =====================================================
+   19. GLOBAL LOADING SPINNER
+===================================================== */
+
+.app-loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  gap: 15px;
+  padding: 35px;
+
+  color: var(--app-muted);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.app-loading ion-spinner {
+  width: 40px;
+  height: 40px;
+  --color: var(--app-primary);
+}
+
+
+/* =====================================================
+   20. SWEETALERT2 GLOBAL CONTAINER
+===================================================== */
+
+.swal2-container {
+  z-index: 999999 !important;
+  padding: 20px !important;
+
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+
+.swal2-container.swal2-backdrop-show {
+  background: rgba(30, 17, 52, 0.56) !important;
+}
+
+
+/* =====================================================
+   21. PREMIUM SWEETALERT2 POPUP
+===================================================== */
+
+.swal2-popup:not(.swal2-toast) {
+  width: 440px;
   max-width: 100%;
-  max-height: calc(100dvh - 44px);
+  max-height: calc(100dvh - 40px);
 
-  padding: 34px 30px 30px !important;
+  padding: 32px 28px 28px !important;
 
-  overflow-y: auto;
   overflow-x: hidden;
+  overflow-y: auto;
 
-  border: 1px solid rgba(235, 230, 243, 0.95);
-  border-radius: 25px !important;
+  border: 1px solid #eee8f7;
+  border-radius: 24px !important;
 
   background: #ffffff !important;
-
   color: var(--app-text) !important;
 
-  box-shadow:
-    0 25px 70px rgba(48, 23, 90, 0.17),
-    0 5px 18px rgba(62, 35, 105, 0.06) !important;
-
   font-family: var(--ion-font-family) !important;
+
+  box-shadow:
+    0 24px 65px rgba(48, 23, 90, 0.18),
+    0 5px 18px rgba(62, 35, 105, 0.06) !important;
 
   scrollbar-width: thin;
   scrollbar-color: #d8c9f0 transparent;
 }
 
 
-/* =====================================
-   12. POPUP TITLE
-===================================== */
+/* =====================================================
+   22. SWEETALERT2 TITLE
+===================================================== */
 
 .swal2-title {
   margin: 0 !important;
-
   padding: 8px 0 0 !important;
 
   color: var(--app-heading) !important;
 
-  font-size: 25px !important;
+  font-size: 24px !important;
   font-weight: 800 !important;
 
-  line-height: 1.3 !important;
-  letter-spacing: -0.7px;
-
+  line-height: 1.35 !important;
+  letter-spacing: -0.6px;
   text-align: center;
 
   overflow-wrap: anywhere;
 }
 
 
-/* =====================================
-   13. POPUP DESCRIPTION
-===================================== */
+/* =====================================================
+   23. SWEETALERT2 DESCRIPTION
+===================================================== */
 
 .swal2-html-container {
-  margin: 13px 0 0 !important;
-
+  margin: 12px 0 0 !important;
   padding: 0 !important;
 
   color: var(--app-muted) !important;
 
   font-size: 14px !important;
   font-weight: 400 !important;
-
-  line-height: 1.75 !important;
+  line-height: 1.7 !important;
 
   text-align: center;
-
   overflow-wrap: anywhere;
 }
 
@@ -515,15 +805,13 @@ ion-toggle {
 }
 
 
-/* =====================================
-   14. POPUP ICON
-===================================== */
+/* =====================================================
+   24. SWEETALERT2 ICONS
+===================================================== */
 
 .swal2-icon {
   flex-shrink: 0;
-
-  margin: 0 auto 18px !important;
-
+  margin: 0 auto 16px !important;
   border-width: 3px !important;
 }
 
@@ -531,7 +819,7 @@ ion-toggle {
   font-weight: 600;
 }
 
-/* Success */
+/* SUCCESS */
 
 .swal2-icon.swal2-success {
   border-color: var(--app-success) !important;
@@ -547,10 +835,10 @@ ion-toggle {
 
 .swal2-icon.swal2-success
 .swal2-success-ring {
-  border-color: var(--app-success) !important;
+  border-color: rgba(22, 134, 87, 0.35) !important;
 }
 
-/* Error */
+/* ERROR */
 
 .swal2-icon.swal2-error {
   border-color: var(--app-danger) !important;
@@ -564,21 +852,21 @@ ion-toggle {
   background-color: var(--app-danger) !important;
 }
 
-/* Warning */
+/* WARNING */
 
 .swal2-icon.swal2-warning {
   border-color: var(--app-warning) !important;
   color: var(--app-warning) !important;
 }
 
-/* Information */
+/* INFORMATION */
 
 .swal2-icon.swal2-info {
   border-color: var(--app-info) !important;
   color: var(--app-info) !important;
 }
 
-/* Question */
+/* QUESTION */
 
 .swal2-icon.swal2-question {
   border-color: var(--app-primary) !important;
@@ -586,47 +874,40 @@ ion-toggle {
 }
 
 
-/* =====================================
-   15. POPUP ACTION BUTTONS
-===================================== */
+/* =====================================================
+   25. SWEETALERT2 ACTION BUTTONS
+===================================================== */
 
 .swal2-actions {
   display: flex !important;
-
   flex-wrap: wrap;
   align-items: center;
   justify-content: center;
 
-  gap: 12px;
-
+  gap: 10px;
   width: 100%;
 
-  margin: 26px 0 0 !important;
+  margin: 24px 0 0 !important;
   padding: 0 !important;
 }
 
 .swal2-confirm,
 .swal2-cancel,
 .swal2-deny {
-  position: relative;
-
-  min-width: 125px;
-  min-height: 47px;
+  min-width: 120px;
+  min-height: 46px;
 
   margin: 0 !important;
-
-  padding: 12px 23px !important;
+  padding: 12px 22px !important;
 
   border: 1px solid transparent !important;
-  border-radius: 13px !important;
+  border-radius: 12px !important;
 
-  font-family: inherit !important;
-
-  font-size: 14px !important;
+  font-family: var(--ion-font-family) !important;
+  font-size: 13px !important;
   font-weight: 700 !important;
 
   line-height: 1.4;
-
   cursor: pointer;
 
   transition:
@@ -636,16 +917,11 @@ ion-toggle {
     transform 0.25s ease !important;
 }
 
-
-/* =====================================
-   16. PRIMARY CONFIRM BUTTON
-===================================== */
+/* PRIMARY CONFIRM BUTTON */
 
 .swal2-confirm {
   background: var(--app-gradient) !important;
-
   color: #ffffff !important;
-
   box-shadow: var(--app-shadow-purple) !important;
 }
 
@@ -655,133 +931,55 @@ ion-toggle {
   box-shadow:
     0 11px 24px rgba(113, 59, 209, 0.32) !important;
 
-  transform: translateY(-3px);
+  transform: translateY(-2px);
 }
 
 .swal2-confirm:active {
-  transform: translateY(0);
+  transform: scale(0.98);
 }
 
-
-/* =====================================
-   17. SECONDARY CANCEL BUTTON
-===================================== */
+/* SECONDARY CANCEL BUTTON */
 
 .swal2-cancel {
   border-color: #eee8f7 !important;
-
   background: #f5f1fb !important;
-
   color: #6547a1 !important;
-
   box-shadow: none !important;
 }
 
 .swal2-cancel:hover {
   border-color: #d9c6f7 !important;
-
   background: #eee6fb !important;
-
   color: var(--app-primary-dark) !important;
-
   transform: translateY(-2px);
 }
 
-.swal2-cancel:active {
-  transform: translateY(0);
-}
-
-
-/* =====================================
-   18. DANGER BUTTON
-===================================== */
+/* DANGER BUTTON */
 
 .swal2-deny {
   background: var(--app-gradient-danger) !important;
-
   color: #ffffff !important;
-
   box-shadow: var(--app-shadow-danger) !important;
 }
 
 .swal2-deny:hover {
-  background:
-    var(--app-gradient-danger-hover) !important;
-
   transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(223, 70, 83, 0.30) !important;
 }
 
-.swal2-deny:active {
-  transform: translateY(0);
-}
-
-
-/* =====================================
-   19. BUTTON FOCUS
-===================================== */
+/* BUTTON KEYBOARD FOCUS */
 
 .swal2-confirm:focus-visible,
 .swal2-cancel:focus-visible,
 .swal2-deny:focus-visible {
-  outline: 3px solid var(--app-lavender) !important;
+  outline: 3px solid rgba(113, 59, 209, 0.45) !important;
   outline-offset: 3px;
 }
 
 
-/* =====================================
-   20. POPUP LOADING BUTTON
-===================================== */
-
-.swal2-confirm.swal2-loading {
-  min-width: 60px !important;
-
-  transform: none !important;
-}
-
-.swal2-loader {
-  border-color:
-    #ffffff transparent #ffffff transparent !important;
-}
-
-
-/* =====================================
-   21. CLOSE BUTTON
-===================================== */
-
-.swal2-close {
-  position: absolute !important;
-
-  top: 12px !important;
-  right: 12px !important;
-
-  width: 36px !important;
-  height: 36px !important;
-
-  border-radius: 11px !important;
-
-  color: var(--app-light-text) !important;
-
-  font-size: 27px !important;
-
-  box-shadow: none !important;
-
-  transition: var(--app-transition);
-}
-
-.swal2-close:hover {
-  background: var(--app-danger-light) !important;
-
-  color: var(--app-danger) !important;
-}
-
-.swal2-close:focus-visible {
-  outline: 2px solid var(--app-primary) !important;
-}
-
-
-/* =====================================
-   22. POPUP INPUT FIELDS
-===================================== */
+/* =====================================================
+   26. SWEETALERT2 INPUT FIELDS
+===================================================== */
 
 .swal2-input,
 .swal2-textarea,
@@ -789,24 +987,21 @@ ion-toggle {
   max-width: 100%;
 
   border: 1px solid var(--app-border) !important;
-  border-radius: 13px !important;
+  border-radius: 12px !important;
 
   background: #faf9fd !important;
-
   color: var(--app-text) !important;
 
-  font-family: inherit !important;
-
+  font-family: var(--ion-font-family) !important;
   font-size: 14px !important;
 
   box-shadow: none !important;
-
   transition: var(--app-transition);
 }
 
 .swal2-input::placeholder,
 .swal2-textarea::placeholder {
-  color: #a49bb5;
+  color: var(--app-light-text);
 }
 
 .swal2-input:hover,
@@ -819,9 +1014,7 @@ ion-toggle {
 .swal2-textarea:focus,
 .swal2-select:focus {
   border-color: var(--app-primary) !important;
-
   background: #ffffff !important;
-
   outline: none !important;
 
   box-shadow:
@@ -829,19 +1022,17 @@ ion-toggle {
 }
 
 
-/* =====================================
-   23. VALIDATION MESSAGE
-===================================== */
+/* =====================================================
+   27. VALIDATION MESSAGE
+===================================================== */
 
 .swal2-validation-message {
   margin-top: 13px !important;
-
   padding: 12px 15px !important;
 
   border-radius: 11px;
 
   background: var(--app-danger-light) !important;
-
   color: var(--app-danger) !important;
 
   font-size: 13px !important;
@@ -849,27 +1040,59 @@ ion-toggle {
 }
 
 
-/* =====================================
-   24. PREMIUM BACKDROP
-===================================== */
+/* =====================================================
+   28. SWEETALERT2 CLOSE BUTTON
+===================================================== */
 
-.swal2-container.swal2-backdrop-show {
-  background: rgba(37, 27, 61, 0.55) !important;
+.swal2-close {
+  position: absolute !important;
+  top: 12px !important;
+  right: 12px !important;
+
+  width: 36px !important;
+  height: 36px !important;
+
+  border-radius: 10px !important;
+  color: var(--app-light-text) !important;
+
+  font-size: 27px !important;
+  box-shadow: none !important;
+
+  transition: var(--app-transition);
+}
+
+.swal2-close:hover {
+  background: var(--app-danger-light) !important;
+  color: var(--app-danger) !important;
 }
 
 
-/* =====================================
-   25. CART POPUP
-===================================== */
+/* =====================================================
+   29. SWEETALERT2 LOADING
+===================================================== */
+
+.swal2-confirm.swal2-loading {
+  min-width: 60px;
+  transform: none !important;
+}
+
+.swal2-loader {
+  border-color:
+    #ffffff transparent #ffffff transparent !important;
+}
+
+
+/* =====================================================
+   30. SPECIAL POPUP VARIANTS
+===================================================== */
+
+/* CART */
 
 .swal2-popup.cart-popup {
   border-top: 5px solid var(--app-primary) !important;
 }
 
-
-/* =====================================
-   26. REMOVE BOOKING POPUP
-===================================== */
+/* REMOVE BOOKING */
 
 .swal2-popup.remove-popup {
   border-top: 5px solid var(--app-danger) !important;
@@ -877,19 +1100,10 @@ ion-toggle {
 
 .swal2-popup.remove-popup .swal2-confirm {
   background: var(--app-gradient-danger) !important;
-
   box-shadow: var(--app-shadow-danger) !important;
 }
 
-.swal2-popup.remove-popup .swal2-confirm:hover {
-  background:
-    var(--app-gradient-danger-hover) !important;
-}
-
-
-/* =====================================
-   27. CLEAR CART POPUP
-===================================== */
+/* CLEAR CART */
 
 .swal2-popup.clear-cart-popup {
   border-top: 5px solid var(--app-warning) !important;
@@ -897,108 +1111,68 @@ ion-toggle {
 
 .swal2-popup.clear-cart-popup .swal2-confirm {
   background: var(--app-gradient-danger) !important;
-
   box-shadow: var(--app-shadow-danger) !important;
 }
 
-.swal2-popup.clear-cart-popup .swal2-confirm:hover {
-  background:
-    var(--app-gradient-danger-hover) !important;
-}
-
-
-/* =====================================
-   28. CHECKOUT POPUP
-===================================== */
+/* CHECKOUT */
 
 .swal2-popup.checkout-popup {
   border-top: 5px solid var(--app-primary) !important;
 }
 
-.swal2-popup.checkout-popup .swal2-confirm {
-  min-width: 165px;
-}
-
-.swal2-popup.checkout-popup
-.swal2-html-container {
-  color: var(--app-muted) !important;
-}
-
-.swal2-popup.checkout-popup
-.swal2-confirm.swal2-loading {
-  min-width: 60px !important;
-}
-
-
-/* =====================================
-   29. SUCCESS POPUP
-===================================== */
+/* SUCCESS */
 
 .swal2-popup.success-popup {
   border-top: 5px solid var(--app-success) !important;
 }
 
-.swal2-popup.success-popup .swal2-title {
-  color: var(--app-heading) !important;
-}
-
-
-/* =====================================
-   30. ERROR POPUP
-===================================== */
+/* ERROR */
 
 .swal2-popup.error-popup {
   border-top: 5px solid var(--app-danger) !important;
 }
 
-
-/* =====================================
-   31. WARNING POPUP
-===================================== */
+/* WARNING */
 
 .swal2-popup.warning-popup {
   border-top: 5px solid var(--app-warning) !important;
 }
 
-
-/* =====================================
-   32. INFORMATION POPUP
-===================================== */
+/* INFORMATION */
 
 .swal2-popup.info-popup {
   border-top: 5px solid var(--app-primary) !important;
 }
 
 
-/* =====================================
-   33. PREMIUM TOAST NOTIFICATIONS
-===================================== */
+/* =====================================================
+   31. PREMIUM TOAST NOTIFICATIONS
+===================================================== */
 
 .swal2-popup.swal2-toast {
-  width: auto !important;
-
+  width: auto;
   max-width: min(420px, 100%);
 
   padding: 15px 19px !important;
 
   border: 1px solid var(--app-border);
-
   border-radius: 16px !important;
 
   background: #ffffff !important;
-
   box-shadow: var(--app-shadow-md) !important;
+
+  font-family: var(--ion-font-family) !important;
 }
 
 .swal2-toast .swal2-title {
   padding: 0 !important;
 
   color: var(--app-heading) !important;
-
   font-size: 14px !important;
   font-weight: 700 !important;
 
   letter-spacing: normal;
+  text-align: left;
 }
 
 .swal2-toast .swal2-icon {
@@ -1007,16 +1181,16 @@ ion-toggle {
 
 .swal2-toast .swal2-html-container {
   font-size: 13px !important;
+  text-align: left;
 }
 
 
-/* =====================================
-   34. TIMER PROGRESS BAR
-===================================== */
+/* =====================================================
+   32. TIMER PROGRESS BAR
+===================================================== */
 
 .swal2-timer-progress-bar {
   height: 4px !important;
-
   background: var(--app-gradient) !important;
 }
 
@@ -1031,12 +1205,11 @@ ion-toggle {
 }
 
 
-/* =====================================
-   35. POPUP ENTRANCE ANIMATION
-===================================== */
+/* =====================================================
+   33. POPUP ANIMATIONS
+===================================================== */
 
 @keyframes appPopupEnter {
-
   from {
     opacity: 0;
     transform: translateY(18px) scale(0.96);
@@ -1049,7 +1222,6 @@ ion-toggle {
 }
 
 @keyframes appPopupExit {
-
   from {
     opacity: 1;
     transform: translateY(0) scale(1);
@@ -1075,9 +1247,9 @@ ion-toggle {
 }
 
 
-/* =====================================
-   36. POPUP SCROLLBAR
-===================================== */
+/* =====================================================
+   34. POPUP SCROLLBAR
+===================================================== */
 
 .swal2-popup::-webkit-scrollbar {
   width: 6px;
@@ -1085,309 +1257,277 @@ ion-toggle {
 
 .swal2-popup::-webkit-scrollbar-track {
   margin: 15px;
-
   background: transparent;
 }
 
 .swal2-popup::-webkit-scrollbar-thumb {
   border-radius: 10px;
-
   background: #ddd3ee;
 }
 
-.swal2-popup::-webkit-scrollbar-thumb:hover {
-  background: var(--app-lavender);
+
+/* =====================================================
+   35. CHECKOUT - PREMIUM PAYMENT CONFIRMATION
+===================================================== */
+
+.swal2-popup.checkout-popup {
+  width: 450px;
+  max-width: 100%;
+  max-height: calc(100dvh - 40px);
+
+  padding: 26px !important;
+
+  overflow-x: hidden;
+  overflow-y: auto;
+
+  border: 1px solid #eee6fa;
+  border-top: 5px solid var(--app-primary) !important;
+  border-radius: 24px !important;
+
+  background: #ffffff !important;
+
+  box-shadow:
+    0 24px 70px rgba(48, 23, 90, 0.20) !important;
 }
 
+/* PAYMENT ICON */
 
-/* =====================================
-   37. PREMIUM CARD EFFECT
-===================================== */
-
-.premium-card,
-.booking-card,
-.service-card,
-.feature-card {
-  transition:
-    transform 0.3s ease,
-    box-shadow 0.3s ease,
-    border-color 0.3s ease;
-}
-
-.premium-card:hover,
-.feature-card:hover {
-  transform: translateY(-5px);
-
-  box-shadow: var(--app-shadow-md);
-}
-
-
-/* =====================================
-   38. GLASS CARD
-===================================== */
-
-.glass-card {
-  background: rgba(255, 255, 255, 0.88);
-
-  border: 1px solid rgba(255, 255, 255, 0.8);
-
-  border-radius: var(--app-radius-xl);
-
-  backdrop-filter: blur(15px);
-  -webkit-backdrop-filter: blur(15px);
-
-  box-shadow: var(--app-shadow-md);
-}
-
-
-/* =====================================
-   39. PREMIUM ICON BOX
-===================================== */
-
-.premium-icon {
-  width: 48px;
-  height: 48px;
-
-  display: inline-flex;
-
+.checkout-popup .checkout-payment-icon {
+  display: flex;
   align-items: center;
   justify-content: center;
 
-  flex-shrink: 0;
+  width: 72px;
+  height: 72px;
 
-  border-radius: 14px;
+  margin: 0 auto 14px;
 
-  background: var(--app-lavender-light);
-
-  color: var(--app-primary);
-
-  box-shadow: var(--app-shadow-sm);
-}
-
-.premium-icon ion-icon {
-  display: block;
-
-  font-size: 24px;
-}
-
-
-/* =====================================
-   40. BOOKING STATUS BADGES
-===================================== */
-
-.status-badge {
-  display: inline-flex;
-
-  align-items: center;
-  justify-content: center;
-
-  padding: 7px 12px;
-
-  border-radius: 30px;
-
-  font-size: 11px;
-  font-weight: 800;
-
-  line-height: 1.3;
-
-  white-space: nowrap;
-}
-
-.status-success {
-  background: var(--app-success-light);
-
-  color: var(--app-success);
-}
-
-.status-pending {
-  background: var(--app-warning-light);
-
-  color: #9a6008;
-}
-
-.status-danger {
-  background: var(--app-danger-light);
-
-  color: var(--app-danger);
-}
-
-.status-info {
-  background: var(--app-info-light);
-
-  color: var(--app-primary);
-}
-
-
-/* =====================================
-   41. PREMIUM DIVIDER
-===================================== */
-
-.premium-divider {
-  width: 100%;
-  height: 1px;
-
-  margin: 20px 0;
+  border: none;
+  border-radius: 22px;
 
   background: linear-gradient(
-    90deg,
-    transparent,
-    #d9c8f5,
-    transparent
+    135deg,
+    #f0e8ff,
+    #dfceff
   );
+
+  color: var(--app-primary);
+
+  box-shadow: 0 5px 15px rgba(113, 59, 209, 0.10);
 }
 
+/* PAYMENT TITLE */
 
-/* =====================================
-   42. PAGE ENTRANCE ANIMATION
-===================================== */
+.checkout-popup .checkout-payment-title {
+  margin: 0 0 7px !important;
+  padding: 0 !important;
 
-@keyframes pageFadeIn {
+  color: var(--app-heading) !important;
 
-  from {
-    opacity: 0;
-    transform: translateY(12px);
-  }
+  font-size: 23px !important;
+  font-weight: 800 !important;
 
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+  letter-spacing: -0.5px;
 }
 
-.page-animation {
-  animation: pageFadeIn 0.45s ease both;
+.checkout-popup .checkout-payment-description {
+  margin: 0 !important;
+  overflow: visible;
 }
 
+.checkout-payment-subtitle {
+  margin: 0 0 15px;
 
-/* =====================================
-   43. PREMIUM IMAGE HOVER
-===================================== */
+  color: var(--app-muted);
 
-.premium-image {
-  overflow: hidden;
-
-  border-radius: var(--app-radius-lg);
-}
-
-.premium-image img {
-  display: block;
-
-  width: 100%;
-  height: 100%;
-
-  object-fit: cover;
-
-  transition: transform 0.5s ease;
-}
-
-.premium-image:hover img {
-  transform: scale(1.05);
-}
-
-
-/* =====================================
-   44. FORM VALIDATION
-===================================== */
-
-.form-error {
-  margin-top: 6px;
-
-  color: var(--app-danger);
-
-  font-size: 12px;
-  font-weight: 600;
-}
-
-.form-success {
-  margin-top: 6px;
-
-  color: var(--app-success);
-
-  font-size: 12px;
-  font-weight: 600;
-}
-
-
-/* =====================================
-   45. PREMIUM EMPTY STATE
-===================================== */
-
-.empty-state {
-  display: flex;
-
-  flex-direction: column;
-
-  align-items: center;
-  justify-content: center;
-
-  gap: 12px;
-
-  padding: 35px 20px;
+  font-size: 13px;
+  line-height: 1.6;
 
   text-align: center;
 }
 
-.empty-state ion-icon {
-  font-size: 54px;
+/* PAYMENT SUMMARY CARD */
 
-  color: var(--app-lavender);
+.checkout-payment-card {
+  padding: 18px;
+
+  border: 1px solid #e9defa;
+  border-radius: 17px;
+
+  background: linear-gradient(
+    145deg,
+    #faf8ff,
+    #f3edff
+  );
+
+  text-align: left;
 }
 
-.empty-state h3 {
-  margin: 0;
+.checkout-payment-label {
+  color: #79658f;
 
-  color: var(--app-heading);
-
-  font-size: 20px;
+  font-size: 10px;
   font-weight: 800;
+
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
 }
 
-.empty-state p {
-  max-width: 320px;
+/* TOTAL AMOUNT */
 
-  margin: 0;
+.checkout-payment-amount {
+  margin-top: 5px;
 
-  color: var(--app-muted);
+  color: var(--app-primary);
 
-  font-size: 14px;
+  font-size: 32px;
+  font-weight: 850;
 
-  line-height: 1.7;
+  line-height: 1.2;
+  letter-spacing: -1px;
 }
 
+/* DIVIDER */
 
-/* =====================================
-   46. GLOBAL LOADING SPINNER
-===================================== */
+.checkout-payment-divider {
+  height: 1px;
+  margin: 14px 0 9px;
 
-.app-loading {
+  background: #e5d9f5;
+}
+
+/* PAYMENT DETAILS */
+
+.checkout-payment-detail {
   display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
 
-  flex-direction: column;
+  gap: 12px;
+  padding: 6px 0;
 
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.checkout-payment-detail span {
+  color: var(--app-muted);
+}
+
+.checkout-payment-detail strong {
+  color: var(--app-heading);
+  font-weight: 750;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+/* DEMO PAYMENT NOTICE */
+
+.checkout-demo-notice {
+  display: flex;
+  align-items: center;
+
+  gap: 10px;
+
+  margin-top: 14px;
+  padding: 11px 13px;
+
+  border: 1px solid #e3f2e8;
+  border-radius: 12px;
+
+  background: #f1f9f4;
+  color: #39734e;
+
+  font-size: 11px;
+  line-height: 1.5;
+
+  text-align: left;
+}
+
+.checkout-demo-check {
+  display: flex;
   align-items: center;
   justify-content: center;
 
-  gap: 15px;
+  width: 23px;
+  height: 23px;
 
-  padding: 30px;
+  min-width: 23px;
 
-  color: var(--app-muted);
+  border-radius: 50%;
 
-  font-size: 14px;
-  font-weight: 600;
+  background: #d9f0df;
+  color: #168657;
+
+  font-weight: 800;
 }
 
-.app-loading ion-spinner {
-  width: 38px;
-  height: 38px;
+/* CHECKOUT ACTIONS */
 
-  --color: var(--app-primary);
+.checkout-popup .checkout-payment-actions {
+  gap: 10px;
+  margin-top: 20px !important;
+}
+
+.checkout-popup .checkout-payment-confirm-btn,
+.checkout-popup .checkout-payment-cancel-btn {
+  min-height: 46px;
+
+  padding: 12px 18px !important;
+
+  border-radius: 12px !important;
+
+  font-size: 13px !important;
+  font-weight: 750 !important;
+
+  transition:
+    background var(--app-transition),
+    box-shadow var(--app-transition),
+    transform var(--app-transition) !important;
+}
+
+/* PAY BUTTON */
+
+.checkout-popup .checkout-payment-confirm-btn {
+  min-width: 150px;
+
+  background: var(--app-gradient) !important;
+  color: #ffffff !important;
+
+  box-shadow: var(--app-shadow-purple) !important;
+}
+
+.checkout-popup .checkout-payment-confirm-btn:hover {
+  background: var(--app-gradient-hover) !important;
+
+  transform: translateY(-2px);
+
+  box-shadow:
+    0 10px 24px rgba(113, 59, 209, 0.30) !important;
+}
+
+/* CANCEL PAYMENT BUTTON */
+
+.checkout-popup .checkout-payment-cancel-btn {
+  min-width: 105px;
+
+  border: 1px solid #e9e0f5 !important;
+
+  background: #f5f0fc !important;
+  color: #6547a1 !important;
+
+  box-shadow: none !important;
+}
+
+.checkout-popup .checkout-payment-cancel-btn:hover {
+  background: #ece3fa !important;
+  transform: translateY(-2px);
 }
 
 
-/* =====================================
-   47. TABLET RESPONSIVE
-===================================== */
+/* =====================================================
+   36. RESPONSIVE TABLET
+===================================================== */
 
 @media (max-width: 768px) {
 
@@ -1396,25 +1536,24 @@ ion-toggle {
   }
 
   .swal2-popup:not(.swal2-toast) {
-    width: 440px !important;
-
-    max-width: 100%;
-
     max-height: calc(100dvh - 36px);
-
-    padding: 30px 25px 26px !important;
+    padding: 28px 24px 25px !important;
   }
 
   .glass-card {
     backdrop-filter: blur(10px);
     -webkit-backdrop-filter: blur(10px);
   }
+
+  .swal2-popup.checkout-popup {
+    padding: 24px !important;
+  }
 }
 
 
-/* =====================================
-   48. MOBILE RESPONSIVE
-===================================== */
+/* =====================================================
+   37. RESPONSIVE MOBILE
+===================================================== */
 
 @media (max-width: 480px) {
 
@@ -1423,26 +1562,21 @@ ion-toggle {
   }
 
   .swal2-popup:not(.swal2-toast) {
-    width: 100% !important;
-
+    width: 100%;
     max-width: 100%;
-
     max-height: calc(100dvh - 30px);
 
-    padding: 25px 19px 21px !important;
-
+    padding: 25px 18px 22px !important;
     border-radius: 21px !important;
   }
 
   .swal2-title {
-    font-size: 22px !important;
-
+    font-size: 21px !important;
     letter-spacing: -0.4px;
   }
 
   .swal2-html-container {
     font-size: 13.5px !important;
-
     line-height: 1.65 !important;
   }
 
@@ -1451,37 +1585,63 @@ ion-toggle {
   }
 
   .swal2-actions {
-    gap: 10px;
-
-    margin-top: 21px !important;
+    gap: 9px;
+    margin-top: 20px !important;
   }
 
   .swal2-confirm,
   .swal2-cancel,
   .swal2-deny {
-    min-width: 110px;
+    min-width: 100px;
     min-height: 44px;
 
     padding: 10px 15px !important;
-
     font-size: 13px !important;
-  }
-
-  .swal2-popup.checkout-popup
-  .swal2-confirm {
-    min-width: 145px;
-  }
-
-  .swal2-popup.checkout-popup
-  .swal2-confirm.swal2-loading {
-    min-width: 60px !important;
   }
 
   .swal2-popup.swal2-toast {
     max-width: calc(100vw - 30px);
-
     padding: 13px 15px !important;
   }
+
+  /* CHECKOUT MOBILE */
+
+  .swal2-popup.checkout-popup {
+    padding: 22px 17px !important;
+  }
+
+  .checkout-popup .checkout-payment-icon {
+    width: 62px;
+    height: 62px;
+    margin-bottom: 12px;
+    border-radius: 19px;
+  }
+
+  .checkout-popup .checkout-payment-title {
+    font-size: 21px !important;
+  }
+
+  .checkout-payment-card {
+    padding: 15px;
+  }
+
+  .checkout-payment-amount {
+    font-size: 28px;
+  }
+
+  .checkout-popup .checkout-payment-actions {
+    margin-top: 17px !important;
+  }
+
+  .checkout-popup .checkout-payment-confirm-btn {
+    min-width: 135px;
+  }
+
+  .checkout-popup .checkout-payment-cancel-btn {
+    min-width: 90px;
+  }
+
+  /* OTHER COMPONENTS */
 
   .premium-icon {
     width: 43px;
@@ -1490,11 +1650,6 @@ ion-toggle {
 
   .premium-icon ion-icon {
     font-size: 21px;
-  }
-
-  ::-webkit-scrollbar {
-    width: 4px;
-    height: 4px;
   }
 
   .empty-state {
@@ -1508,23 +1663,27 @@ ion-toggle {
   .empty-state h3 {
     font-size: 18px;
   }
+
+  ::-webkit-scrollbar {
+    width: 4px;
+    height: 4px;
+  }
 }
 
 
-/* =====================================
-   49. SMALL MOBILE DEVICES
-===================================== */
+/* =====================================================
+   38. SMALL MOBILE DEVICES
+===================================================== */
 
 @media (max-width: 350px) {
 
   .swal2-container {
-    padding: 11px !important;
+    padding: 10px !important;
   }
 
   .swal2-popup:not(.swal2-toast) {
-    max-height: calc(100dvh - 22px);
-
-    padding: 22px 14px 18px !important;
+    max-height: calc(100dvh - 20px);
+    padding: 21px 13px 18px !important;
   }
 
   .swal2-title {
@@ -1538,48 +1697,112 @@ ion-toggle {
   .swal2-confirm,
   .swal2-cancel,
   .swal2-deny {
-    min-width: 100px;
-
+    min-width: 95px;
     padding: 10px 12px !important;
   }
 
-  .swal2-popup.checkout-popup
-  .swal2-confirm {
-    min-width: 130px;
+  .swal2-popup.checkout-popup {
+    padding: 19px 13px !important;
+  }
+
+  .checkout-popup .checkout-payment-confirm-btn {
+    min-width: 120px;
+  }
+
+  .checkout-payment-card {
+    padding: 13px;
+  }
+
+  .checkout-payment-detail {
+    gap: 8px;
   }
 }
 
 
-/* =====================================
-   50. TOUCH DEVICE SUPPORT
-===================================== */
+/* =====================================================
+   39. SHORT SCREEN SUPPORT
+===================================================== */
+
+@media (max-height: 650px) {
+
+  .swal2-popup:not(.swal2-toast) {
+    max-height: calc(100dvh - 24px);
+  }
+
+  .swal2-popup.checkout-popup {
+    padding: 17px 20px !important;
+  }
+
+  .checkout-popup .checkout-payment-icon {
+    width: 55px;
+    height: 55px;
+
+    margin-bottom: 8px;
+    border-radius: 17px;
+  }
+
+  .checkout-popup .checkout-payment-title {
+    margin-bottom: 5px !important;
+    font-size: 20px !important;
+  }
+
+  .checkout-payment-subtitle {
+    margin-bottom: 9px;
+  }
+
+  .checkout-payment-card {
+    padding: 12px 15px;
+  }
+
+  .checkout-payment-amount {
+    font-size: 27px;
+  }
+
+  .checkout-payment-divider {
+    margin: 10px 0 7px;
+  }
+
+  .checkout-payment-detail {
+    padding: 4px 0;
+  }
+
+  .checkout-demo-notice {
+    margin-top: 9px;
+    padding: 9px 11px;
+  }
+
+  .checkout-popup .checkout-payment-actions {
+    margin-top: 13px !important;
+  }
+}
+
+
+/* =====================================================
+   40. TOUCH DEVICE SUPPORT
+===================================================== */
 
 @media (hover: none) {
 
-  ion-button:not([disabled]):hover {
-    transform: none;
-  }
-
+  ion-button:not([disabled]):hover,
   .premium-card:hover,
-  .feature-card:hover {
+  .feature-card:hover,
+  .swal2-confirm:hover,
+  .swal2-cancel:hover,
+  .swal2-deny:hover,
+  .checkout-popup .checkout-payment-confirm-btn:hover,
+  .checkout-popup .checkout-payment-cancel-btn:hover {
     transform: none;
   }
 
   .premium-image:hover img {
     transform: none;
   }
-
-  .swal2-confirm:hover,
-  .swal2-cancel:hover,
-  .swal2-deny:hover {
-    transform: none;
-  }
 }
 
 
-/* =====================================
-   51. ACCESSIBILITY
-===================================== */
+/* =====================================================
+   41. ACCESSIBILITY - REDUCED MOTION
+===================================================== */
 
 @media (prefers-reduced-motion: reduce) {
 
@@ -1600,7 +1823,7 @@ ion-toggle {
 }
 
 
-/* =====================================
+/* =====================================================
    END OF BOOKMYTICKET
-   GLOBAL DESIGN SYSTEM
-===================================== */
+   PREMIUM GLOBAL DESIGN SYSTEM
+===================================================== */

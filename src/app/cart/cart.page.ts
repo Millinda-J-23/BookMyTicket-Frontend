@@ -1296,51 +1296,104 @@ export class CartPage implements OnDestroy {
          PAYMENT CONFIRMATION POPUP
       =============================== */
 
-      const result = await this.popup.fire({
+const result = await this.popup.fire({
 
-        icon: 'question',
+  title: 'Confirm Your Payment',
 
-        title: 'Confirm Demo Payment?',
+  icon: 'question',
 
-        html: `
+  iconHtml: `
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      width="42"
+      height="42"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="1.7"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    >
+      <rect x="2" y="5" width="20" height="14" rx="3"/>
+      <path d="M2 10h20"/>
+      <path d="M6 15h3"/>
+      <path d="M15 15h3"/>
+    </svg>
+  `,
 
-          <p>
+  html: `
+    <div class="checkout-payment-content">
 
-            Your total payment is
+      <p class="checkout-payment-subtitle">
+        Review your payment details before continuing.
+      </p>
 
-            <strong>
+      <div class="checkout-payment-card">
 
-              ₹${this.grandTotal.toLocaleString('en-IN')}
+        <div class="checkout-payment-label">
+          TOTAL AMOUNT
+        </div>
 
-            </strong>.
+        <div class="checkout-payment-amount">
+          ₹${this.grandTotal.toLocaleString('en-IN')}
+        </div>
 
-          </p>
+        <div class="checkout-payment-divider"></div>
 
-          <p>
+        <div class="checkout-payment-detail">
+          <span>Total Tickets</span>
+          <strong>${this.totalTickets}</strong>
+        </div>
 
-            This is a demo payment.
+        <div class="checkout-payment-detail">
+          <span>Total Passengers</span>
+          <strong>${this.totalPassengers}</strong>
+        </div>
 
-            No real money will be charged.
+        <div class="checkout-payment-detail">
+          <span>Convenience Fee</span>
+          <strong>₹${this.convenienceFee}</strong>
+        </div>
 
-          </p>
+      </div>
 
-        `,
+      <div class="checkout-demo-notice">
+        <span class="checkout-demo-check">✓</span>
 
-        showCancelButton: true,
+        <span>
+          This is a demo payment.
+          No real money will be charged.
+        </span>
+      </div>
 
-        confirmButtonText:
+    </div>
+  `,
 
-          'Confirm Demo Payment',
+  showCancelButton: true,
 
-        cancelButtonText: 'Cancel',
+  confirmButtonText: 'Confirm Payment',
 
-        customClass: {
+  cancelButtonText: 'Review Cart',
 
-          popup: 'checkout-popup'
+  reverseButtons: true,
 
-        }
+  focusCancel: true,
 
-      });
+  allowOutsideClick: false,
+
+  buttonsStyling: false,
+
+  customClass: {
+    popup: 'checkout-popup',
+    title: 'checkout-payment-title',
+    htmlContainer: 'checkout-payment-description',
+    icon: 'checkout-payment-icon',
+    confirmButton: 'checkout-payment-confirm-btn',
+    cancelButton: 'checkout-payment-cancel-btn',
+    actions: 'checkout-payment-actions'
+  }
+
+});
 
 
       /* ===============================
